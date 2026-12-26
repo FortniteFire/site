@@ -338,7 +338,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 <h3>How often a card gets a 10</h3>
 <p>PSA counts come from PSA's own population report where the card could be matched for sure, and from Alt's copy for the rest. BGS counts come from Alt.</p>
 <p id="ag"></p>
-<h3>What this is not</h3>
+<h3>Visits</h3><p>Visits are counted with GoatCounter, without cookies and without following anyone.</p><h3>What this is not</h3>
 <p>These are averages of past sales, not a promise of what your card will sell for, and not financial advice. Cards that rarely sell can be far off.</p>
 </div>
 </section>
@@ -801,12 +801,12 @@ const PT=window.PATHS,pageNow=()=>{const h=location.hash.slice(1);if(V.includes(
 if(PT){document.querySelectorAll('a[href^="#"]').forEach(a=>{const v=a.hash.slice(1);if(V.includes(v)){a.dataset.v=v;a.href='/'+PT[v]}});
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-v]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.pathname!=location.pathname)history.pushState(null,'',a.pathname);go(1)});
 addEventListener('popstate',()=>go())}
-function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw()}
+function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw();window.hit&&hit()}
 addEventListener('hashchange',go);let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!=wd){wd=innerWidth;draw()}});
 go();
 
 document.getElementById('status').hidden=true;
 }).catch(e=>{console.error(e);document.getElementById('status').textContent="The prices didn't load. Reload the page to try again."});
 </script>
-</body>
+<script data-goatcounter="https://riftvesting.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' src="count.js?v=1"></script><script src="visits.js?v=1"></script></body>
 </html>
