@@ -187,7 +187,7 @@ details{margin-top:18px;border-top:1px solid var(--line)}summary{cursor:pointer;
 footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;color:var(--soft)}footer p{max-width:90ch}footer a{display:inline-block;padding:10px 0;margin-right:22px;color:var(--ink)}
 @media(max-width:760px){.duo{grid-template-columns:1fr}.duo>div{padding:18px}h1 a{font-size:21px}.chips{gap:8px}.chips button{font-size:14px;padding:8px 12px}}
 </style>
-</head>
+<script>PATHS={"market": "", "boxes": "boxes", "champions": "champions", "signed": "signatures", "black": "black-labels", "gaps": "bgs-vs-psa", "easy": "easy-to-sell", "grade": "grade-it", "grading": "grading-history", "moves": "price-moves", "highs": "highs-and-lows", "about": "how-it-works"}</script></head>
 <body>
 <main>
 <header><h1><a href="#market"><img src="logo.png?v=3" alt="" width="52" height="52" style="margin-right:12px;flex:none">Riftvesting</a></h1><span class="soft" id="asof"></span></header>
@@ -789,13 +789,19 @@ $('yg').onclick=e=>{const b=e.target.closest('button');if(b){gs=+b.dataset.i;gra
 {const r=N.cards.flatMap(c=>c.sales.map(s=>s[2]).filter(Boolean));$('bkh').textContent=`Black labels usually sell for ${med(r).toFixed(1)} times the PSA 10`}
 
 grade();boxes();grading();
+document.querySelectorAll('nav a').forEach(a=>a.dataset.v=a.hash.slice(1));
 /* ---- links to every tool, with that tool's own headline and first picture */
 $('xo').innerHTML=[...document.querySelectorAll('nav a')].slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${a.textContent}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
 
 /* ---- pages */
 const V=['market','moves','highs','champions','grading','easy','grade','boxes','gaps','signed','black','about'];
 const draw=()=>{if(!$('v-market').hidden){index();chart($('xk'),[{l:'Fear and Greed',col:'var(--gold)',t0:T0(X.fg.s),v:X.fg.v}],T0(X.fg.s),end,220,{lo:0,hi:100,step:25,f:v=>Math.round(v)})}};
-function go(e){const h=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw()}
+/* On riftvesting.com golive.py sets PATHS, so every page has a plain address (/boxes). Without it (the test page) links stay #boxes. */
+const PT=window.PATHS,pageNow=()=>{const h=location.hash.slice(1);if(V.includes(h)){if(PT)history.replaceState(null,'','/'+PT[h]);return h}return PT&&V.find(v=>PT[v]==location.pathname.replace(/^\/|\/$|\.html$/g,''))||V[0]};
+if(PT){document.querySelectorAll('a[href^="#"]').forEach(a=>{const v=a.hash.slice(1);if(V.includes(v)){a.dataset.v=v;a.href='/'+PT[v]}});
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-v]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.pathname!=location.pathname)history.pushState(null,'',a.pathname);go(1)});
+addEventListener('popstate',()=>go())}
+function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw()}
 addEventListener('hashchange',go);let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!=wd){wd=innerWidth;draw()}});
 go();
 

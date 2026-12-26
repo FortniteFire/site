@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Riftbound price moves</title>
+<meta name="description" content="Graded Riftbound cards that just sold 25% or more away from their usual price.">
+<link rel="canonical" href="https://riftvesting.com/price-moves">
+<meta name="theme-color" content="#0d0918">
+<link rel="icon" type="image/png" href="icon-32.png?v=3" sizes="32x32"><link rel="icon" type="image/png" href="icon-96.png?v=3" sizes="96x96"><link rel="icon" type="image/png" href="icon-192.png?v=3" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=3">
+<meta property="og:type" content="website"><meta property="og:url" content="https://riftvesting.com/price-moves"><meta property="og:site_name" content="Riftvesting">
+<meta property="og:title" content="Riftbound price moves"><meta property="og:description" content="Graded Riftbound cards that just sold 25% or more away from their usual price.">
+<meta property="og:image" content="https://riftvesting.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Riftvesting, the Riftbound graded card market tracker">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Riftvesting"><meta name="twitter:image" content="https://riftvesting.com/share.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2)format("woff2")}@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2)format("woff2")}@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2)format("woff2")}@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2)format("woff2")}</style>
+<style>
+/* Card tools styles, copied in by compose.py */
+
+
+:root{color-scheme:dark;--bg:#0d0918;--panel:#181029;--line:#33284d;--ink:#f4f0fb;--soft:#b5a9cc;--gold:#f2c14e;--teal:#3fd0c0;--lav:#ab96f5;--rose:#ff7a90}
+:root[data-theme="light"]{color-scheme:light;--bg:#f7f4fd;--panel:#fff;--line:#d9d0ea;--ink:#1b1230;--soft:#5f5378;--gold:#8a5f00;--teal:#0b7468;--lav:#5b41c0;--rose:#b3223f}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f7f4fd;--panel:#fff;--line:#d9d0ea;--ink:#1b1230;--soft:#5f5378;--gold:#8a5f00;--teal:#0b7468;--lav:#5b41c0;--rose:#b3223f}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+h1{font-size:18px;margin:0;font-weight:600}
+h2{font-size:clamp(26px,4.4vw,38px);line-height:1.1;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin:28px 0 4px}
+p{margin:0 0 10px;max-width:70ch}.soft{color:var(--soft);font-size:14px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;align-items:baseline}
+nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0 28px;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 14px;min-height:44px;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--gold)}
+input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+td small{display:block;color:var(--soft);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{text-align:right;font-weight:500;color:var(--soft);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:170px}
+th button{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-align:right}
+th[aria-sort] button{color:var(--gold)}
+td button{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.cn{font-weight:500}.up{color:var(--teal)}.dn{color:var(--rose)}.key{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.opts label{width:190px}
+.nm,.item>div{display:flex;gap:12px;align-items:center}.pc{flex:none;width:56px;height:78px;border-radius:4px;background:var(--panel)}
+.wrap{display:inline-block;text-align:right;white-space:normal;min-width:180px}
+.x{font:inherit;font-size:14px;color:var(--soft);background:none;border:0;min-height:44px;cursor:pointer;text-decoration:underline}
+.sum{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:22px}.sum div>span{display:block;color:var(--soft);font-size:14px}.sum strong{font-size:28px;font-weight:600}
+.more{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 18px;margin-top:14px;cursor:pointer}
+.tr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;color:#1b1230;font-size:18px;font-weight:700}.tS{background:#ff7f7f}.tA{background:#ffb36b}.tB{background:#ffe071}.tC{background:#8fe388}.tD{background:#7cc4ff}.tF{background:#b9b2c9}
+.ic{flex:none;width:44px;height:44px;border-radius:8px;background-color:var(--panel)}.xl{font-size:19px;font-weight:700}
+.cards.ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}.ten .ph{position:relative}.ten .rk{position:absolute;left:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b1230;font-weight:700;font-size:17px}
+@media(max-width:760px){.cards.ten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}.chips button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:20px;margin:22px 0}.cards>div{text-align:center;max-width:210px;justify-self:center;width:100%}
+.cards .ph{display:grid;place-items:center;aspect-ratio:303/510;border-radius:10px;background:var(--panel);width:100%;overflow:hidden}.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.cards strong{display:block;font-size:26px;font-weight:700;line-height:1.25;margin-top:10px}.cards small{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--teal)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.panels>div{background:var(--panel);border-radius:16px;padding:16px 20px}.panels:has(>:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.panels h3{margin:0 0 6px;font-size:17px}
+.panels dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:0;font-size:15px}.panels dt{color:var(--soft)}.panels dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.panels .tot{border-top:1px solid var(--line);padding-top:6px;margin-top:4px;color:var(--ink);font-weight:600}
+.panels .hero{font-size:34px;font-weight:700;line-height:1.2}
+a{color:var(--teal)}
+td .op{display:block;width:100%;text-decoration:none}.op .cn{text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px}.op:hover .cn{color:var(--gold)}
+dialog{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:26px 28px}dialog::backdrop{background:rgba(5,2,12,.72)}
+.cls{position:sticky;top:0;float:right;width:44px;height:44px;margin:-12px -14px 0 0;font-size:28px;line-height:1;color:var(--ink);background:var(--panel);border:0;border-radius:50%;cursor:pointer}
+.gt1{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}.gt1 img{display:block;width:126px;border-radius:8px}.gt1 h3{margin:0;font-size:22px;line-height:1.2}.gt1 .soft{margin:2px 0 8px}.gt1 .hero{font-size:52px;font-weight:700;line-height:1.05}.gt1 p{margin:0}
+dialog h4{font-size:16px;font-weight:600;margin:18px 0 8px}
+.hun{display:grid;grid-template-columns:repeat(25,1fr);gap:4px}.hun i{aspect-ratio:6/7;border-radius:3px;background:var(--rose);opacity:.75}.hun .y{background:var(--teal);opacity:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}.two>:last-child{text-align:right}.two b{display:block;font-size:18px}
+.fls{position:relative;display:grid;gap:8px}.fl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:baseline}.fl b{font-size:18px;font-variant-numeric:tabular-nums}.fl>div{grid-column:1/-1;display:flex;gap:2px;height:16px;position:relative}.fl>div::after{content:"";position:absolute;left:var(--at);top:-3px;bottom:-3px;border-left:2px solid var(--ink)}.fl i{display:block;height:100%}.fl i:last-of-type{border-radius:0 4px 4px 0}.fls+.soft{margin:10px 0 0}
+.bx4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.bx4 b{display:block;font-size:24px;line-height:1.2}.bx4 span{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+.lang{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);margin:0 0 18px}.lang button{font:inherit;color:var(--soft);background:none;border:0;border-radius:10px;min-height:44px;padding:8px 18px;cursor:pointer}.lang button[aria-pressed=true]{background:var(--gold);color:#1b1230;font-weight:600}
+.rev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:20px 0}.rev button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid transparent;border-radius:16px;padding:14px 12px 12px;text-align:center;cursor:pointer;display:block}.rev button:hover{border-color:var(--line)}.rev button[aria-pressed=true]{border-color:var(--gold)}.rev .ph{display:grid;place-items:center;aspect-ratio:303/510;border-radius:10px;overflow:hidden}.rev .ph.raw{aspect-ratio:5/7}.rev .by{display:block;font-size:20px;font-weight:700;line-height:1.2;margin-bottom:10px}.rev strong{display:block;font-size:24px;line-height:1.25;margin-top:10px}.rev small{display:block;color:var(--soft);font-size:13px;line-height:1.4}.rev .net{display:block;margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:13px;color:var(--soft)}.rev .net b{display:block;font-size:20px;line-height:1.3}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:760px}.cards.four strong{font-size:20px}.im{display:block;width:100%;aspect-ratio:5/7;border-radius:8px}.cards .ph.raw{aspect-ratio:5/7}.ph .pk{font-size:44px;font-weight:700;line-height:1}.ph.pkb{align-content:center;background:linear-gradient(160deg,#4a2f8a,#1d1436 60%,#6b4a12);color:#fff}.ph.pkb small{color:#e3d9f7}.ownp{font:inherit;display:block;width:100%;max-width:120px;margin:10px auto 0;min-height:44px;text-align:center;padding:6px}
+.tks{display:flex;justify-content:center;gap:3px;margin:8px 0 4px}.tks i{width:7px;height:18px;border-radius:2px;background:var(--line)}.tks .y{background:var(--gold)}
+@media(max-width:860px){.rev{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.vs .c{background:var(--panel);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;align-items:start}.vs .im{width:120px;height:168px;align-self:center;aspect-ratio:auto}.vs h3{margin:0;font-size:18px;line-height:1.25}.vs h3+.soft{margin:2px 0 6px}
+.pr h4{font-size:14px;font-weight:600;margin:12px 0 4px}.pr .r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;margin-bottom:8px}.pr .r b{font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.pr .r .none{font-size:14px;font-weight:400;color:var(--soft)}.pr .tk{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:var(--line);overflow:hidden}.pr .tk i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--teal)}.pr .tk .l{background:var(--lav)}.pr small{grid-column:1/-1;color:var(--soft);font-size:13px;line-height:1.35}.vs .end{grid-column:1/-1;border-top:1px solid var(--line);margin:6px 0 0;padding-top:10px;max-width:none}
+.pr.big h3{margin:0 0 10px;font-size:17px}.pr.big .r b{font-size:36px}.pr.big .r>span{font-size:16px}.pr.big .tk{height:16px}.pr.big p{margin:12px 0 0}.gf{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 16px}.gf .chips{display:flex;flex-wrap:wrap;gap:8px}.gf label{flex:1 1 200px;max-width:320px}
+@media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.vs .c{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;padding:16px}.vs .im{width:84px;height:118px}.gf .chips button{padding:8px 12px;font-size:15px}}
+.buy{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}.buy img,.buy .pc{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:4px}.sg .fl>div::after{content:none}.sg .fl small{grid-column:1/-1;color:var(--soft);font-size:13px}.sg .fl>div{background:var(--line);border-radius:0 4px 4px 0}
+.strip{position:relative;height:34px;margin:4px 9px 0}.strip::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}.strip>*{position:absolute;top:50%;transform:translate(-50%,-50%)}.strip i{width:10px;height:10px;border-radius:50%;background:var(--soft);opacity:.55}.strip u{width:2px;height:30px;background:var(--ink)}.strip b{width:20px;height:20px;border-radius:50%;background:currentColor;border:3px solid var(--panel);box-shadow:0 0 0 2px currentColor}
+@media(max-width:560px){dialog{padding:22px 18px}.gt1 img{width:104px}.gt1{gap:16px}.gt1 .hero{font-size:42px}.bx4{grid-template-columns:1fr 1fr}.hun{gap:3px}}
+@media(min-width:900px){nav{flex-wrap:wrap}nav a{padding:10px 11px}}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr) 70px 80px}.item>div{grid-column:1/-1}.x{grid-column:1/-1;justify-self:start;min-height:32px}.form{grid-template-columns:1fr 1fr}.form .find{grid-column:1/-1}.opts label{width:calc(50% - 6px)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:14px;white-space:normal}.stack td:first-child{display:block;padding-bottom:6px;font-size:16px}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft)}}
+
+/* Black label lookup styles, kept to its own page */
+#v-black h2{font-size: 20px; margin: 0; font-weight: 600;}
+#v-black p{margin: 0; max-width: 70ch;}
+#v-black .soft{color: var(--soft); font-size: 14px;}
+#v-black .find{position: relative; margin-top: 14px;}
+#v-black input,#v-black select{width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; min-height: 50px;}
+#v-black input:focus-visible,#v-black select:focus-visible,#v-black button:focus-visible,#v-black a:focus-visible{outline: 2px solid var(--gold); outline-offset: 2px;}
+#v-black #hits{position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 6px); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: auto; max-height: 420px; box-shadow: 0 16px 40px rgba(0,0,0,.35);}
+#v-black #hits button{display: flex; justify-content: space-between; gap: 16px; width: 100%; min-height: 48px; padding: 10px 16px; font: inherit; font-size: 15px; text-align: left; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer;}
+#v-black #hits button:last-child{border-bottom: 0;}
+#v-black #hits button.on,#v-black #hits button:hover{background: var(--line);}
+#v-black #hits b{color: var(--gold); font-weight: 600; white-space: nowrap;}
+#v-black #hits p{padding: 14px 16px;}
+#v-black #card{display: grid; gap: 24px;}
+#v-black .top{display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start;}
+#v-black .big{font-size: clamp(46px, 9vw, 76px); font-weight: 700; line-height: 1; color: var(--gold); letter-spacing: -.02em; margin: 8px 0 10px; font-variant-numeric: tabular-nums;}
+#v-black .why{font-size: 15px;}
+#v-black .warn{color: var(--rose); font-size: 14px; margin-top: 8px;}
+#v-black .bars{display: grid; gap: 16px;}
+#v-black .bar{display: grid; gap: 5px;}
+#v-black .bar div{display: flex; justify-content: space-between; gap: 12px; align-items: baseline;}
+#v-black .bar strong{font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums;}
+#v-black .bar i{display: block; height: 12px; border-radius: 3px; min-width: 3px;}
+#v-black .facts{display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line);}
+#v-black .facts > div{padding: 16px 18px; border-left: 1px solid var(--line);}
+#v-black .facts > div:first-child{border-left: 0; padding-left: 0;}
+#v-black .facts strong{display: block; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums;}
+#v-black .scroll{overflow-x: auto;}
+#v-black table{width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px;}
+#v-black th{text-align: right; font-weight: 500; color: var(--soft); font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap;}
+#v-black td{text-align: right; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap;}
+#v-black th:first-child,#v-black td:first-child{text-align: left; padding-left: 0;}
+#v-black #all td:first-child{white-space: normal; min-width: 190px;}
+#v-black #all td button{font: inherit; color: var(--ink); background: none; border: 0; padding: 4px 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;}
+#v-black #all th button{font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer;}
+#v-black #all th[aria-sort] button{color: var(--gold);}
+#v-black td.g{color: var(--gold); font-weight: 600;}
+#v-black .row{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 8px;}
+#v-black .row select{width: auto; min-height: 44px; padding: 8px 12px;}
+#v-black a{color: var(--teal);}
+#v-black details{border-top: 1px solid var(--line); padding-top: 16px;}
+#v-black summary{cursor: pointer; font-weight: 600; min-height: 32px;}
+#v-black details p{margin-top: 10px; font-size: 15px;}
+@media (max-width: 720px){#v-black .top{grid-template-columns: minmax(0, 1fr);}
+#v-black .facts > div{padding: 12px 10px;}
+#v-black .facts strong{font-size: 20px;}
+#v-black table{font-size: 14px;}
+}
+#v-black>h2{font-size:clamp(26px,4.4vw,38px);font-weight:700;margin:0 0 10px}#v-black .bar{height:auto;background:none;overflow:visible;margin:0;border-radius:0}#v-black .bar i{border-radius:3px}@media(max-width:640px){#v-black #all :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(7)){display:none}#v-black #all td:first-child{min-width:0}#v-black th{white-space:normal}#v-black :is(th,td){padding-left:6px;padding-right:6px}}
+#v-black .find{margin:18px 0 28px}#v-black #card{margin-bottom:34px}#v-black details{margin-top:28px}#v-black #card h2,#v-black .row h2{font-size:20px;line-height:1.3}#v-black details p{margin-bottom:10px}#v-black details{border-top:1px solid var(--line)}
+/* Site shell and Market page */
+:root{--l1:#338ced;--l2:#e76624;--l3:#00a888;--l4:#d28e05;--l5:#e24d8b;--l6:#0aac23;--l7:#9887ef;--lav:#ab96f5;--z1:#ff7a90;--z2:#f5a27c;--z3:#8d80a6;--z4:#7fcfb4;--z5:#3fd0c0}
+:root[data-theme="light"]{--l1:#257de0;--l2:#f47230;--l3:#00b894;--l4:#f2a600;--l5:#ee7fac;--z1:#c93a56;--z2:#e08a5c;--z3:#a79cbc;--z4:#58ab93;--z5:#0b7468}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--l1:#257de0;--l2:#f47230;--l3:#00b894;--l4:#f2a600;--l5:#ee7fac;--z1:#c93a56;--z2:#e08a5c;--z3:#a79cbc;--z4:#58ab93;--z5:#0b7468}}
+h1 a{color:inherit;text-decoration:none;font-size:24px;font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
+header{align-items:center}
+main>section{min-height:60vh}
+#status{padding:60px 0;min-height:60vh}
+/* Menu: never a scroll bar. One line on computers, two on narrow windows, swipe on phones */
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(min-width:641px){nav{overflow:visible;flex-wrap:wrap;gap:0 2px}}
+@media(min-width:960px){nav{flex-wrap:nowrap;gap:0;justify-content:space-between}nav a{padding:10px clamp(3px,.55vw,7px);font-size:clamp(12.5px,1.27vw,15px)}}
+main{max-width:1180px;padding:24px max(2.5vw,16px) 64px}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin:22px 0 14px}.duo>div{background:var(--panel);border-radius:16px;padding:20px 24px}
+.duo h3{margin:0;font-size:17px}.lvl{font-size:clamp(48px,8vw,76px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.chg{display:flex;flex-wrap:wrap;gap:6px 26px;margin:6px 0 16px}.chg>span{color:var(--soft);font-size:14px}.chg b{font-size:19px;font-weight:600;display:block}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;border-top:1px solid var(--line);padding-top:14px}.sub2 b{display:block;font-size:22px;font-weight:600}.sub2 div>span{color:var(--soft);font-size:14px;display:block}
+.gauge{text-align:center}.gauge svg{display:block;width:100%;max-width:300px;margin:10px auto 0}.gauge text{fill:var(--soft);font-size:13px}.gauge .big{font-size:52px;font-weight:700;line-height:1;margin-top:-52px;font-variant-numeric:tabular-nums}.gauge strong{display:block;font-size:21px;margin-top:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;margin:12px 0}.ctl>div{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button{font:inherit;font-size:14px;color:var(--soft);background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.ctl button[aria-pressed=true]{color:var(--ink);background:var(--panel);border-color:var(--soft)}
+.dot{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%}button[aria-pressed=false] .dot{opacity:.4}
+.chart{position:relative;outline-offset:4px}.chart svg{display:block;width:100%;overflow:visible}.chart text{fill:var(--soft);font-size:13px}.chart .el{fill:var(--ink);font-weight:600}
+.tip{position:absolute;top:8px;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;min-width:150px}.tip div{display:flex;justify-content:space-between;gap:16px;align-items:center}.tip div span{display:flex;gap:7px;align-items:center}
+#gt2 td:first-child .dot{margin-right:10px}@media(max-width:640px){#gt2 td:nth-child(2),#gt2 td:nth-child(6){display:none}}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:14px}
+.go a{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;background:var(--panel);border:1px solid transparent;border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}.go a:hover{border-color:var(--gold)}
+.go .th{display:grid;place-items:center;width:56px;height:78px}.go img{width:52px;height:78px;object-fit:cover;border-radius:4px}.go b{display:block;color:var(--gold);font-size:15px;font-weight:600}.go span span{line-height:1.35;display:block}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px;margin:16px 0 26px}.fg div>span{display:block;color:var(--soft);font-size:14px}.fg .top{display:flex;justify-content:space-between;gap:10px}
+.trk{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--z1),var(--z3),var(--z5));margin:10px 0}.trk i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);transform:translate(-50%,-50%)}
+details{margin-top:18px;border-top:1px solid var(--line)}summary{cursor:pointer;padding:11px 0;min-height:44px;color:var(--soft)}details .scroll{max-height:420px;overflow-y:auto}
+.mem{columns:2 300px;column-gap:32px;margin:0 0 18px;padding:0;list-style:none;font-size:14px}
+.five .ph{aspect-ratio:303/510}.wks{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;align-items:end;height:112px;margin-top:14px;border-bottom:1px solid var(--soft)}.wks span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}.wks i{display:block;min-height:2px;background:var(--teal);border-radius:4px 4px 0 0}.wks span:last-child i{background:var(--gold)}.wke{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin:4px 0 8px}
+.gro{display:grid;gap:10px;margin:12px 0 14px}.gro>div{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center}.gro .nm .pc{zoom:.75}.gro .nm small{display:block;color:var(--soft);font-size:13px;line-height:1.35}.gro .nm{gap:12px;line-height:1.3}.gro .tr1{display:flex;align-items:center;gap:12px}.gro .tr1 i{display:block;height:20px;min-width:3px;background:var(--teal);border-radius:0 4px 4px 0}.gro .tr1 b{font-size:18px;white-space:nowrap}.gro .tr1 b small{font-weight:400;font-size:14px;color:var(--soft);margin-left:8px}
+.g2{text-align:left;margin:12px 0 4px}.g2 .gl{font-size:13px;color:var(--soft)}.g2>div:not(.bar){display:flex;justify-content:space-between;align-items:baseline;font-size:14px;line-height:1.4}.g2 b{font-size:18px}.g2 .bar{margin:3px 0 8px}
+.gemf{border-block:1px solid var(--line);padding:18px 0 10px}.gemf h3{margin:0 0 10px;font-size:17px}.gemf .r b{font-size:28px;font-weight:600}.pr .tk .g{background:var(--gold)}
+.gem{display:inline-grid;gap:5px;width:92px}.gem i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--teal) var(--p),var(--line) var(--p))}
+/* black label slab above the card picture */
+#v-black .top{grid-template-columns:320px minmax(0,1fr)}#v-black .top>.slab{grid-row:1/3}
+.slab{margin:0;padding:12px 12px 16px;border-radius:16px;border:1px solid #8d84a3;background:linear-gradient(150deg,#4a4358,#2b2538 45%,#3d3650);width:320px;max-width:100%;justify-self:center}
+.slab .lb{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;background:#0a0a0a;color:#e9c873;border:1px solid #6d5a2c;border-radius:4px;padding:9px 11px;font-size:13px;line-height:1.25;font-weight:600}
+.slab .co{font-size:19px;font-weight:700;letter-spacing:.02em;border-right:1px solid #6d5a2c;padding-right:10px;align-self:stretch;display:grid;align-content:center}.slab .tx{text-transform:uppercase;overflow-wrap:anywhere}.slab .gd{text-align:center}.slab .gd b{display:block;font-size:34px;line-height:1;font-weight:700}
+.slab .su{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;border-top:1px solid #6d5a2c;padding-top:5px;margin-top:3px}.slab .su span{display:flex;justify-content:space-between}
+.slab .cd{margin-top:12px;padding:10px 18px;border-radius:10px;background:rgba(8,6,14,.55);display:grid;place-items:center}.slab img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:10px}.slab .cd .pc{zoom:4}
+#v-black #all .nm{gap:12px}
+@media(max-width:860px){#v-black .top{grid-template-columns:minmax(0,1fr)}#v-black .top>.slab{grid-row:auto}.gro>div{grid-template-columns:1fr;gap:4px}}@media(max-width:640px){#v-black #all .pc{zoom:.6}#v-black #all .nm{gap:8px}#v-black #all :is(th,td){padding-left:4px;padding-right:4px;font-size:13px}#v-black #all :is(th,td):first-child{padding-left:0}}
+.abt{max-width:72ch}.abt h3{margin-top:26px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;color:var(--soft)}footer p{max-width:90ch}footer a{display:inline-block;padding:10px 0;margin-right:22px;color:var(--ink)}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.duo>div{padding:18px}h1 a{font-size:21px}.chips{gap:8px}.chips button{font-size:14px;padding:8px 12px}}
+</style>
+<script>PATHS={"market": "", "boxes": "boxes", "champions": "champions", "signed": "signatures", "black": "black-labels", "gaps": "bgs-vs-psa", "easy": "easy-to-sell", "grade": "grade-it", "grading": "grading-history", "moves": "price-moves", "highs": "highs-and-lows", "about": "how-it-works"}</script></head>
+<body>
+<main>
+<header><h1><a href="#market"><img src="logo.png?v=3" alt="" width="52" height="52" style="margin-right:12px;flex:none">Riftvesting</a></h1><span class="soft" id="asof"></span></header>
+<nav aria-label="Pages"><a href="#market">Market</a><a href="#boxes">Boxes</a><a href="#champions">Champions</a><a href="#signed">Signatures</a><a href="#black">Black labels</a><a href="#gaps">BGS vs PSA</a><a href="#easy">Easy to sell</a><a href="#grade">Grade it?</a><a href="#grading">Grading history</a><a href="#moves">Price moves</a><a href="#highs">Highs and lows</a></nav>
+<div id="status" role="status">Loading prices…</div>
+
+<section id="v-market" hidden>
+<h2 id="xh"></h2>
+<p id="xp"></p>
+<div class="duo"><div id="xl"></div><div class="gauge" id="xg"></div></div>
+<h3>Riftvesting Index over time</h3>
+<div class="ctl"><div id="xc" role="group" aria-label="Lines shown"></div><div id="xr" role="group" aria-label="Time range"></div></div>
+<div class="chart" id="xi" tabindex="0" role="img" aria-label="Index chart. Use the left and right arrow keys to read values."></div>
+<p class="soft" id="xn" style="margin-top:10px"></p>
+<div class="scroll" id="gt2"></div>
+<details><summary>What is in each group</summary><div id="xm"></div></details>
+<details id="xd"><summary>Show the index as a table</summary><div class="scroll" id="xt"></div></details>
+<h3 style="margin-top:44px">What stands out today</h3>
+<div class="go" id="xo"></div>
+<h3 style="margin-top:44px">What moves Fear and Greed</h3>
+<div class="fg" id="xf"></div>
+<div class="chart" id="xk" tabindex="0" role="img" aria-label="Fear and Greed over time. Use the left and right arrow keys to read values."></div>
+</section>
+
+
+
+<dialog id="gd" aria-labelledby="gdh"><button class="cls" aria-label="Close">&times;</button><div id="gc"></div></dialog>
+
+<section id="v-grade" hidden>
+<h2 id="gh"></h2>
+<p>What you'd have left on average if you buy one raw, send it to PSA and sell it at today's prices, after PSA's fee and selling fees. Click a card to see it as a graphic.</p>
+<div class="opts"><label>Selling fee, %<input id="fee" inputmode="decimal" value="13"></label><label>Your 10s vs PSA average<select id="skill"><option value="1">Same</option><option value=".9">10% fewer</option><option value=".75">25% fewer</option><option value=".5">Half</option></select></label><label>Biggest raw price, $<input id="cap" inputmode="decimal" placeholder="Any"></label></div>
+<div class="scroll" id="gt"></div>
+<h3>What this leaves out</h3>
+<p class="soft" id="gn"></p>
+</section>
+
+<section id="v-gaps" hidden>
+<h2 id="ph"></h2>
+<p id="pi"></p>
+<div class="panels" id="po"></div>
+<div class="gf"><div class="chips" id="pc" role="group" aria-label="Order"></div><label><input id="pq" type="search" placeholder="Find a card" aria-label="Find a card" autocomplete="off"></label></div>
+<div class="vs" id="pt"></div>
+<div id="pm"></div>
+<p class="soft" id="pn" style="margin-top:16px"></p>
+<h3>Slabs selling for less than the raw card</h3>
+<p class="soft">Raw prices come from eBay, slab prices from Alt.</p>
+<div class="scroll" id="rt"></div>
+</section>
+
+<section id="v-moves" hidden>
+<h2 id="mh"></h2>
+<p id="mj"></p>
+<div class="scroll" id="jt"></div>
+<h3>PSA 10s over the last month</h3>
+<p class="soft">Middle price of the last 10 days against 23 to 45 days ago, with at least 3 sales in both.</p>
+<div class="scroll" id="ct"></div>
+</section>
+
+<section id="v-boxes" hidden>
+<div class="opts chips" id="bs" role="group" aria-label="Box"></div>
+<div class="lang" id="bl" role="group" aria-label="Language"></div>
+<h2 id="bh"></h2>
+<p id="bi"></p>
+<div class="rev" id="br" role="group" aria-label="Signature in the box"></div>
+<h3 id="bo"></h3>
+<div class="cards" id="bc"></div>
+<div class="panels" id="bp" aria-live="polite"></div>
+<p class="soft" id="bn" style="margin-top:16px"></p>
+<div class="opts"><label>Box price, $<input id="bx" inputmode="decimal"></label><label id="bkl" hidden>Price per pack, $<input id="bk2" inputmode="decimal"></label><label>Selling fee, %<input id="bf" inputmode="decimal" value="13"></label><label>Your 10s vs PSA average<select id="bk"><option value="1">Same</option><option value=".9">10% fewer</option><option value=".75">25% fewer</option><option value=".5">Half</option></select></label></div>
+<h3>All boxes</h3>
+<div class="scroll" id="bt"></div>
+</section>
+
+<section id="v-highs" hidden>
+<h2 id="hh"></h2>
+<p>PSA 10 price now against each card's own top and bottom. Top and bottom are the middle of five sales in a row, so one crazy sale doesn't count.</p>
+<div class="scroll" id="ht"></div>
+</section>
+
+<section id="v-champions" hidden>
+<h2 id="kh"></h2>
+<p>All sales on Alt in the last 30 days, every grade and raw, against the 30 days before.</p>
+<div class="scroll" id="kt"></div>
+<p class="soft" style="margin-top:14px">Popularity goes from S (most popular) to F. Money spent and number of sales in the last 30 days count the same, so one expensive card alone won't make a champion popular. Tiers are measured against the most popular champion. Price is the typical change over the last month for PSA 10s, only where two or more cards have enough sales. Sales from the last two days can still be missing on Alt.</p>
+</section>
+
+<section id="v-signed" hidden>
+<h2 id="uh"></h2>
+<p>PSA 10 price of the signed card against the same card without the signature. A low number means the signature is cheap for that champion. Red is below 5x, green is 5x or more. Click a card to see it as a graphic.</p>
+<div class="scroll" id="ut"></div>
+</section>
+
+<section id="v-easy" hidden>
+<h2 id="eh"></h2>
+<p>PSA 10s from $100 up with the most sales in the last 30 days.</p>
+<div class="cards ten" id="et"></div>
+<div class="panels" id="ep"></div>
+<p class="soft" style="margin-top:16px">Price is the market price. "Usually within" is how far a typical sale lands from it: a small number means you know what you'll get.</p>
+</section>
+
+
+<section id="v-grading" hidden>
+<h2 id="yh"></h2>
+<p id="yp"></p>
+<div class="sum" id="ys"></div>
+<h3 style="margin-top:36px">Five popular cards, new PSA 10s week by week</h3>
+<div class="cards ten five" id="yc"></div>
+<p class="soft" id="yn"></p>
+<div class="ctl" style="margin-top:36px;align-items:center"><h3 style="margin:0">Most new 10s in a week</h3><div id="yg" role="group" aria-label="Grading company"></div></div>
+<div class="gro" id="yr"></div>
+<p class="soft" id="yq"></p>
+<h3 style="margin-top:36px">How many of each card are graded</h3>
+<div class="scroll" id="yt"></div>
+<details><summary>Show every weekly count of the five cards as a table</summary><div class="scroll" id="ya"></div></details>
+</section>
+
+<section id="v-black" hidden>
+<h2 id="bkh"></h2>
+<p>Type a card to see what its BGS Black Label should sell for, next to its PSA 10 and BGS 10.</p>
+<div class="find">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Card" placeholder="Type a card, like ahri signature origins" role="combobox" aria-expanded="false" aria-controls="hits">
+      <div id="hits" hidden></div>
+    </div>
+  
+  <section id="card" aria-live="polite"></section>
+  <section>
+    <div class="row"><div><h2>Every card with a black label</h2><p class="soft" id="count"></p></div>
+      <select id="cat" aria-label="Category"></select></div>
+    <div class="scroll"><table id="all"></table></div>
+  </section>
+  <details><summary>How the estimate works</summary><div id="how"></div></details>
+  <p class="soft" id="foot"></p>
+
+</section>
+
+<section id="v-about" hidden>
+<div class="abt">
+<h2>How it works</h2>
+<p>Riftvesting follows what graded Riftbound cards really sell for. Prices come from finished sales, not asking prices.</p>
+<h3>Where the prices come from</h3>
+<p>Slab sales come from Alt, which lists sales from eBay, Fanatics and other marketplaces. Sales marked relisted or unpaid are left out. Raw card and sealed box prices come from sold eBay listings.</p>
+<h3>The index</h3>
+<p>Every card counts the same. A card's price for a day is its latest sale if it sold in the last <span id="ad"></span> days, otherwise Alt's estimate. The index moves by the average change across its cards, and starts at 100. It shows how far prices moved, not what slabs cost. A new card joins on its first sale without moving the line. PSA 10 and BGS 10 are never mixed.</p>
+<p>Group lines are the same sum on one part of the PSA 10 cards, English only. My Index is Riftvesting's own pick of five cards. The Black Label line is different: it compares each BGS Black Label sale with other sales of the same card and smooths the result by week, so new sales can still move its last few weeks.</p>
+<h3>Fear and Greed</h3>
+<p>A score from 0 (extreme fear) to 100 (extreme greed). It averages how far the indexes sit from their 30-day average, how busy the last week was against the last 30 days, and how many cards are priced above their own 30-day average. Growth in graded cards joins once there is enough history.</p>
+<h3>How often a card gets a 10</h3>
+<p>PSA counts come from PSA's own population report where the card could be matched for sure, and from Alt's copy for the rest. BGS counts come from Alt.</p>
+<p id="ag"></p>
+<h3>What this is not</h3>
+<p>These are averages of past sales, not a promise of what your card will sell for, and not financial advice. Cards that rarely sell can be far off.</p>
+</div>
+</section>
+
+<footer>
+<p><a href="#about">How it works</a><a href="https://x.com/Riftvesting">Riftvesting on X</a></p>
+<p>Sales from Alt and eBay, grading counts from PSA and Alt.</p>
+<p>Riftvesting was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project. It is not connected to PSA, Beckett or Alt either.</p>
+</footer>
+</main>
+<script>
+Promise.all(['data.json','black.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()}))).then(([{D,X},N])=>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
+const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
+const LS={get(k){try{return localStorage.getItem('rvt-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rvt-'+k,v)}catch{}}};
+const C=D.cards,by=Object.fromEntries(C.map(c=>[c.id,c])),first=c=>!c.s.includes('second Alt page');
+$('asof').textContent='Sales to '+day(D.as_of)+' '+D.as_of.slice(0,4)+', '+D.sales.toLocaleString('en-US')+' checked';
+
+/* ---- sortable table: cols = [label, value(row), html(row)] */
+function table(id,rows,cols,sort,dir=-1,show=15){
+  const el=$(id);let n=show;
+  const draw=()=>{const r=[...rows].sort((a,b)=>{const x=cols[sort][1](a),y=cols[sort][1](b);return (x>y?1:x<y?-1:0)*dir});
+    el.innerHTML=rows.length?`<table class="stack"><thead><tr>${cols.map((c,i)=>`<th${i==sort?` aria-sort="${dir<0?'descending':'ascending'}"`:''}><button data-i="${i}">${c[0]}</button></th>`).join('')}</tr></thead><tbody>${r.slice(0,n).map(o=>'<tr>'+cols.map(c=>`<td data-l="${c[0]}">${c[2](o)}</td>`).join('')+'</tr>').join('')}</tbody></table>${r.length>n?`<button class="more">Show all ${r.length}</button>`:''}`:'<p class="soft">Nothing fits those limits.</p>';
+  };
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.i){const i=+b.dataset.i;dir=i==sort?-dir:i?-1:1;sort=i;draw()}
+    else if(b.className=='more'){n=1e9;draw()}};
+  draw();
+}
+const pic=c=>c.i==null?'<i class="pc"></i>':`<i class="pc" style="background:url(cards.jpg) -${c.i%20*56}px -${(c.i/20|0)*78}px/1120px ${D.rows*78}px"></i>`; // cards.jpg holds every card, 20 across
+const name=(c,gr,x='')=>`<div class="nm">${pic(c)}<span><b class="cn">${esc(c.n)}</b><small>${esc(c.s)}</small>${x}</span></div>`;
+
+const num=i=>parseFloat($(i).value.replace(/[^0-9.]/g,''));
+
+/* ---- 2. grade it? PSA prices and value limits read from psacard.com on 26 Dec 2026 */
+const TIER=[[500,39.99],[1000,59.99],[1500,79.99],[2500,199],[5000,349],[10000,599],[25000,999]],tier=p=>TIER.find(t=>p<=t[0])?.[1]??1999;
+const G=C.filter(c=>first(c)&&c.g.Raw&&c.g['PSA 10']&&c.p.PSA?.t>=20&&!c.s.startsWith('Project K')),mix=G.filter(c=>c.g.Raw.mix).length;
+let GR_=[];
+/* one card as a graphic: what 100 copies would do, what you pay against what you get */
+function sheet(id){
+  const r=GR_.find(o=>o.c.id==id);if(!r)return;
+  const c=r.c,f=1-(num('fee')||0)/100,t=Math.round(r.h*100),pay=r.raw+r.fee,ten=f*r.x,nine=f*r.y,win=ten-pay,top=Math.max(pay,ten,nine),w=x=>(x/top*100).toFixed(1)+'%',most=f*(r.h*r.x+(1-r.h)*r.y)-r.fee,up=r.net>=0,m=x=>(x>0?'+':'')+usd(x),P=c.p.PSA,g10=c.g['PSA 10'];
+  const row=(l,v,b,cl)=>`<div class="fl"><span>${l}</span><b class="${cl||''}">${v}</b><div>${b}</div></div>`;
+  $('gd').dataset.g=id;
+  $('gc').innerHTML=`<div class="gt1">${c.q?`<img src="pics/${c.id.slice(0,8)}.jpg" alt="">`:pic(c)}<div><h3 id="gdh">${esc(c.n)}</h3><p class="soft">${esc(c.s)}</p><div class="hero ${up?'up':'dn'}">${m(r.net)}</div><p>${up?'left':'lost'} on average for each one you grade</p></div></div>
+  <h4>If you send in 100 of them</h4>
+  <div class="hun" role="img" aria-label="${t} of 100 get a 10">${Array.from({length:100},(_,i)=>`<i${i<t?' class="y"':''}></i>`).join('')}</div>
+  <div class="two"><div><b class="up">${t} get a 10</b><span>Each leaves ${sg(win,m(win))}</span></div><div><b class="dn">${100-t} get a 9 or lower</b><span>Each leaves ${sg(r.nine,m(r.nine))}</span></div></div>
+  <h4>What you pay and what you get back</h4>
+  <div class="fls" style="--at:${w(pay)}">${row(`Raw card ${usd(r.raw)}, PSA ${usd(r.fee)}`,usd(pay),`<i style="width:${w(r.raw)};background:var(--gold)"></i><i style="width:${w(r.fee)};background:var(--gold);opacity:.55"></i>`)}${row('A PSA 10 brings you',usd(ten),`<i style="width:${w(ten)};background:var(--teal)"></i>`)}${row('A PSA 9 brings you'+(r.known?'':' (estimate)'),usd(nine),`<i style="width:${w(nine)};background:var(--rose)"></i>`)}</div>
+  <p class="soft">After the ${num('fee')||0}% selling fee. The line marks what you paid.</p>
+  <div class="bx4"><div><b>${r.need<=0?'0%':r.need>1?'Never':Math.round(r.need*100)+'%'}</b><span>10s you need to break even. ${$('skill').value=='1'?'PSA gives':'You expect'} ${t}%</span></div><div><b>${most>0?usd(most):'$0'}</b><span>Most to pay for the raw card, it costs ${usd(r.raw)} now</span></div><div><b>${g10.c30??g10.n}</b><span>PSA 10 sales in the last ${g10.c30!=null?30:45} days</span></div><div><b>${P.t.toLocaleString('en-US')}</b><span>graded by PSA so far, ${P.t10.toLocaleString('en-US')} got a 10</span></div></div>`;
+}
+function grade(){
+  const f=1-(num('fee')||0)/100,k=+$('skill').value,cap=num('cap')||1e9;LS.set('fee',$('fee').value);LS.set('skill',$('skill').value);LS.set('cap',$('cap').value);
+  const all=G.filter(c=>!c.g.Raw.mix).map(c=>{const x=c.g['PSA 10'].m,known=!!c.g['PSA 9'],y=Math.min(x,known?c.g['PSA 9'].m:.44*x),h=c.p.PSA.t10/c.p.PSA.t*k,raw=c.g.Raw.m,cost=raw+tier(x);
+    return{c,x,y,known,h,raw,fee:tier(x),net:f*(h*x+(1-h)*y)-cost,need:x>y?(cost/f-y)/(x-y):9,nine:f*y-cost}}),rows=all.filter(r=>r.raw<=cap);
+  const w=rows.filter(r=>r.net>0).length;$('gh').textContent=`Grading pays on ${w} of ${rows.length} cards`;
+  GR_=all;const o=$('gd');if(o.open)sheet(o.dataset.g);
+  table('gt',rows,[['Card',r=>r.c.n,r=>`<button class="op" data-g="${r.c.id}" aria-haspopup="dialog">${name(r.c,'Raw',r.c.g['PSA 10'].n<5?`<small class="dn">Only ${r.c.g['PSA 10'].n} PSA 10 sales in 45 days</small>`:'')}</button>`],['Raw',r=>r.raw,r=>usd(r.raw)],['PSA fee',r=>r.fee,r=>usd(r.fee)],['Sells as 9',r=>r.y,r=>(r.known?'':'~')+usd(r.y)],['Sells as 10',r=>r.x,r=>usd(r.x)],['PSA gives a 10',r=>r.h,r=>Math.round(r.h*100)+'%'],['10s needed to break even',r=>r.need,r=>r.need<=0?'0%':r.need>1?'Never':Math.round(r.need*100)+'%'],['Left if it gets a 9',r=>r.nine,r=>sg(r.nine,usd(r.nine))],['Left on average',r=>r.net,r=>`<b>${sg(r.net,usd(r.net))}</b>`]],8);
+}
+$('gn').innerHTML=`Shipping, tax and the months PSA takes, while prices have been falling. People mostly send in their cleanest cards, so a random raw card gets a 10 less often. Try "25% fewer". Lower grades than 9 are counted as a 9. "~" means there are too few PSA 9 sales, so 44% of the PSA 10 price is used, the usual ratio. ${mix} cards are left out because their raw prices are too far apart to trust, and Project K because titles mix up its versions. PSA fee is the cheapest regular level for the card's value, from <a href="https://www.psacard.com/services/tradingcardgrading">PSA's price list</a>. How often a card gets a 10 comes from PSA's own report for ${G.filter(c=>c.p.PSA.src).length} of ${G.length} cards, and from Alt's copy for the rest.`;
+$('gt').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){sheet(b.dataset.g);$('gd').showModal();$('gd').scrollTop=0}});
+$('gd').onclick=e=>{if(e.target==$('gd')||e.target.closest('.cls'))$('gd').close()};
+for(const i of['fee','skill','cap']){const v=LS.get(i);if(v!=null)$(i).value=v;$(i).oninput=grade}
+
+/* ---- 3. BGS vs PSA: gem rate first, then price. A BGS 10 under half the PSA 10 price means the Alt page mixes versions, so that price is left out */
+{
+const med=l=>{l=[...l].sort((a,b)=>a-b);return(l[l.length-1>>1]+l[l.length>>1])/2},n0=x=>x.toLocaleString('en-US');
+const B=D.gaps.map(e=>{const mx=e.p&&e.b&&e.b.m<e.p.m/2,b=mx?null:e.b;return{...e,c:by[e.id],s:by[e.id].s.replace(/ \((other|second) Alt page\)/,''),b,mx,hp:e.P[1]/e.P[0],hb:e.B[1]/e.B[0],r:e.p&&b?b.m/e.p.m:null}});
+const mp=med(B.map(o=>o.hp)),mb=med(B.map(o=>o.hb)),BP=B.filter(o=>o.r),mr=med(BP.map(o=>o.r)),p0=x=>(x>0&&x<.01?'<1':Math.round(x*100))+'%';
+const vr=(l,v,w,note,lav)=>`<div class="r"><span>${l}</span><b${v?'':' class="none"'}>${v||note}</b>${v?`<div class="tk"><i${lav?' class="l"':''} style="width:${(w*100).toFixed(1)}%"></i></div>`:''}${v&&note?`<small>${note}</small>`:''}</div>`;
+$('ph').textContent=`PSA gives a 10 to ${Math.round(mp*100)} of 100 cards, BGS to ${Math.round(mb*100)}`;
+$('pi').textContent=`The typical result for the ${B.length} cards that both companies graded at least 20 times. ${B.some(o=>o.hb>o.hp)?'BGS is stricter on nearly all of them.':'BGS is stricter on every one of them.'}`;
+$('po').innerHTML=`<div class="pr big"><h3>Gem rate</h3>${vr('PSA 10',p0(mp),mp)}${vr('BGS 10',p0(mb),mb,'',1)}<p>A BGS 10 is about ${(mp/mb).toFixed(1)}x harder to get.</p></div><div class="pr big"><h3>Price</h3>${vr('PSA 10','$100',1/Math.max(1,mr))}${vr('BGS 10',usd(mr*100),mr/Math.max(1,mr),'',1)}<p>For every $100 a PSA 10 sells for. Typical of ${BP.length} cards with recent sales of both.</p></div>`;
+const PO=[['Most graded',o=>o.P[0]+o.B[0],-1],['Biggest gem rate gap',o=>o.hp-o.hb,-1],['Closest gem rate',o=>o.hp-o.hb,1],['BGS 10 sells for more',o=>o.r,-1,o=>o.r>1],['PSA 10 sells for more',o=>o.r,1,o=>o.r&&o.r<1]];
+let pi=0,pn=10;
+const im=c=>c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?'<i class="im"></i>':`<i class="im" style="background:url(cards.jpg) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
+const sold=(x,mx)=>x?(x.n>1?`${x.n} sales, last on ${day(x.d)}`:`Sold ${day(x.d)}`):mx?'Unclear, two versions mixed':'No recent sale';
+function gapCard(o){
+  const top=Math.max(o.p?.m||0,o.b?.m||0)||1,k=o.hb?o.hp/o.hb:0,d=o.r&&Math.round((o.r-1)*100);
+  return`<div class="c">${im(o.c)}<div class="pr"><h3>${esc(o.c.n)}</h3><p class="soft">${esc(o.s)}</p><h4>Gem rate</h4>${vr('PSA 10',p0(o.hp),o.hp,`${n0(o.P[1])} of ${n0(o.P[0])} graded`)}${vr('BGS 10',p0(o.hb),o.hb,`${n0(o.B[1])} of ${n0(o.B[0])} graded`,1)}<h4>Price</h4>${vr('PSA 10',o.p&&usd(o.p.m),(o.p?.m||0)/top,sold(o.p))}${vr('BGS 10',o.b&&usd(o.b.m),(o.b?.m||0)/top,sold(o.b,o.mx),1)}</div><p class="end">${k?`A BGS 10 is <b>${k.toFixed(1)}x</b> harder to get`:'No BGS 10 so far'}${o.r?d?` and sells for ${sg(d,`<b>${Math.abs(d)}% ${d>0?'more':'less'}</b>`)}`:' and sells for the same':''}.</p></div>`}
+function gaps(){
+  const q=$('pq').value.trim().toLowerCase(),[,f,dir,ok]=PO[pi],r=B.filter(o=>(q||!ok||ok(o))&&(!q||q.split(/\s+/).every(w=>(o.c.n+' '+o.s).toLowerCase().includes(w)))).sort((a,b)=>(f(a)-f(b))*dir);
+  $('pc').innerHTML=PO.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==pi}">${x[0]}</button>`).join('');
+  $('pt').innerHTML=r.slice(0,pn).map(gapCard).join('')||'<p class="soft">No card with that name was graded 20 times by both. Try another order or name.</p>';
+  $('pm').innerHTML=r.length>pn?`<button class="more">Show all ${r.length}</button>`:'';
+}
+$('pc').onclick=e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.i;pn=10;gaps();$('pc').children[pi].focus()}};$('pm').onclick=e=>{if(e.target.closest('button')){pn=1e9;gaps()}};$('pq').oninput=()=>{pn=10;gaps()};gaps();
+$('pn').textContent=`Gem rate is the share of graded copies that got a 10. For BGS that counts both kinds of 10, the Pristine and the Black Label. The BGS 10 price is for a Pristine 10 only. PSA counts come from ${B.some(o=>o.alt)?"PSA's own report, or Alt where PSA has no sure match":"PSA's own report"}, BGS counts from Alt. Prices are the market price on Alt, and many BGS 10 prices rest on a single sale. People may send different copies to each company, so the gap is not only about how strict they are.`;
+}
+const RR=C.filter(c=>first(c)&&c.g.Raw&&!c.g.Raw.mix&&c.g.Raw.m>=40&&!c.s.startsWith('Project K')).flatMap(c=>['PSA 9','BGS 9.5','PSA 10'].filter(k=>c.g[k]&&c.g[k].m<c.g.Raw.m).map(k=>({c,k,m:c.g[k].m,raw:c.g.Raw.m,r:c.g[k].m/c.g.Raw.m})));
+table('rt',RR,[['Card',o=>o.c.n,o=>name(o.c,o.k)],['Slab',o=>o.k,o=>o.k],['Slab price',o=>o.m,o=>usd(o.m)],['Raw price',o=>o.raw,o=>usd(o.raw)],['Slab vs raw',o=>o.r,o=>`<b>${sg(1,pct(o.r-1))}</b>`],['Last slab sale',o=>o.c.g[o.k].s[0][0],o=>day(o.c.g[o.k].s[0][0])]],4,1,10);
+
+/* ---- 4. moves */
+const J=C.flatMap(c=>Object.keys(c.g).filter(k=>c.g[k].j&&Math.abs(c.g[k].j[0])>=.25&&c.g[k].m>=60).map(k=>({c,k,o:c.g[k],j:c.g[k].j})));
+const ju=D.jump.up,jd=D.jump.down;
+$('mh').textContent=`${J.length} cards just sold 25% or more away from their usual price`;
+$('mj').textContent=`More than half of such a move usually sticks. After ${ju.n} past jumps of 25% or more, the next three sales came in ${Math.round((1-ju.vs_jump)*100)}% below the jump, but still ${Math.round((ju.vs_before-1)*100)}% above the old price. After ${jd.n} past drops, the next three were ${Math.round((jd.vs_jump-1)*100)}% above the drop and ${Math.round((1-jd.vs_before)*100)}% below the old price.`;
+table('jt',J,[['Card',o=>o.c.n,o=>name(o.c,o.k)],['Grade',o=>o.k,o=>g(o.k)],['Five sales before',o=>o.j[1],o=>usd(o.j[1])],['Newest sale',o=>o.o.s[0][1],o=>usd(o.o.s[0][1])],['Change',o=>o.j[0],o=>`<b>${sg(o.j[0],pct(o.j[0]))}</b>`],['Sold as',o=>o.o.s[0][2],o=>o.o.s[0][2]?'Auction':'Buy now or offer'],['Date',o=>o.o.s[0][0],o=>day(o.o.s[0][0])]],4);
+const M=C.filter(c=>c.g['PSA 10']?.ch!=null&&c.g['PSA 10'].m>=50).map(c=>({c,o:c.g['PSA 10']}));
+table('ct',M,[['Card',o=>o.c.n,o=>name(o.c,'PSA 10')],['Price now',o=>o.o.m,o=>usd(o.o.m)],['Change',o=>o.o.ch,o=>`<b>${sg(o.o.ch,pct(o.o.ch))}</b>`],['Sales, 30 days',o=>o.o.c30,o=>o.o.c30]],2);
+
+/* ---- boxes: what is left if you open a promo box, grade every card and sell */
+const BX=D.boxes,u2=x=>'$'+(Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2}),WD=['no','one','two','three','four','five','six','seven'];
+let bi=Math.max(0,BX.findIndex(b=>b.id==LS.get('bi'))),bpx={};try{bpx=JSON.parse(LS.get('bpx'))||{}}catch{}
+const lsj=k=>{try{return JSON.parse(LS.get(k))||{}}catch{return{}}},bown=lsj('bown'),bpk=lsj('bpk'),yo=(x,t)=>Math.min(t,x.y?x.y.p:.44*t); // bown: prices typed in for cards that never sold, bpk: price of a pack
+let bsig=+(LS.get('bsig')??2);
+function sums(b,list){ // one box: the cards in it, all graded by PSA
+  const f=1-(num('bf')||0)/100,k=+$('bk').value,box=bpx[b.id]||b.sealed[0][1],pk=b.packs?b.packs.n*(bpk[b.id]??b.packs.p):0;
+  const c=list.map(x=>{const own=x.t?0:bown[b.id+x.no]||0,t=x.t?x.t.p:own,h=x.pop[1]/x.pop[0];return{x,t,own,h,k:h*k,y:yo(x,t),fee:tier(t)}}),sum=g=>c.reduce((a,o)=>a+g(o),0);
+  const psa=sum(o=>o.fee),ten=sum(o=>o.t),odds=c.reduce((a,o)=>a*o.k,1),avg=sum(o=>o.k*o.t+(1-o.k)*o.y);
+  return{f,k,box,c,psa,pk,cost:box+psa,ten,odds,avg,net:f*(ten+pk)-box-psa,mean:f*(avg+pk)-box-psa,most:f*(avg+pk)-psa,miss:c.filter(o=>!o.t).length}}
+function calc(b){
+  if(!b.signed)return sums(b,b.c);
+  // T1: one of the five cards is the signed one, each as likely as the others
+  const per=b.signed.map((s,i)=>({...sums(b,b.c.map((x,j)=>j==i?s:x)),i,s})),m=g=>per.reduce((a,o)=>a+g(o),0)/per.length;
+  return{...per[0],per,psa:m(o=>o.psa),cost:m(o=>o.cost),ten:m(o=>o.ten),odds:m(o=>o.odds),avg:m(o=>o.avg),net:m(o=>o.net),mean:m(o=>o.mean),most:m(o=>o.most),miss:0}}
+const art=x=>x.img?`<div class="ph"><img src="${x.img}" alt="${esc(x.n)} PSA 10" loading="lazy"></div>`:x.i!=null?`<div class="ph raw"><i class="im" style="background:url(cards.jpg) ${x.i%20/19*100}% ${(x.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i></div>`:'<div class="ph"><small>No photo yet</small></div>';
+const gemb=h=>`<div class="bar" role="img" aria-label="${Math.round(h*100)}% gem rate"><i style="width:${h*100}%"></i></div><b>${Math.round(h*100)}%</b> gem rate`,when=t=>`${t.k==1?'One sale,':t.k==2?'Two sales, last':'Last sale'} ${day(t.d)}`;
+const odd=x=>x>=.95?'Nearly every time':x>.25?Math.round(x*100)+' in 100 times':'1 in '+(1/x<10?(1/x).toFixed(1).replace('.0',''):Math.round(1/x)),dl=r=>'<dl>'+r.map(([a,b,t])=>`<dt${t?' class="tot"':''}>${a}</dt><dd${t?' class="tot"':''}>${b}</dd>`).join('')+'</dl>',hero=x=>`<div class="hero">${sg(x,(x>0?'+':'')+usd(x))}</div>`;
+function boxes(){
+  LS.set('bi',BX[bi].id);LS.set('bpx',JSON.stringify(bpx));LS.set('bown',JSON.stringify(bown));LS.set('bpk',JSON.stringify(bpk));LS.set('bsig',bsig);LS.set('bf',$('bf').value);LS.set('bk',$('bk').value);
+  const b=BX[bi],T=!!b.signed,r=calc(b),q=T?r.per[bsig]:r,n=b.c.length,w=WD[n],fee=num('bf')||0,pn=x=>(x>0?'+':'')+usd(x),old=(new Date(D.as_of)-new Date(b.sealed[0][0]))/864e5>30;
+  $('bs').innerHTML=BX.map((x,i)=>x.tab&&BX.findIndex(y=>y.tab==x.tab)!=i?'':`<button type="button" data-i="${i}" aria-pressed="${x.tab?x.tab==b.tab:i==bi}">${x.n}</button>`).join('');
+  $('bl').hidden=!b.tab;$('bl').innerHTML=b.tab?BX.map((x,i)=>x.tab==b.tab?`<button type="button" data-i="${i}" aria-pressed="${i==bi}">${x.l}</button>`:'').join(''):'';
+  $('br').hidden=$('bo').hidden=!T;$('bkl').hidden=!b.packs;
+  const tiers=l=>[...new Set(l.map(o=>o.fee))].map(t=>`${l.filter(o=>o.fee==t).length} x $${t}`).join(', '),boxl=bpx[b.id]?'Your box price':`Sealed box, sold ${day(b.sealed[0][0])}`;
+  const tile=o=>`<div>${art(o.x)}${o.x.t?`<strong>${u2(o.t)}</strong>`:`<input class="ownp" inputmode="decimal" data-k="${b.id+o.x.no}" value="${o.own||''}" placeholder="Your price" aria-label="Your PSA 10 price for ${esc(o.x.n)}">`}${gemb(o.h)}<small>${esc(o.x.n)} #${o.x.no}</small><small>${o.x.pop[0].toLocaleString('en-US')} graded</small><small>${o.x.t?when(o.x.t):'No PSA 10 sale found'}</small></div>`;
+  if(T){
+    const win=r.per.filter(o=>o.net>0).sort((a,b)=>b.net-a.net),nm=l=>l.length>1?l.slice(0,-1).join(', ')+' or '+l.at(-1):l[0],S=q.s,ord=[...r.per].sort((a,b)=>b.s.t.p-a.s.t.p);
+    $('bh').textContent=win.length==5?`Every signature pays in the ${b.l} box`:win.length?`The ${b.l} box pays if you pull ${nm(win.map(o=>o.s.by))}`:`The ${b.l} box loses money with any signature`;
+    $('bi').textContent='Five champion cards in every box. One of them is signed by its T1 player, and you only find out which one when you open it. Tap a signature to see that box.';
+    $('br').innerHTML=ord.map(o=>`<button type="button" data-s="${o.i}" aria-pressed="${o.i==bsig}"><span class="by">${o.s.by}</span>${art(o.s)}<strong>${usd(o.s.t.p)}</strong>${gemb(o.s.pop[1]/o.s.pop[0])}<small>Signed ${esc(o.s.n)}</small><small>${when(o.s.t)}</small><span class="net"><b>${sg(o.net,pn(o.net))}</b>for the whole box</span></button>`).join('');
+    $('bo').textContent=`The other four cards in ${S.by}'s box`;
+    $('bc').className='cards four';$('bc').style.maxWidth='';$('bc').innerHTML=q.c.filter((o,i)=>i!=bsig).map(tile).join('');
+    const best=ord.reduce((a,o)=>o.net>a.net?o:a),bad=ord.reduce((a,o)=>o.net<a.net?o:a);
+    $('bp').innerHTML=`<div><h3>You pull ${S.by} and all five get a 10</h3>${hero(q.net)}${dl([[`Signed ${esc(S.n)}`,usd(S.t.p)],['The other four',usd(q.ten-S.t.p)],[`After ${fee}% selling fee`,usd(q.ten*q.f)],['All five get a 10',odd(q.odds)]])}</div>
+    <div><h3>What it costs</h3>${dl([[boxl,u2(q.box)],[`PSA grading, ${tiers(q.c)}`,usd(q.psa)],['Total',usd(q.cost),1]])}</div>
+    <div><h3>Before you open it, on average</h3>${hero(r.mean)}${dl([['Chance of each signature','1 in 5'],[`Best pull, ${best.s.by}`,pn(best.net)],[`Worst pull, ${bad.s.by}`,pn(bad.net)],['Most to pay for the box',r.most>0?usd(r.most):'Nothing']])}</div>`;
+  }else{
+    const one=n==1,nw=WD[r.miss],need=-r.net/r.f;
+    $('bh').textContent=r.miss?(need>0?`${b.n}: the other ${nw} 10s must bring ${usd(need)} to break even`:`${b.n}: ${usd(r.net)} left, before counting ${nw} of the cards`):`${b.n}: ${r.net>=0?usd(r.net)+' left':usd(-r.net)+' lost'} if ${one?'the card gets a 10':`all ${w} gem`}`;
+    $('bi').textContent=b.inside;
+    $('bc').className='cards';$('bc').style.maxWidth=n<5?(n+!!b.packs)*230+'px':'';
+    $('bc').innerHTML=r.c.map(tile).join('')+(b.packs?`<div><div class="ph pkb"><span class="pk">${b.packs.n}x</span><small>${b.packs.t}</small></div><strong>${u2(r.pk)}</strong>${b.packs.n} packs x ${u2(r.pk/b.packs.n)}<small>Sold sealed, not opened</small></div>`:'');
+    const pks=b.packs?[[`${b.packs.n} packs x ${u2(r.pk/b.packs.n)}`,usd(r.pk)]]:[];
+    $('bp').innerHTML=`<div><h3>What it costs</h3>${dl([[boxl,u2(r.box)],[`PSA grading, ${tiers(r.c)}`,usd(r.psa)],['Total',usd(r.cost),1]])}</div>
+    <div><h3>${one?'If it gets a 10':`If all ${w} get a 10`}</h3>${hero(r.net)}${dl([[r.miss?`${n-r.miss} of ${n} PSA 10s sell for`:one?'The PSA 10 sells for':'PSA 10s sell for',usd(r.ten)],...pks,[`After ${fee}% selling fee`,usd((r.ten+r.pk)*r.f)],[one?'Chance of a 10':'All '+w+' gem',odd(r.odds)]])}</div>
+    ${r.miss?'':`<div><h3>On average</h3>${hero(r.mean)}${dl([[one?'A 10 or a 9 sells for':'10s and 9s sell for',usd(r.avg)],...pks,['Most to pay for the box',r.most>0?usd(r.most):'Nothing'],...(one?[]:[['10s you can expect',r.c.reduce((a,o)=>a+o.k,0).toFixed(1)+' of '+n]])])}</div>`}
+    ${b.set?`<div><h3>Sold as one set in a row</h3>${hero(r.f*b.set[0]-r.cost)}${dl([['Five PSA 10s with numbers in a row',usd(b.set[0])],['More than one by one',usd(b.set[0]-r.ten)],['Based on','one sale, '+day(b.set[1])]])}</div>`:''}`;
+  }
+  $('bn').innerHTML=[b.note,T?'Riot made 10,125 boxes in each language, 2,025 for each signature.':'',r.miss?`${b.c.filter(x=>!x.t).map(x=>x.n).join(', ')}: no PSA 10 sale found, so nothing is counted for them. Type in your own price under the card. The other prices are weeks old, so treat this box as a rough guide.`:'',b.packs?`${u2(b.packs.p)} is a store price for one ${b.packs.t}. The playmat, sleeves and coin are not counted.`:'',old?`The last confirmed sealed sale is from ${day(b.sealed[0][0])}, so type in today\'s price.`:'','Shipping and tax are not counted. PSA 10 price is the market price, or the last sale where there are fewer than 3. Where a card has no PSA 9 sale in the last 45 days, 44% of its PSA 10 price is used. Lower grades count as a 9. Gem rates are from PSA\'s own report, '+day(b.psa)+'.'].filter(Boolean).join(' ');
+  if(document.activeElement!=$('bx'))$('bx').value=r.box;
+  if(b.packs&&document.activeElement!=$('bk2'))$('bk2').value=r.pk/b.packs.n;
+  const all=BX.map((b,i)=>({b,i,r:calc(b),n:b.n+(b.l?', '+b.l:'')}));
+  table('bt',all,[['Box',o=>o.n,o=>`<button data-b="${o.i}">${o.n}</button>${o.b.signed?'<small>Average of the five signatures</small>':o.r.miss?`<small>${WD[o.r.miss]} cards without a price, not counted</small>`:o.b.packs?`<small>With ${o.b.packs.n} packs</small>`:''}`],['Box price',o=>o.r.box,o=>u2(o.r.box)],['With grading',o=>o.r.cost,o=>usd(o.r.cost)],['PSA 10s sell for',o=>o.r.ten,o=>usd(o.r.ten)],['All gem',o=>o.r.odds,o=>odd(o.r.odds)],['Left if all gem',o=>o.r.miss?-1e9:o.r.net,o=>o.r.miss?'':sg(o.r.net,usd(o.r.net))],['Left on average',o=>o.r.miss?-1e9:o.r.mean,o=>o.r.miss?'':`<b>${sg(o.r.mean,usd(o.r.mean))}</b>`]],6);
+}
+const setb=i=>{bi=i;$('bx').blur();boxes()};
+$('bs').onclick=e=>{const b=e.target.closest('button');if(b)setb(+b.dataset.i)};
+$('bl').onclick=e=>{const b=e.target.closest('button');if(b){setb(+b.dataset.i);$('bl').querySelector('[aria-pressed=true]').focus()}};
+$('br').onclick=e=>{const b=e.target.closest('[data-s]');if(b){bsig=+b.dataset.s;boxes();$('br').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+$('bc').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const v=parseFloat(e.target.value.replace(/[^0-9.]/g,''));if(v)bown[k]=v;else delete bown[k];boxes()});
+$('bk2').oninput=()=>{const v=num('bk2'),b=BX[bi];if(v>=0&&v!=b.packs.p)bpk[b.id]=v;else delete bpk[b.id];boxes()};
+$('bt').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){setb(+b.dataset.b);scrollTo(0,0)}});
+for(const i of['bf','bk']){const v=LS.get(i);if(v!=null)$(i).value=v;$(i).oninput=boxes}
+$('bx').oninput=()=>{const v=num('bx'),b=BX[bi];if(v&&v!=b.sealed[0][1])bpx[b.id]=v;else delete bpx[b.id];boxes()};
+
+/* ---- highs and lows */
+const H=C.filter(c=>first(c)&&c.h).map(c=>({c,m:c.g['PSA 10'].m,h:c.h})),off=o=>o.m/o.h[0]-1,mon=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});
+const med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]};
+$('hh').textContent=`The typical PSA 10 is ${Math.round(-med(H.map(off))*100)}% below its top`;
+table('ht',H,[['Card',o=>o.c.n,o=>name(o.c,'PSA 10')],['Now',o=>o.m,o=>usd(o.m)],['Top',o=>o.h[0],o=>usd(o.h[0])],['Top was',o=>o.h[1],o=>mon(o.h[1])],['Below top',off,o=>`<b>${sg(off(o),pct(off(o)))}</b>`],['Bottom',o=>o.h[2],o=>usd(o.h[2])],['Bottom was',o=>o.h[3],o=>mon(o.h[3])],['Against bottom',o=>o.m/o.h[2]-1,o=>o.m<o.h[2]*.99?'<span class="dn">New low</span>':sg(1,pct(o.m/o.h[2]-1))]],4,1);
+
+/* ---- champions: League icons from champs.jpg, 16 across; no icon (Baron, Poros) = the art of its biggest card */
+const icon=o=>o.i!=null?`<i class="ic" style="background-image:url(champs.jpg);background-size:704px ${D.irows*44}px;background-position:-${o.i%16*44}px -${(o.i/16|0)*44}px"></i>`:by[o.tid]?.i!=null?`<i class="ic" style="background-image:url(cards.jpg);background-size:1120px ${D.rows*78}px;background-position:-${by[o.tid].i%20*56+6}px -${(by[o.tid].i/20|0)*78+8}px"></i>`:'<i class="ic"></i>';
+// popularity: money spent and number of sales count the same, 100 = first in both. Each tier starts at half of the one above
+const kn=Math.max(...D.champs.map(o=>o.now)),kk=Math.max(...D.champs.map(o=>o.k)),pop=o=>Math.sqrt(o.now/kn*o.k/kk)*100,tr=o=>{const p=pop(o);return p>=40?'S':p>=20?'A':p>=10?'B':p>=5?'C':p>=2.5?'D':'F'};
+const K=D.champs,tot=K.reduce((a,o)=>a+o.now,0);
+$('kh').textContent=`${K[0].n} is ${Math.round(K[0].now/tot*100)}% of the money spent on champions`;
+table('kt',K,[['Champion',o=>o.n,o=>`<div class="nm">${icon(o)}<b>${esc(o.n)}</b></div>`],['Spent, 30 days',o=>o.now,o=>`<b>${usd(o.now)}</b>`],['Against month before',o=>o.now/Math.max(1,o.was),o=>o.was?sg(o.now-o.was,pct(o.now/o.was-1)):'New'],['Sales',o=>o.k,o=>o.k],['PSA 10 price',o=>o.ch??-9,o=>o.ch==null?'Too few sales':sg(o.ch,pct(o.ch))],['Biggest card',o=>o.t,o=>`<span class="wrap">${esc(o.t)}</span>`],['Popularity',pop,o=>`<b class="tr t${tr(o)}" title="${Math.round(pop(o))} out of 100">${tr(o)}</b>`]],1);
+
+/* ---- signed vs unsigned */
+const U=D.pairs.map(([a,b])=>({a:by[a],b:by[b],x:by[a].g['PSA 10'],y:by[b].g['PSA 10']})).filter(o=>o.a&&o.b).map(o=>({...o,r:o.x.m/o.y.m}));
+$('uh').textContent=`A signature usually costs ${med(U.map(o=>o.r)).toFixed(1)} times the unsigned card`;
+const pt=c=>c.p.PSA?c.p.PSA.t10.toLocaleString('en-US'):'?';
+table('ut',U,[['Card',o=>o.a.n,o=>`<button class="op" data-u="${o.a.id}" aria-haspopup="dialog">${name(o.a,'PSA 10',Math.min(o.x.n,o.y.n)<5?'<small class="dn">Few sales</small>':'')}</button>`],['Signed',o=>o.x.m,o=>usd(o.x.m)],['Unsigned',o=>o.y.m,o=>usd(o.y.m)],['Signed costs',o=>o.r,o=>`<b class="xl ${o.r<5?'dn':'up'}">${o.r.toFixed(1)}x</b>`],['Signed PSA 10s',o=>o.a.p.PSA?.t10||0,o=>pt(o.a)],['Unsigned PSA 10s',o=>o.b.p.PSA?.t10||0,o=>pt(o.b)]],3,-1,20);
+
+// the graphic behind a card in this table, in the same style as Grade it?
+function sigSheet(id){
+  const o=U.find(o=>o.a.id==id);if(!o)return;
+  const{a,b,x,y,r}=o,cl=r<5?'dn':'up',l=[...U].sort((p,q)=>q.r-p.r),rk=l.indexOf(o)+1,mr=med(U.map(q=>q.r)),mx=l[0].r,at=v=>(v/mx*100).toFixed(1)+'%',n0=v=>v.toLocaleString('en-US'),A=a.p.PSA,B=b.p.PSA,fw=B.t10/A.t10;
+  const im=c=>c.q?`<img src="pics/${c.id.slice(0,8)}.jpg" alt="">`:pic(c),row=(t,v,w,c,n)=>`<div class="fl"><span>${t}</span><b>${v}</b><div><i style="width:${(w*100).toFixed(1)}%;background:var(--${c})"></i></div><small>${n}</small></div>`;
+  const sold=g=>g.n>1?`${g.n} sales in 45 days, last on ${day(g.s[0][0])}`:`Sold ${day(g.s[0][0])}`,big=Math.max(x.m,y.m),mt=Math.max(A.t10,B.t10),st=r>=1.05?Math.floor(r):0;
+  const both=(k,t)=>a.g[k]&&b.g[k]&&!a.g[k].mix&&!b.g[k].mix&&[(a.g[k].m/b.g[k].m).toFixed(1)+'x',`${t}, ${usd(a.g[k].m)} signed against ${usd(b.g[k].m)}`];
+  const bx=[x.c30!=null&&[x.c30,`signed PSA 10 sales in 30 days, unsigned had ${y.c30??0}`],a.h&&a.h[0]>x.m&&[pct(x.m/a.h[0]-1),`signed, from its top of ${usd(a.h[0])} on ${day(a.h[1])}`],b.h&&b.h[0]>y.m&&[pct(y.m/b.h[0]-1),`unsigned, from its top of ${usd(b.h[0])} on ${day(b.h[1])}`],both('Raw','as raw cards'),both('BGS 10','as BGS 10s'),[usd(x.m+y.m),'to own both as a PSA 10']].filter(Boolean).slice(0,4);
+  delete $('gd').dataset.g;
+  $('gc').innerHTML=`<div class="gt1">${im(a)}<div><h3 id="gdh">${esc(a.n)}</h3><p class="soft">${esc(a.s)}</p><div class="hero ${cl}">${r.toFixed(1)}x</div><p>the price of the unsigned card. The signature costs <b>${usd(x.m-y.m)}</b> extra.</p></div></div>
+  ${st?`<h4>One signed card buys ${st} unsigned</h4><div class="buy" role="img" aria-label="${st} unsigned cards for one signed">${Array.from({length:st},()=>im(b)).join('')}</div>`:''}
+  <h4>PSA 10 price</h4><div class="fls sg">${row('Signed',usd(x.m),x.m/big,'gold',sold(x))}${row('Unsigned',usd(y.m),y.m/big,'teal',sold(y))}</div>
+  <h4>Number of PSA 10s</h4><div class="fls sg">${row('Signed',n0(A.t10),A.t10/mt,'gold',`${n0(A.t)} graded, ${Math.round(A.t10/A.t*100)}% got a 10`)}${row('Unsigned',n0(B.t10),B.t10/mt,'teal',`${n0(B.t)} graded, ${Math.round(B.t10/B.t*100)}% got a 10`)}</div>
+  <p class="soft">${fw>=1.05?`Signed 10s are ${fw.toFixed(1)}x rarer and cost ${r.toFixed(1)}x as much.`:`There are ${fw<=.95?'more signed 10s than unsigned ones':'about as many signed 10s as unsigned ones'}, and signed costs ${r.toFixed(1)}x as much.`}</p>
+  <h4>Against the other ${U.length-1} signatures</h4><div class="strip" role="img" aria-label="Number ${rk} of ${U.length} by signed cost">${U.map(q=>q==o?'':`<i style="left:${at(q.r)}"></i>`).join('')}<u style="left:${at(mr)}"></u><b class="${cl}" style="left:${at(r)}"></b></div>
+  <div class="two"><div><b class="${cl}">Number ${rk} of ${U.length}</b><span>1 is the most expensive signature</span></div><div><b>${mr.toFixed(1)}x</b><span>is usual, the thin line</span></div></div>
+  <div class="bx4">${bx.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+}
+$('ut').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b){sigSheet(b.dataset.u);$('gd').showModal();$('gd').scrollTop=0}});
+
+/* ---- easy to sell: the 10 PSA 10s with the most sales, laid out like the box graphic */
+{
+  const E=C.filter(c=>first(c)&&c.g['PSA 10']?.w!=null&&c.g['PSA 10'].m>=100).map(c=>({c,o:c.g['PSA 10']})).sort((a,b)=>b.o.c30-a.o.c30||a.o.w-b.o.w).slice(0,10);
+  const top=E[0],sum=E.reduce((a,x)=>a+x.o.c30,0),st=[...E].sort((a,b)=>a.o.w-b.o.w),big=[...E].sort((a,b)=>b.o.m-a.o.m)[0],ev=n=>{const h=720/n;return h<36?Math.round(h)+' hours':(h/24).toFixed(1).replace('.0','')+' days'},nm=x=>esc(x.c.n);
+  $('eh').textContent=`${top.c.n.split(' #')[0]} #${top.c.n.split('#')[1]} sells every ${ev(top.o.c30)}`;
+  $('et').innerHTML=E.map((x,i)=>`<div><div class="ph">${x.c.b?`<img src="slabs/${x.c.id.slice(0,8)}.jpg" alt="${nm(x)} PSA 10" loading="lazy">`:pic(x.c)}<span class="rk">${i+1}</span></div><strong>${usd(x.o.m)}</strong><div class="tks" role="img" aria-label="${x.o.c30} sales, against ${top.o.c30} for the first card">${Array.from({length:12},(_,k)=>`<i${k<Math.max(1,Math.round(x.o.c30/top.o.c30*12))?' class="y"':''}></i>`).join('')}</div><b>${x.o.c30}</b> sales<small>${nm(x)}</small><small>${esc(x.c.s)}</small><small>Usually within ${Math.round(x.o.w*100)}%</small></div>`).join('');
+  const li=(a,f)=>dl(a.map(x=>[nm(x)+', '+esc(x.c.s),f(x)]));
+  $('ep').innerHTML=`<div><h3>All ten together</h3><div class="hero">${sum} sales</div>${dl([['One of them sells every',ev(sum)],['Cheapest',usd(Math.min(...E.map(x=>x.o.m)))],['Most expensive',usd(big.o.m)]])}</div><div><h3>Surest price</h3>${li(st.slice(0,3),x=>'±'+Math.round(x.o.w*100)+'%')}</div><div><h3>Price jumps around most</h3>${li(st.slice(-3).reverse(),x=>'±'+Math.round(x.o.w*100)+'%')}</div>`;
+}
+
+
+/* a black label slab drawn around the card picture: BKI = place in cards.jpg, bigger picture or not */
+const BKC=Object.fromEntries(N.cards.map(c=>[c.id,c])),blackPic=c=>pic(BKC[c.id]),SETL={origin:'Origins',spiritforged:'Spiritforged',unleashed:'Unleashed',vendetta:'Vendetta',radiance:'Radiance'};
+function blackSlab(c){const b=BKC[c.id],m=c.title.match(/#\s?(\S+)/),k=by[c.id],who=(k?k.n.split('#')[0]:[...D.champs.map(x=>x.n),'Galio','Vilemaw'].filter(n=>(' '+c.title.toLowerCase()+' ').includes(' '+n.toLowerCase()+' ')).sort((a,b)=>b.length-a.length)[0]||c.title.split('#')[0].replace(/^(.*TCG|Origins|Spiritforged|Unleashed|Vendetta|Radiance|Promos?) /,'')).trim(),set=/T1|T Worlds/.test(c.name)?'T1 Worlds':!/#\d$/.test(c.title)&&SETL[c.set]||'Promos';
+return`<div class="slab" role="img" aria-label="${esc(who)} in a black label slab"><div class="lb"><span class="co">BGS</span><span class="tx">Riftbound ${set}${c.lang?' '+esc(c.lang):''}<br>${m?'#'+esc(m[1])+' ':''}${esc(who)}</span><span class="gd"><b>10</b>Pristine</span><div class="su">${['Centering','Corners','Edges','Surface'].map(x=>`<span>${x}<b>10</b></span>`).join('')}</div></div><div class="cd">${b.q?`<img src="pics/${c.id.slice(0,8)}.jpg" alt="">`:pic(b)}</div></div>`}
+(()=>{ const D = N, $ = (i) => document.getElementById(i);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const day = (s) => +s.slice(8) + " " + M[+s.slice(5, 7) - 1] + (s.slice(0, 4) === D.as_of.slice(0, 4) ? "" : " " + s.slice(0, 4));
+  const usd = (v) => v == null ? "" : "$" + Math.round(v).toLocaleString("en-US");
+  // an estimate is not exact to the dollar
+  const near = (v) => { const p = 10 ** Math.max(0, Math.floor(Math.log10(v)) - 1); return "$" + (Math.round(v / p * 2) / 2 * p).toLocaleString("en-US", { maximumFractionDigits: 0 }); };
+  const x = (v) => v == null ? "" : (v < 10 ? v.toFixed(1) : Math.round(v)) + "x";
+  const pct = (a, b) => b ? (100 * a / b < 10 ? (100 * a / b).toFixed(1) : Math.round(100 * a / b)) + "%" : "none graded";
+  const miss = (t) => Math.round(100 * t.miss);
+  const SETS = { origin: "origins ogn", spiritforged: "spiritforged sfd", unleashed: "unleashed unl", vendetta: "vendetta ven", radiance: "radiance rad", other: "" };
+  const NICK = [["197b", "gg ez ggez"], ["#66", "launch"], ["#202b", "arcane"], ["Worlds", "t1"], ["Signature", "sig signed"], ["Overnumber", "on overnumbered"], ["Alternate Art", "alt aa"]];
+
+  const cards = D.cards.map((c) => {
+    c.title = c.name.replace(/^(Rifbound|Riftbound)?:?\s*(League of Legends?)?\s*(TCG)?\s*/i, "").replace(/^Ogn[ -]/i, "").trim() || c.name;
+    c.words = (c.title + " " + c.cat + " " + SETS[c.set] + " " + c.lang + " " + NICK.filter((n) => c.name.includes(n[0])).map((n) => n[1]).join(" ")).toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9*]+/).filter(Boolean);
+    return c;
+  });
+  function near1(a, b) { // one typo apart
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+  }
+  function rank(words, q) {
+    let s = 0;
+    for (const t of q) {
+      let b = 0;
+      for (const w of words) b = Math.max(b, w === t ? 3 : w.startsWith(t) ? 2.5 : t.length > 2 && near1(w, t) ? 1.5 : t.length > 2 && w.includes(t) ? 1 : 0);
+      if (!b) return 0;
+      s += b;
+    }
+    return s;
+  }
+  const split = (v) => v.toLowerCase().replace(/['’]/g, "").split(/[^a-z0-9*]+/).filter(Boolean);
+  const search = (v) => { const q = split(v); return q.length ? cards.map((c) => [rank(c.words, q), c]).filter((r) => r[0]).sort((a, b) => b[0] - a[0] || b[1].pop.bl - a[1].pop.bl).map((r) => r[1]) : []; };
+
+  let on = 0, hits = [];
+  function drawHits() {
+    const v = $("q").value.trim();
+    hits = search(v).slice(0, 12); on = 0;
+    $("hits").hidden = !v; $("q").setAttribute("aria-expanded", String(!!v));
+    if (hits.length) $("hits").innerHTML = hits.map((c, i) => `<button type="button" data-id="${esc(c.id)}" class="${i ? "" : "on"}"><span>${esc(c.title)}</span><b>${c.est ? near(c.est.price) : "no estimate"}</b></button>`).join("");
+    else {
+      const other = D.none.find((n) => rank(split(n), split(v)));
+      $("hits").innerHTML = "<p>" + (other ? "Alt shows no black label graded for " + esc(other) + "." : "No card found. Try the champion and the set.") + "</p>";
+    }
+  }
+  const close = () => { $("hits").hidden = true; $("q").setAttribute("aria-expanded", "false"); };
+  function pick(id, jump) {
+    const c = cards.find((k) => k.id === id); if (!c) return;
+    show(c); close(); $("q").value = "";
+    try { localStorage.setItem("rv-black-card", id); } catch (e) {}
+    if (jump) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  function basis(p) {
+    if (p[0] == null) return "No sale on Alt";
+    if (p[1] === "sales") return p[3] > 1 ? "Middle of " + p[3] + " sales, last on " + day(p[2]) : "Sold " + day(p[2]);
+    if (p[1] === "Alt estimate") return "Alt's estimate, last sold " + day(p[2]);
+    return "Last sold " + day(p[2]);
+  }
+  function show(c) {
+    const e = c.est, paid = c.sales, last = paid[0], P = c.pop;
+    const psa = c.how === "mixed_bgs" ? null : c.psa[0], bgs = c.how === "mixed_psa" ? null : c.bgs[0];
+    const top = Math.max(e ? e.price : 0, last ? last[1] : 0, psa || 0, bgs || 0);
+    const bar = (label, v, color, note) => `<div class="bar"><div><span>${label}</span><strong>${v ? usd(v) : "–"}</strong></div>${v ? `<i style="width:${Math.max(.5, 100 * v / top)}%;background:var(--${color})"></i>` : ""}<span class="soft">${note}</span></div>`;
+    let why = "", warn = "";
+    if (e) {
+      const parts = [psa && x(e.price / psa) + " the PSA 10", bgs && x(e.price / bgs) + " the BGS 10"].filter(Boolean).join(" and ");
+      why = `${parts}. ` + (e.own ? `Based on ${e.own === 1 ? "its one usable black label sale" : "its " + e.own + " black label sales, newest counting most"}, and on other black labels. In a test on past sales, half of such estimates were within ${miss(D.tests.own)}%.`
+        : `No usable black label sale yet, so this comes from other black labels, mostly ${esc(c.cat.toLowerCase())}. In a test on past sales, half of such estimates were off by more than ${miss(D.tests.first)}%.`);
+    } else why = "There aren't enough PSA 10, BGS 10 or black label sales on Alt to estimate this one.";
+    if (c.how && c.how.startsWith("mixed")) warn = `Alt mixes different versions of this card in its ${c.how === "mixed_bgs" ? "PSA 10" : "BGS 10"} sales, so that price is left out. Check the listing closely.`;
+    else if (e && c.psa[1] === "old sale") warn = "The PSA 10 price is an old sale, so this estimate is weaker.";
+    const mp = psa && bgs ? bgs / psa : null;
+    $("card").innerHTML = `
+      <div class="top">${blackSlab(c)}<div>
+        <h2>${esc(c.title)}</h2><p class="soft">${esc(c.cat)}${c.lang ? ", " + esc(c.lang) : ""} · <a href="https://alt.xyz/itm/${esc(c.id)}/research?grade=BGS-10.5">Open on Alt</a>${(c.pages || []).slice(1).map((p, i) => ` · <a href="https://alt.xyz/itm/${esc(p)}/research">page ${i + 2}</a>`).join("")}</p>
+        <p class="big">${e ? near(e.price) : "No estimate"}</p>
+        <p class="why">${e ? "Estimated black label price: " : ""}${why}</p>${warn ? `<p class="warn">${warn}</p>` : ""}
+      </div><div class="bars">
+        ${bar("PSA 10", psa, "teal", c.how === "mixed_bgs" ? "Mixed versions on Alt" : basis(c.psa))}
+        ${bar("BGS 10", bgs, "lav", c.how === "mixed_psa" ? "Mixed versions on Alt" : basis(c.bgs))}
+        ${bar("Black label, last sold", last ? last[1] : null, "gold", last ? day(last[0]) + (last[4] === "PENDING" ? ", payment pending" : "") : "Never sold on Alt")}
+      </div></div>
+      <div class="pr gemf"><h3>Gem rate</h3><div class="r"><span>PSA 10</span><b>${pct(P.p10, P.psa)}</b><div class="tk"><i class="" style="width:${P.psa ? (P.p10) / P.psa * 100 : 0}%"></i></div><small>${P.psa ? `${P.p10.toLocaleString("en-US")} of ${P.psa.toLocaleString("en-US")} graded` : "No slabs in the count"}, per ${P.psa_by}${P.psa_day ? ", " + day(P.psa_day) : ""}</small></div><div class="r"><span>BGS 10</span><b>${pct(P.b10 + P.bl, P.bgs)}</b><div class="tk"><i class="l" style="width:${P.bgs ? (P.b10 + P.bl) / P.bgs * 100 : 0}%"></i></div><small>${P.b10} BGS 10 and ${P.bl} black label${P.bl === 1 ? "" : "s"} of ${P.bgs} graded, per Alt${P.day ? ", " + day(P.day) : ""}</small></div><div class="r"><span>Black label</span><b>${pct(P.bl, P.bgs)}</b><div class="tk"><i class="g" style="width:${P.bgs ? (P.bl) / P.bgs * 100 : 0}%"></i></div><small>${P.bl} of ${P.bgs} graded by BGS</small></div></div>
+      ${e && e.bgs10 ? `<div><h2>Is the BGS 10 cheap?</h2><p>${mp ? `It sells for ${x2(mp)} the PSA 10. ` : "There is no recent BGS 10 price. "}If buyers paid for how hard a BGS 10 is to get the way they pay for black labels, it would be ${x2(e.bgs10_x)}, or about ${near(e.bgs10)}. Buyers don't pay that today: the typical BGS 10 sells for ${x2(D.bgs_ratio)} the PSA 10.</p></div>` : ""}
+      ${paid.length ? `<div><h2>Black label sales</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Price</th><th>vs PSA 10 then</th><th>vs BGS 10 then</th></tr></thead><tbody>${paid.map((s) => `<tr><td>${day(s[0])}${s[4] === "PENDING" ? " (pending)" : ""}</td><td class="g">${usd(s[1])}</td><td>${x(s[2]) || "–"}</td><td>${x(s[3]) || "–"}</td></tr>`).join("")}</tbody></table></div>${c.unpaid ? `<p class="soft">${c.unpaid} relisted or unpaid sale${c.unpaid === 1 ? "" : "s"} left out.</p>` : ""}</div>` : ""}`;
+  }
+  function x2(v) { return v.toFixed(v < 10 ? 2 : 0).replace(/0$/, "") + "x"; }
+
+  const COLS = [["Card", (c) => c.title.toLowerCase()], ["Black labels", (c) => c.pop.bl], ["PSA 10", (c) => c.how === "mixed_bgs" ? null : c.psa[0]], ["BGS 10", (c) => c.how === "mixed_psa" ? null : c.bgs[0]], ["Last sold", (c) => c.sales[0] ? c.sales[0][1] : null], ["Estimate", (c) => c.est && c.est.price], ["vs PSA 10", (c) => c.est && c.how !== "mixed_bgs" && c.psa[0] ? c.est.price / c.psa[0] : null]];
+  let sort = 5, down = true;
+  function table() {
+    const f = COLS[sort][1], cat = $("cat").value;
+    const v = cards.filter((c) => !cat || c.cat === cat).sort((a, b) => { const p = f(a), q = f(b); if (p == null || q == null) return (p == null) - (q == null); return (p < q ? -1 : p > q ? 1 : 0) * (down ? -1 : 1); });
+    $("count").textContent = v.length + " cards, " + v.reduce((s, c) => s + c.pop.bl, 0) + " black labels graded";
+    $("all").innerHTML = "<thead><tr>" + COLS.map((c, i) => `<th${i === sort ? ` aria-sort="${down ? "descending" : "ascending"}"` : ""}><button type="button" data-s="${i}">${c[0]}</button></th>`).join("") + "</tr></thead><tbody>" +
+      v.map((c) => `<tr><td><div class="nm">${blackPic(c)}<button type="button" data-id="${esc(c.id)}">${esc(c.title)}</button></div></td><td>${c.pop.bl}</td>` + [2, 3, 4].map((i) => `<td>${usd(COLS[i][1](c)) || "–"}</td>`).join("") + `<td class="g">${c.est ? near(c.est.price) : "–"}</td><td>${x(COLS[6][1](c)) || "–"}</td></tr>`).join("") + "</tbody>";
+  }
+
+  $("cat").innerHTML = '<option value="">All categories</option>' + [...new Set(cards.map((c) => c.cat))].sort().map((k) => `<option>${esc(k)}</option>`).join("");
+  $("cat").addEventListener("change", table);
+  $("all").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; if (b.dataset.id) return pick(b.dataset.id, true); const s = +b.dataset.s; down = s === sort ? !down : s > 0; sort = s; table(); });
+  $("q").addEventListener("input", drawHits);
+  $("q").addEventListener("focus", () => { if ($("q").value.trim()) drawHits(); });
+  $("q").addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") return close();
+    if (!hits.length || $("hits").hidden) return;
+    if (ev.key === "Enter") { ev.preventDefault(); return pick(hits[on].id); }
+    if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+    ev.preventDefault(); on = (on + (ev.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+    [...$("hits").children].forEach((b, i) => { b.classList.toggle("on", i === on); if (i === on) b.scrollIntoView({ block: "nearest" }); });
+  });
+  $("hits").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) pick(b.dataset.id); });
+  document.addEventListener("click", (ev) => { if (!ev.target.closest(".find")) close(); });
+
+  const pk = D.categories["Project K"];
+  const alt = cards.filter((c) => c.pop.psa_by !== "PSA").length;
+  $("how").innerHTML = [
+    `Every paid black label sale on Alt is compared with the card's PSA 10 and BGS 10 sales within 14 days either side. That gives ${D.sales} usable sales.`,
+    "A card's own sales count most, and a sale loses half its weight every 45 days. The rest comes from other black labels: the PSA 10 price (cheap cards get bigger multiples), how rarely the card and its category get a black label, and how many exist. In the sales so far, having 1 or 10 black labels makes little difference to the multiple, but above 12 it drops.",
+    `I tested it by predicting each sale since 15 August from earlier sales only. Half the estimates were within ${miss(D.tests.own)}% for cards that had sold before, against ${miss(D.tests.last_sale)}% when just using the last sale price. For a card's first sale, half were within ${miss(D.tests.first)}%.`,
+    `PSA counts come from PSA's own report, read weekly. ${alt ? `${alt === 1 ? "One card has" : alt + " cards have"} no sure match there, so ${alt === 1 ? "it uses" : "they use"} Alt's count and say "per Alt". ` : ""}Beckett counts are Alt's copy and can run behind. The count at the time of an old sale isn't known, so today's count is used.`,
+    pk && !pk.bl ? `Alt shows no black label for any Project K card, out of ${pk.graded} graded by Beckett. The first one will show up here with a higher estimate for its rarity, but no sale backs that yet.` : "",
+  ].filter(Boolean).map((t) => "<p>" + t + "</p>").join("");
+  $("foot").textContent = "Source: Alt, " + day(D.as_of) + " " + D.as_of.slice(0, 4) + ". PSA counts: PSA's own report. Relisted and unpaid sales are left out.";
+
+  let start = null; try { start = localStorage.getItem("rv-black-card"); } catch (e) {}
+  table();
+  show(cards.find((c) => c.id === start) || search("ahri signature origins")[0] || cards[0]);
+})();
+/* ---- Market page. X = index data: psa, bgs, groups (each {id,l,n,s:start day,v:[one value a day],c:{d1,d7,d30}}), fg, prem */
+const DAY=864e5,T0=s=>Date.parse(s+'T00:00Z'),iso=t=>new Date(t).toISOString().slice(0,10),full=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const COL={projectk:'var(--l1)',origins_on:'var(--l2)',origins_sig:'var(--l3)',promos:'var(--l4)',prizewall:'var(--l5)',myindex:'var(--l6)',black_label:'var(--l7)'},p1=x=>(x>0?'+':x<0?'-':'')+Math.abs(x*100).toFixed(1)+'%',ch=x=>x==null?'':Math.abs(x)<5e-4?'0.0%':sg(x,p1(x));
+const L=[X.psa,...X.groups].map(b=>({...b,col:COL[b.id]||'var(--ink)',t0:T0(b.s)})),end=T0(X.as_of),at=(b,t)=>b.v[Math.round((t-b.t0)/DAY)],last=b=>b.v[b.v.length-1];
+$('asof').textContent='Updated '+full(end);
+$('ad').textContent=X.days;
+{
+  const m=X.psa.c.d30,w=X.psa.c.d7;
+  $('xh').textContent=Math.abs(m)<.005?'PSA 10 prices barely moved this month':`PSA 10 prices are ${m<0?'down':'up'} ${Math.abs(m*100).toFixed(0)}% in a month`;
+  $('xp').textContent=`Riftbound's graded market in one place, from ${X.sales.toLocaleString('en-US')} sales of ${X.cards} slabs.`;
+  const chg=b=>[['1 day','d1'],['7 days','d7'],['30 days','d30']].map(([a,k])=>`<span>${a}<b>${ch(b.c[k])||'<span>No data</span>'}</b></span>`).join('');
+  $('xl').innerHTML=`<h3>Riftvesting Index, PSA 10</h3><div class="lvl">${last(X.psa).toFixed(1)}</div><p class="soft">${X.psa.n} cards, 100 on ${full(T0(X.psa.s))}</p><div class="chg">${chg(X.psa)}</div><div class="sub2"><div><b>${last(X.bgs).toFixed(1)}</b><span>BGS 10 index, ${X.bgs.n} cards. ${ch(X.bgs.c.d30)} in 30 days, 100 on ${full(T0(X.bgs.s))}</span></div><div><b>${sg(X.prem.r-1,pct(X.prem.r-1))}</b><span>usual BGS 10 price against the PSA 10 of the same card</span></div></div>`;
+  const F=X.fg,sc=F.score,P=(v,r)=>{const a=Math.PI*(1-v/100);return(150+r*Math.cos(a)).toFixed(1)+' '+(150-r*Math.sin(a)).toFixed(1)},E=[0,...F.labels.map(l=>Math.min(100,l[0]))],lab=s=>F.labels.find(l=>s<l[0])[1],wk=Math.round(F.v[F.v.length-8]);
+  $('xg').innerHTML=`<h3>Fear and Greed</h3><svg viewBox="0 0 300 172" role="img" aria-label="${sc} out of 100, ${F.label}">${E.slice(1).map((e,i)=>`<path d="M${P(E[i]+(i?.7:0),120)}A120 120 0 0 1 ${P(e-(i<4?.7:0),120)}" fill="none" stroke="var(--z${i+1})" stroke-width="18"/>`).join('')}<path d="M${P(sc,94)}L${P(sc,134)}" stroke="var(--panel)" stroke-width="11"/><path d="M${P(sc,94)}L${P(sc,134)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="30" y="170" text-anchor="middle">0</text><text x="270" y="170" text-anchor="middle">100</text></svg><div class="big">${sc}</div><strong>${F.label}</strong><span class="soft">A week ago: ${wk}, ${lab(wk)}</span>`;
+  const DEF=[['momentum','Price momentum',v=>`The indexes sit ${Math.abs(v*100).toFixed(1)}% ${v<0?'below':'above'} their 30-day average.`],['volume','Sales volume',v=>`Sales this week ran at ${Math.round(v*100)}% of the 30-day pace.`],['breadth','Cards above their average',v=>`${Math.round(v*100)}% of cards are priced above their own 30-day average.`],['population','Graded cards growing',v=>`Graded cards grew ${(v*100).toFixed(1)}% in a month. Fast growth counts as fear.`]];
+  $('xf').innerHTML=DEF.filter(d=>F.parts[d[0]]).map(d=>{const c=F.parts[d[0]];return`<div><div class="top"><b>${d[1]}</b><b>${c.score}</b></div><div class="trk"><i style="left:${Math.min(97,Math.max(3,c.score))}%"></i></div><span>${d[2](c.raw)}</span></div>`}).join('');
+}
+
+/* ---- line chart: S=[{l,col,t0,v}], one value a day */
+function chart(el,S,a,b,H,o={}){
+  const W=Math.max(280,el.clientWidth),ends=S.length>1&&W>640,m={t:14,r:ends?128:10,b:28,l:o.l||38},n=Math.round((b-a)/DAY),val=(s,t)=>s.v[Math.round((t-s.t0)/DAY)];
+  let lo=o.lo??1e9,hi=o.hi??-1e9;if(o.lo==null){for(const s of S)for(let i=0;i<=n;i++){const v=val(s,a+i*DAY);if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}}const p=(hi-lo)*.07||1;lo-=p;hi+=p}
+  const x=t=>m.l+(t-a)/(b-a||1)*(W-m.l-m.r),y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b),raw=(hi-lo)/6,mag=10**Math.floor(Math.log10(raw)),st=o.step||[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
+  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)s+=`<path d="M${m.l} ${y(v)}H${W-m.r}" stroke="var(--line)" stroke-width="1" opacity=".7"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${(+v.toFixed(4)).toLocaleString('en-US')}${o.u||''}</text>`;
+  const max=Math.max(2,Math.floor((W-m.l-m.r)/84)),mo=n/30.4;
+  if(mo<2.5){const k=Math.max(1,Math.ceil(n/max));for(let i=Math.ceil(k/3);i<=n;i+=k){const t=a+i*DAY;if(x(t)<W-m.r-16)s+=`<text x="${x(t)}" y="${H-6}" text-anchor="middle">${day(iso(t))}</text>`}}
+  else{const k=Math.max(1,Math.ceil(mo/max));let d=new Date(a);for(let i=0;;i++){d=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1));if(+d>b)break;if(i%k==0&&x(+d)<W-m.r-12)s+=`<text x="${x(+d)}" y="${H-6}" text-anchor="middle">${d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})}${d.getUTCMonth()==0||i==0?' '+d.getUTCFullYear():''}</text>`}}
+  const lb=[];
+  for(const q of S){let p='';for(let i=0;i<=n;i++){const v=val(q,a+i*DAY);if(v!=null)p+=(p?'L':'M')+x(a+i*DAY).toFixed(1)+' '+y(v).toFixed(1)}
+    let e=val(q,b),ex=b;for(;e==null&&ex>a;ex-=DAY)e=val(q,ex-DAY);
+    if(o.gap>a){const i=p.indexOf('L');if(i>0){const j=p.indexOf('L',i+1),s1=p.slice(0,j<0?p.length:j);s+=`<path d="${s1}" fill="none" stroke="${q.col}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;p='M'+p.slice(i+1)}}
+    if(o.dots)for(let i=0;i<=n;i++){const v=val(q,a+i*DAY);if(v!=null)s+=`<circle cx="${x(a+i*DAY)}" cy="${y(v)}" r="3" fill="${q.col}"/>`}
+    s+=`<path d="${p}" fill="none" stroke="${q.col}" stroke-width="${q.id=='psa10'||S.length==1?2.5:2}" stroke-linejoin="round"/><circle cx="${x(ex)}" cy="${y(e)}" r="4" fill="${q.col}"/>`;lb.push([y(e),q])}
+  if(ends){lb.sort((p,q)=>p[0]-q[0]);for(let i=1;i<lb.length;i++)lb[i][0]=Math.max(lb[i][0],lb[i-1][0]+17);const over=lb[lb.length-1][0]-(H-m.b);if(over>0){lb[lb.length-1][0]-=over;for(let i=lb.length-2;i>=0;i--)lb[i][0]=Math.min(lb[i][0],lb[i+1][0]-17)}for(const[v,q]of lb)s+=`<circle cx="${W-m.r+16}" cy="${v}" r="4" fill="${q.col}"/><text class="el" x="${W-m.r+26}" y="${v+4}">${esc(q.l)}</text>`}
+  el.innerHTML=s+`<g class="hv" hidden></g></svg><div class="tip" hidden></div>`;
+  const hv=el.querySelector('.hv'),tip=el.querySelector('.tip');let cur=null;
+  const has=i=>S.some(q=>val(q,a+i*DAY)!=null),show=(i,d)=>{i=Math.max(0,Math.min(n,i));if(!has(i)){if(d){while(i>=0&&i<=n&&!has(i))i+=d}else for(let k=1;k<=n;k++){if(has(i-k)&&i-k>=0){i-=k;break}if(has(i+k)&&i+k<=n){i+=k;break}}if(i<0||i>n)return}cur=i;const t=a+cur*DAY,R=S.map(q=>[q,val(q,t)]).filter(r=>r[1]!=null).sort((p,q)=>q[1]-p[1]);
+    hv.innerHTML=`<path d="M${x(t)} ${m.t}V${H-m.b}" stroke="var(--soft)"/>`+R.map(([q,v])=>`<circle cx="${x(t)}" cy="${y(v)}" r="5" fill="${q.col}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+    tip.hidden=false;tip.innerHTML=full(t)+R.map(([q,v])=>`<div><span><i class="dot" style="background:${q.col}"></i>${esc(q.l)}</span><b>${o.f?o.f(v):v.toFixed(1)}</b></div>`).join('');
+    let l=x(t)+14;if(l+tip.offsetWidth>W)l=x(t)-14-tip.offsetWidth;tip.style.left=Math.max(0,l)+'px'},hide=()=>{cur=null;hv.innerHTML='';tip.hidden=true};
+  hv.removeAttribute('hidden');
+  el.onpointermove=e=>show(Math.round(((e.clientX-el.getBoundingClientRect().left)-m.l)/(W-m.l-m.r)*n));el.onpointerdown=el.onpointermove;el.onpointerleave=hide;el.onblur=hide;
+  el.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();cur==null?show(n):show(cur+k,k)}else if(e.key=='Escape')hide()};
+}
+
+/* ---- index chart: lines and range picked by the visitor */
+const RG=[['1m','1 month',30],['3m','3 months',91],['6m','6 months',182],['all','All',1e5]];
+let on=(LS.get('xl')||'psa10').split(',').filter(i=>L.some(b=>b.id==i)),rg=RG.some(r=>r[0]==LS.get('xr'))?LS.get('xr'):'all';if(!on.length)on=['psa10'];
+function index(){
+  LS.set('xl',on.join());LS.set('xr',rg);
+  $('xc').innerHTML=L.map(b=>`<button type="button" data-l="${b.id}" aria-pressed="${on.includes(b.id)}"><i class="dot" style="background:${b.col}"></i>${esc(b.l)}</button>`).join('');
+  $('xr').innerHTML=RG.map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${r[0]==rg}">${r[1]}</button>`).join('');
+  let S=L.filter(b=>on.includes(b.id)),a=Math.max(end-RG.find(r=>r[0]==rg)[2]*DAY,Math.min(...S.map(b=>b.t0)));
+  if(S.length>1){a=Math.max(a,...S.map(b=>b.t0));const z=a;S=S.map(b=>({...b,v:b.v.map(v=>v/at(b,z)*100)}));$('xn').textContent=`All lines start at 100 on ${full(a)} so you can compare them. That is the first day in this range that every line has a price.`}
+  else $('xn').textContent='Pick more than one line to compare them.';
+  chart($('xi'),S,a,end,innerWidth<700?300:380);
+}
+$('xc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.l;if(on.includes(i)){if(on.length>1)on=on.filter(x=>x!=i)}else on.push(i);index();$('xc').querySelector(`[data-l=${i}]`).focus()};
+$('xr').onclick=e=>{const b=e.target.closest('button');if(b){rg=b.dataset.r;index();$('xr').querySelector(`[data-r="${rg}"]`).focus()}};
+table('gt2',L,[['Line',b=>b.l,b=>`<i class="dot" style="background:${b.col}"></i><b class="cn">${esc(b.l)}</b>`],['Cards',b=>b.n,b=>b.n],['7 days',b=>b.c.d7,b=>ch(b.c.d7)],['30 days',b=>b.c.d30,b=>`<b>${ch(b.c.d30)}</b>`],['Since start',b=>last(b),b=>ch(last(b)/100-1)],['Started',b=>b.s,b=>full(b.t0)]],3);
+$('xm').innerHTML=X.groups.map(b=>`<h3>${esc(b.l)}, ${b.m.length} cards</h3><p class="soft">${esc(b.a)}</p><ul class="mem">${b.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+$('xd').ontoggle=()=>{if(!$('xt').innerHTML){const A=[L[0],{...X.bgs,t0:T0(X.bgs.s)},...L.slice(1),{l:'Fear and Greed',t0:T0(X.fg.s),v:X.fg.v}];let h='';for(let t=end;t>=L[0].t0;t-=DAY)h+=`<tr><td>${full(t)}</td>${A.map((b,i)=>{const v=at(b,t);return`<td>${v==null?'':i==A.length-1?Math.round(v):v.toFixed(1)}</td>`}).join('')}</tr>`;$('xt').innerHTML=`<table><thead><tr><th>Date</th>${A.map(b=>`<th>${esc(b.l)}</th>`).join('')}</tr></thead><tbody>${h}</tbody></table>`}};
+
+/* ---- grading history: all of PSA's report, five cards week by week, the week's fastest growers, then every card */
+const GR=X.grading,int=v=>Math.round(v).toLocaleString('en-US'),pc1=(a,b)=>b?(a/b*100).toFixed(a/b>.995?0:1)+'%':'';
+let gs=0;
+{
+  const A=GR.all,S=GR.sets.find(s=>s.grader=='PSA'),mx=Math.max(...S.cards.flatMap(c=>[...c.w.map(w=>w.new_10),c.now?.new_10||0]),1);
+  $('yh').textContent=`PSA has graded ${int(A.t)} Riftbound cards`;
+  $('yp').textContent=`${Math.round(A.t10/A.t*100)} of every 100 came back as a 10. The more 10s there are, the easier a card is to find.`;
+  $('ys').innerHTML=[[int(A.t10),'PSA 10s'],[Math.round(A.t10/A.t*100)+'%','got a 10'],[int(A.n),'different cards graded'],[full(T0(A.d)),"PSA's own report read"]].map(x=>`<div><span>${x[1]}</span><strong>${x[0]}</strong></div>`).join('');
+  const gr2=(n,a,b,lav)=>`<div title="${int(a)} of ${int(b)} graded"><span>${n}</span><b>${Math.round(a/b*100)}%</b></div><div class="bar" role="img" aria-label="${n}: ${int(a)} of ${int(b)} graded"><i style="width:${a/b*100}%${lav?';background:var(--lav)':''}"></i></div>`;
+  $('yc').innerHTML=S.cards.map(c=>{const k=C.find(k=>k.id.startsWith(c.id)),l=c.p.at(-1),f=c.p[0],W=[...c.w,...(c.now?[{date:l[0],new_10:c.now.new_10,days:c.now.days}]:[])].slice(-7);
+    return`<div><div class="ph">${k?.b?`<img src="slabs/${c.id}.jpg" alt="${esc(c.l)} PSA 10" loading="lazy">`:k?pic(k):''}</div><strong>${int(l[2])}</strong>PSA 10s<small>${esc(c.l)}</small><div class="g2"><span class="gl">Gem rate</span>${gr2('PSA 10',l[2],l[1])}${k?.p.BGS?gr2('BGS 10',k.p.BGS.t10,k.p.BGS.t,1):''}</div><div class="wks" role="img" aria-label="${W.map(w=>`to ${day(w.date)}: ${w.new_10}`).join(', ')}">${W.map(w=>`<span title="${w.days?w.days+' days':'Week'} to ${day(w.date)}">${w.new_10}<i style="height:${Math.max(0,w.new_10)/mx*88}px"></i></span>`).join('')}</div><div class="wke"><span>${day(W[0].date)}</span><span>${day(W.at(-1).date)}</span></div><small>${(l[2]/f[2]).toFixed(1)}x as many as on ${day(f[0])}</small></div>`}).join('');
+  const src=`PSA counts of these five to ${full(T0(S.report_to))} are from PSA's population report, compiled by ${GR.by}.${S.psa_from?` From ${full(T0(S.psa_from))} we read them from PSA ourselves, about once a week.`:''}`,nw=S.cards.find(c=>c.now)?.now;
+  $('ag').textContent=src;$('yn').textContent=`Each bar is the number of new PSA 10s in a week, all on the same scale.${nw?` The gold one is the newest count${nw.days!=7?`, ${nw.days} days so far`:''}.`:''} ${src} BGS counts are Alt's, and a BGS 10 is a Pristine 10 or a Black Label.`;
+}
+const cnt=(c,g)=>c.p[g]?.t||0,ten=(c,g)=>c.p[g]?.t10||0,gem=(c,g)=>cnt(c,g)>=10?ten(c,g)/cnt(c,g):null,gb=v=>v==null?'':`<span class="gem"><span>${(v*100).toFixed(0)}%</span><i style="--p:${v*100}%"></i></span>`;
+table('yt',C.filter(c=>first(c)&&c.p.PSA?.src&&cnt(c,'PSA')),[['Card',c=>c.n,c=>name(c)],['PSA 10s',c=>ten(c,'PSA'),c=>`<b>${int(ten(c,'PSA'))}</b>`],['Graded by PSA',c=>cnt(c,'PSA'),c=>int(cnt(c,'PSA'))],['Got a PSA 10',c=>gem(c,'PSA')??-1,c=>gb(gem(c,'PSA'))],['BGS 10s',c=>ten(c,'BGS'),c=>c.p.BGS?int(ten(c,'BGS')):''],['Graded by BGS',c=>cnt(c,'BGS'),c=>c.p.BGS?int(cnt(c,'BGS')):''],['Got a BGS 10',c=>gem(c,'BGS')??-1,c=>gb(gem(c,'BGS'))],['PSA 10 price',c=>c.g['PSA 10']?.m||0,c=>c.g['PSA 10']?usd(c.g['PSA 10'].m):'']],1);
+{const S=GR.sets.find(s=>s.grader=='PSA'),R=S.cards.flatMap(c=>c.p.map((p,i)=>[p,c.l,i?p[2]-c.p[i-1][2]:null])).sort((p,q)=>p[0][0]<q[0][0]?1:p[0][0]>q[0][0]?-1:0);
+$('ya').innerHTML=`<table><thead><tr><th>Date</th><th>Card</th><th>Read from</th><th>All grades</th><th>10</th>${S.breakdown.map(h=>`<th>${esc(h)}</th>`).join('')}<th>New 10s</th></tr></thead><tbody>${R.map(([p,l,n])=>`<tr><td>${full(T0(p[0]))}</td><td>${esc(l)}</td><td>${{report:'PSA report, '+GR.by,psa:'PSA',alt:'Alt'}[p[3]]}</td><td>${int(p[1])}</td><td>${int(p[2])}</td>${p[4].map(v=>`<td>${int(v)}</td>`).join('')}<td>${n==null?'':(n<0?'':'+')+int(n)}</td></tr>`).join('')}</tbody></table>`}
+function grading(){
+  const G=GR.growth,g=G[gs],top=g.r.slice(0,10),mx=top[0]?.[1]||1;
+  $('yg').innerHTML=G.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==gs}">${s.g} 10s</button>`).join('');
+  $('yr').innerHTML=top.map(([id,n,now])=>{const c=by[id];return`<div>${name(c)}<div class="tr1"><i style="width:${n/mx*62}%"></i><b>+${int(n)}<small>${int(now-n)} to ${int(now)}</small></b></div></div>`}).join('');
+  $('yq').textContent=`${day(g.a)} to ${day(g.b)}, out of the ${g.n} cards we have both counts for. ${g.src=='PSA'?"Counted from PSA's own report.":`Counts here are Alt's copy of the ${g.g} report, which can run some days behind.`}${g.g=='BGS'?' BGS 10 is Pristine 10 and Black Label together.':''}`;
+}
+$('yg').onclick=e=>{const b=e.target.closest('button');if(b){gs=+b.dataset.i;grading();$('yg').children[gs].focus()}};
+
+/* ---- black labels: the lookup itself is BLACK-JS above */
+{const r=N.cards.flatMap(c=>c.sales.map(s=>s[2]).filter(Boolean));$('bkh').textContent=`Black labels usually sell for ${med(r).toFixed(1)} times the PSA 10`}
+
+grade();boxes();grading();
+document.querySelectorAll('nav a').forEach(a=>a.dataset.v=a.hash.slice(1));
+/* ---- links to every tool, with that tool's own headline and first picture */
+$('xo').innerHTML=[...document.querySelectorAll('nav a')].slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${a.textContent}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
+
+/* ---- pages */
+const V=['market','moves','highs','champions','grading','easy','grade','boxes','gaps','signed','black','about'];
+const draw=()=>{if(!$('v-market').hidden){index();chart($('xk'),[{l:'Fear and Greed',col:'var(--gold)',t0:T0(X.fg.s),v:X.fg.v}],T0(X.fg.s),end,220,{lo:0,hi:100,step:25,f:v=>Math.round(v)})}};
+/* On riftvesting.com golive.py sets PATHS, so every page has a plain address (/boxes). Without it (the test page) links stay #boxes. */
+const PT=window.PATHS,pageNow=()=>{const h=location.hash.slice(1);if(V.includes(h)){if(PT)history.replaceState(null,'','/'+PT[h]);return h}return PT&&V.find(v=>PT[v]==location.pathname.replace(/^\/|\/$|\.html$/g,''))||V[0]};
+if(PT){document.querySelectorAll('a[href^="#"]').forEach(a=>{const v=a.hash.slice(1);if(V.includes(v)){a.dataset.v=v;a.href='/'+PT[v]}});
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-v]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.pathname!=location.pathname)history.pushState(null,'',a.pathname);go(1)});
+addEventListener('popstate',()=>go())}
+function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw()}
+addEventListener('hashchange',go);let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!=wd){wd=innerWidth;draw()}});
+go();
+
+document.getElementById('status').hidden=true;
+}).catch(e=>{console.error(e);document.getElementById('status').textContent="The prices didn't load. Reload the page to try again."});
+</script>
+</body>
+</html>
