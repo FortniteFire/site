@@ -10,6 +10,9 @@
     else send({ path: p, referrer: '' });
     last = p;
   };
+  // the page may have drawn itself before this file arrived: count that first page now
+  const st = document.getElementById('status');
+  if (st && st.hidden) hit();
   const g = document.getElementById('gd');
   if (g) new MutationObserver(() => {
     const h = g.open && g.querySelector('#gdh');
