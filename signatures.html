@@ -371,6 +371,7 @@ function table(id,rows,cols,sort,dir=-1,show=15){
   draw();
 }
 const slab=(c,s='s')=>`<img class="sl" src="slabs/${c.id.slice(0,8)}${s}.jpg" alt="" loading="lazy">`,pic=c=>c.i==null?c.b?slab(c):'<i class="pc"></i>':`<i class="pc" style="background:url(cards.jpg) -${c.i%20*56}px -${(c.i/20|0)*78}px/1120px ${D.rows*78}px"></i>`; // cards.jpg holds every card, 20 across
+document.addEventListener('error',e=>{const t=e.target;if(!t.matches?.('img.sl'))return;const c=C.find(c=>t.src.includes('/'+c.id.slice(0,8)));t.outerHTML=c&&c.i!=null?pic(c):'<i class="pc"></i>'},true); // a slab photo that isn't on the server: show the card
 const name=(c,gr,x='')=>`<div class="nm">${gr=='PSA 10'&&c.b?slab(c):pic(c)}<span><b class="cn">${esc(c.n)}</b><small>${esc(c.s)}</small>${x}</span></div>`;
 
 const num=i=>parseFloat($(i).value.replace(/[^0-9.]/g,''));
@@ -425,7 +426,7 @@ function gapCard(o){
   return`<div class="c">${im(o.c)}<div class="pr"><h3>${esc(o.c.n)}</h3><p class="soft">${esc(o.s)}</p><h4>Gem rate</h4>${o.P[0]?vr('PSA 10',p0(o.hp),o.hp,`${n0(o.P[1])} of ${n0(o.P[0])} graded`):vr('PSA 10','',0,'No count yet')}${o.B[0]?vr('BGS 10',p0(o.hb),o.hb,`${n0(o.B[1])} of ${n0(o.B[0])} graded`,1):vr('BGS 10','',0,'No count yet')}<h4>Price</h4>${vr('PSA 10',o.p&&usd(o.p.m),bw(o.p),sold(o.p))}${vr('BGS 10',o.b&&usd(o.b.m),bw(o.b),sold(o.b,o.mx),1)}</div><p class="end">${o.P[0]<20||o.B[0]<20?'Too few graded to compare PSA with BGS':k?`A BGS 10 is <b>${k.toFixed(1)}x</b> harder to get`:'No BGS 10 so far'}${o.r?d?` and sells for ${sg(d,`<b>${Math.abs(d)}% ${d>0?'more':'less'}</b>`)}`:' and sells for the same':''}.</p></div>`}
 function gaps(){
   const q=$('pq').value.trim().toLowerCase().replace(/['’]/g,'');if(q)pi=0; // a search looks through every card, so it leaves the orders that only hold a few
-  const[,f,dir,ok]=PO[pi],r=(q?BA??=[...B,...D.rest.map(gapOf)]:B).filter(o=>q?q.split(/\s+/).filter(w=>!['the','of','a'].includes(w)).every(w=>o.q.includes(w)):!ok||ok(o)).sort((a,b)=>(f(a)-f(b))*dir);
+  const[,f,dir,ok]=PO[pi],r=(q?BA??=[...B,...D.rest.map(gapOf)]:B).filter(o=>q?q.split(/\s+/).filter(w=>!['the','of','a'].includes(w)).every(w=>/^\d{1,3}[a-z]?\*?$/.test(w)?o.q.match(/#0*(\S+)/)?.[1].startsWith(w.replace(/^0+/,'')):o.q.includes(w)):!ok||ok(o)).sort((a,b)=>(f(a)-f(b))*dir);
   $('pc').innerHTML=PO.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==pi}">${x[0]}</button>`).join('');
   $('pk').textContent=q?`${r.length} ${r.length==1?'card':'cards'} found, out of all ${BA.length} we have.`:ok?`${r.length} of the ${BP.length} cards where a PSA 10 and a BGS 10 both sold recently. The other ${B.length-BP.length} can't be compared on price.`:`All ${B.length} cards that PSA and BGS both graded at least 20 times.`;
   $('pt').innerHTML=r.slice(0,pn).map(gapCard).join('')||'<p class="soft">We have no card with that name. Try only the champion or the number.</p>';
