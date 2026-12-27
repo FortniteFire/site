@@ -45,7 +45,7 @@ th[aria-sort] button{color:var(--gold)}
 td button{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .cn{font-weight:500}.up{color:var(--teal)}.dn{color:var(--rose)}.key{font-weight:600}
 .opts{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.opts label{width:190px}
-.nm,.item>div{display:flex;gap:12px;align-items:center}.pc{flex:none;width:56px;height:78px;border-radius:4px;background:var(--panel)}
+.nm,.item>div{display:flex;gap:12px;align-items:center}.sl{flex:none;display:block;width:62px;height:104px;border-radius:4px;background:var(--panel)}.pc{flex:none;width:56px;height:78px;border-radius:4px;background:var(--panel)}
 .wrap{display:inline-block;text-align:right;white-space:normal;min-width:180px}
 .x{font:inherit;font-size:14px;color:var(--soft);background:none;border:0;min-height:44px;cursor:pointer;text-decoration:underline}
 .sum{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:22px}.sum div>span{display:block;color:var(--soft);font-size:14px}.sum strong{font-size:28px;font-weight:600}
@@ -81,7 +81,7 @@ dialog h4{font-size:16px;font-weight:600;margin:18px 0 8px}
 .pr h4{font-size:14px;font-weight:600;margin:12px 0 4px}.pr .r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;margin-bottom:8px}.pr .r b{font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}.pr .r .none{font-size:14px;font-weight:400;color:var(--soft)}.pr .tk{grid-column:1/-1;height:10px;border-radius:0 4px 4px 0;background:var(--line);overflow:hidden}.pr .tk i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--teal)}.pr .tk .l{background:var(--lav)}.pr small{grid-column:1/-1;color:var(--soft);font-size:13px;line-height:1.35}.vs .end{grid-column:1/-1;border-top:1px solid var(--line);margin:6px 0 0;padding-top:10px;max-width:none}
 .pr.big h3{margin:0 0 10px;font-size:17px}.pr.big .r b{font-size:36px}.pr.big .r>span{font-size:16px}.pr.big .tk{height:16px}.pr.big p{margin:12px 0 0}.gf{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 16px}.gf .chips{display:flex;flex-wrap:wrap;gap:8px}.gf label{flex:1 1 200px;max-width:320px}
 @media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.vs .c{grid-template-columns:84px minmax(0,1fr);gap:4px 14px;padding:16px}.vs .im{width:84px;height:118px}.gf .chips button{padding:8px 12px;font-size:15px}}
-.buy{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}.buy img,.buy .pc{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:4px}.sg .fl>div::after{content:none}.sg .fl small{grid-column:1/-1;color:var(--soft);font-size:13px}.sg .fl>div{background:var(--line);border-radius:0 4px 4px 0}
+.vs .im.no{display:grid;place-items:center;border:1px dashed var(--line);border-radius:8px;color:var(--soft);font-size:13px;font-style:normal;text-align:center}.buy{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}.buy img,.buy .pc{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:4px}.buy .sl{aspect-ratio:303/510;border-radius:3px}.gt1 .sl{height:auto;aspect-ratio:303/510;border-radius:6px}.sg .fl>div::after{content:none}.sg .fl small{grid-column:1/-1;color:var(--soft);font-size:13px}.sg .fl>div{background:var(--line);border-radius:0 4px 4px 0}
 .strip{position:relative;height:34px;margin:4px 9px 0}.strip::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}.strip>*{position:absolute;top:50%;transform:translate(-50%,-50%)}.strip i{width:10px;height:10px;border-radius:50%;background:var(--soft);opacity:.55}.strip u{width:2px;height:30px;background:var(--ink)}.strip b{width:20px;height:20px;border-radius:50%;background:currentColor;border:3px solid var(--panel);box-shadow:0 0 0 2px currentColor}
 @media(max-width:560px){dialog{padding:22px 18px}.gt1 img{width:104px}.gt1{gap:16px}.gt1 .hero{font-size:42px}.bx4{grid-template-columns:1fr 1fr}.hun{gap:3px}}
 @media(min-width:900px){nav{flex-wrap:wrap}nav a{padding:10px 11px}}
@@ -150,7 +150,7 @@ main>section{min-height:60vh}
 nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 @media(min-width:641px){nav{overflow:visible;flex-wrap:wrap;gap:0 2px}}
 @media(min-width:960px){nav{flex-wrap:nowrap;gap:0;justify-content:space-between}nav a{padding:10px clamp(3px,.55vw,7px);font-size:clamp(12.5px,1.27vw,15px)}}
-main{max-width:1180px;padding:24px max(2.5vw,16px) 64px}
+main{max-width:1180px;padding:10px max(2.5vw,16px) 64px}nav{margin:2px 0 18px}#v-grading>p:first-of-type+h3{margin-top:14px}
 .duo{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin:22px 0 14px}.duo>div{background:var(--panel);border-radius:16px;padding:20px 24px}
 .duo h3{margin:0;font-size:17px}.lvl{font-size:clamp(48px,8vw,76px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .chg{display:flex;flex-wrap:wrap;gap:6px 26px;margin:6px 0 16px}.chg>span{color:var(--soft);font-size:14px}.chg b{font-size:19px;font-weight:600;display:block}
@@ -229,7 +229,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 <h2 id="ph"></h2>
 <p id="pi"></p>
 <div class="panels" id="po"></div>
-<div class="gf"><div class="chips" id="pc" role="group" aria-label="Order"></div><label><input id="pq" type="search" placeholder="Find a card" aria-label="Find a card" autocomplete="off"></label></div>
+<div class="gf"><div class="chips" id="pc" role="group" aria-label="Order"></div><label><input id="pq" type="search" placeholder="Find any card" aria-label="Find any card" autocomplete="off"></label></div>
+<p class="soft" id="pk" style="margin:0 0 12px" aria-live="polite"></p>
 <div class="vs" id="pt"></div>
 <div id="pm"></div>
 <p class="soft" id="pn" style="margin-top:16px"></p>
@@ -293,7 +294,6 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 <section id="v-grading" hidden>
 <h2 id="yh"></h2>
 <p id="yp"></p>
-<div class="sum" id="ys"></div>
 <h3 style="margin-top:36px">Five popular cards, new PSA 10s week by week</h3>
 <div class="cards ten five" id="yc"></div>
 <p class="soft" id="yn"></p>
@@ -355,6 +355,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
 const LS={get(k){try{return localStorage.getItem('rvt-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('rvt-'+k,v)}catch{}}};
+const ago=s=>day(s)+(s.slice(0,4)==D.as_of.slice(0,4)?'':' '+s.slice(0,4));
 const C=D.cards,by=Object.fromEntries(C.map(c=>[c.id,c])),first=c=>!c.s.includes('second Alt page');
 $('asof').textContent='Sales to '+day(D.as_of)+' '+D.as_of.slice(0,4)+', '+D.sales.toLocaleString('en-US')+' checked';
 
@@ -369,8 +370,8 @@ function table(id,rows,cols,sort,dir=-1,show=15){
     else if(b.className=='more'){n=1e9;draw()}};
   draw();
 }
-const pic=c=>c.i==null?'<i class="pc"></i>':`<i class="pc" style="background:url(cards.jpg) -${c.i%20*56}px -${(c.i/20|0)*78}px/1120px ${D.rows*78}px"></i>`; // cards.jpg holds every card, 20 across
-const name=(c,gr,x='')=>`<div class="nm">${pic(c)}<span><b class="cn">${esc(c.n)}</b><small>${esc(c.s)}</small>${x}</span></div>`;
+const slab=(c,s='s')=>`<img class="sl" src="slabs/${c.id.slice(0,8)}${s}.jpg" alt="" loading="lazy">`,pic=c=>c.i==null?c.b?slab(c):'<i class="pc"></i>':`<i class="pc" style="background:url(cards.jpg) -${c.i%20*56}px -${(c.i/20|0)*78}px/1120px ${D.rows*78}px"></i>`; // cards.jpg holds every card, 20 across
+const name=(c,gr,x='')=>`<div class="nm">${gr=='PSA 10'&&c.b?slab(c):pic(c)}<span><b class="cn">${esc(c.n)}</b><small>${esc(c.s)}</small>${x}</span></div>`;
 
 const num=i=>parseFloat($(i).value.replace(/[^0-9.]/g,''));
 
@@ -409,23 +410,25 @@ for(const i of['fee','skill','cap']){const v=LS.get(i);if(v!=null)$(i).value=v;$
 /* ---- 3. BGS vs PSA: gem rate first, then price. A BGS 10 under half the PSA 10 price means the Alt page mixes versions, so that price is left out */
 {
 const med=l=>{l=[...l].sort((a,b)=>a-b);return(l[l.length-1>>1]+l[l.length>>1])/2},n0=x=>x.toLocaleString('en-US');
-const B=D.gaps.map(e=>{const mx=e.p&&e.b&&e.b.m<e.p.m/2,b=mx?null:e.b;return{...e,c:by[e.id],s:by[e.id].s.replace(/ \((other|second) Alt page\)/,''),b,mx,hp:e.P[1]/e.P[0],hb:e.B[1]/e.B[0],r:e.p&&b?b.m/e.p.m:null}});
+const gapOf=e=>{const c=e.c||by[e.id],mx=e.p&&e.b&&e.b.m<e.p.m/2,b=mx?null:e.b;return{...e,c,s:c.s.replace(/ \((other|second) Alt page\)/,''),q:(c.n+' '+c.s+' '+(e.t||'')).toLowerCase().replace(/['’]/g,''),b,mx,hp:e.P[1]/e.P[0],hb:e.B[1]/e.B[0],r:e.p&&b&&!e.p.old&&!b.old?b.m/e.p.m:null}},B=D.gaps.map(gapOf);let BA; // BA: every card, only for the search
 const mp=med(B.map(o=>o.hp)),mb=med(B.map(o=>o.hb)),BP=B.filter(o=>o.r),mr=med(BP.map(o=>o.r)),p0=x=>(x>0&&x<.01?'<1':Math.round(x*100))+'%';
-const vr=(l,v,w,note,lav)=>`<div class="r"><span>${l}</span><b${v?'':' class="none"'}>${v||note}</b>${v?`<div class="tk"><i${lav?' class="l"':''} style="width:${(w*100).toFixed(1)}%"></i></div>`:''}${v&&note?`<small>${note}</small>`:''}</div>`;
+const vr=(l,v,w,note,lav)=>`<div class="r"><span>${l}</span><b${v?'':' class="none"'}>${v||note}</b>${v&&w!=null?`<div class="tk"><i${lav?' class="l"':''} style="width:${(w*100).toFixed(1)}%"></i></div>`:''}${v&&note?`<small>${note}</small>`:''}</div>`;
 $('ph').textContent=`PSA gives a 10 to ${Math.round(mp*100)} of 100 cards, BGS to ${Math.round(mb*100)}`;
 $('pi').textContent=`The typical result for the ${B.length} cards that both companies graded at least 20 times. ${B.some(o=>o.hb>o.hp)?'BGS is stricter on nearly all of them.':'BGS is stricter on every one of them.'}`;
 $('po').innerHTML=`<div class="pr big"><h3>Gem rate</h3>${vr('PSA 10',p0(mp),mp)}${vr('BGS 10',p0(mb),mb,'',1)}<p>A BGS 10 is about ${(mp/mb).toFixed(1)}x harder to get.</p></div><div class="pr big"><h3>Price</h3>${vr('PSA 10','$100',1/Math.max(1,mr))}${vr('BGS 10',usd(mr*100),mr/Math.max(1,mr),'',1)}<p>For every $100 a PSA 10 sells for. Typical of ${BP.length} cards with recent sales of both.</p></div>`;
 const PO=[['Most graded',o=>o.P[0]+o.B[0],-1],['Biggest gem rate gap',o=>o.hp-o.hb,-1],['Closest gem rate',o=>o.hp-o.hb,1],['BGS 10 sells for more',o=>o.r,-1,o=>o.r>1],['PSA 10 sells for more',o=>o.r,1,o=>o.r&&o.r<1]];
 let pi=0,pn=10;
-const im=c=>c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?'<i class="im"></i>':`<i class="im" style="background:url(cards.jpg) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
-const sold=(x,mx)=>x?(x.n>1?`${x.n} sales, last on ${day(x.d)}`:`Sold ${day(x.d)}`):mx?'Unclear, two versions mixed':'No recent sale';
+const im=c=>c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?c.b?`<img class="im" src="slabs/${c.id.slice(0,8)}.jpg" alt="" loading="lazy" style="height:auto">`:'<i class="im no">No photo yet</i>':`<i class="im" style="background:url(cards.jpg) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
+const cur=x=>x&&!x.old?x.m:0,sold=(x,mx)=>x?x.old?`Last sale ${ago(x.d)}, too old to compare`:(x.n>1?`${x.n} sales, last on ${day(x.d)}`:`Sold ${day(x.d)}`):mx?'Unclear, two versions mixed':'No recent sale';
 function gapCard(o){
-  const top=Math.max(o.p?.m||0,o.b?.m||0)||1,k=o.hb?o.hp/o.hb:0,d=o.r&&Math.round((o.r-1)*100);
-  return`<div class="c">${im(o.c)}<div class="pr"><h3>${esc(o.c.n)}</h3><p class="soft">${esc(o.s)}</p><h4>Gem rate</h4>${vr('PSA 10',p0(o.hp),o.hp,`${n0(o.P[1])} of ${n0(o.P[0])} graded`)}${vr('BGS 10',p0(o.hb),o.hb,`${n0(o.B[1])} of ${n0(o.B[0])} graded`,1)}<h4>Price</h4>${vr('PSA 10',o.p&&usd(o.p.m),(o.p?.m||0)/top,sold(o.p))}${vr('BGS 10',o.b&&usd(o.b.m),(o.b?.m||0)/top,sold(o.b,o.mx),1)}</div><p class="end">${k?`A BGS 10 is <b>${k.toFixed(1)}x</b> harder to get`:'No BGS 10 so far'}${o.r?d?` and sells for ${sg(d,`<b>${Math.abs(d)}% ${d>0?'more':'less'}</b>`)}`:' and sells for the same':''}.</p></div>`}
+  const top=Math.max(cur(o.p),cur(o.b))||1,bw=x=>x?.old?null:cur(x)/top,k=o.hb?o.hp/o.hb:0,d=o.r&&Math.round((o.r-1)*100);
+  return`<div class="c">${im(o.c)}<div class="pr"><h3>${esc(o.c.n)}</h3><p class="soft">${esc(o.s)}</p><h4>Gem rate</h4>${o.P[0]?vr('PSA 10',p0(o.hp),o.hp,`${n0(o.P[1])} of ${n0(o.P[0])} graded`):vr('PSA 10','',0,'No count yet')}${o.B[0]?vr('BGS 10',p0(o.hb),o.hb,`${n0(o.B[1])} of ${n0(o.B[0])} graded`,1):vr('BGS 10','',0,'No count yet')}<h4>Price</h4>${vr('PSA 10',o.p&&usd(o.p.m),bw(o.p),sold(o.p))}${vr('BGS 10',o.b&&usd(o.b.m),bw(o.b),sold(o.b,o.mx),1)}</div><p class="end">${o.P[0]<20||o.B[0]<20?'Too few graded to compare PSA with BGS':k?`A BGS 10 is <b>${k.toFixed(1)}x</b> harder to get`:'No BGS 10 so far'}${o.r?d?` and sells for ${sg(d,`<b>${Math.abs(d)}% ${d>0?'more':'less'}</b>`)}`:' and sells for the same':''}.</p></div>`}
 function gaps(){
-  const q=$('pq').value.trim().toLowerCase(),[,f,dir,ok]=PO[pi],r=B.filter(o=>(q||!ok||ok(o))&&(!q||q.split(/\s+/).every(w=>(o.c.n+' '+o.s).toLowerCase().includes(w)))).sort((a,b)=>(f(a)-f(b))*dir);
+  const q=$('pq').value.trim().toLowerCase().replace(/['’]/g,'');if(q)pi=0; // a search looks through every card, so it leaves the orders that only hold a few
+  const[,f,dir,ok]=PO[pi],r=(q?BA??=[...B,...D.rest.map(gapOf)]:B).filter(o=>q?q.split(/\s+/).filter(w=>!['the','of','a'].includes(w)).every(w=>o.q.includes(w)):!ok||ok(o)).sort((a,b)=>(f(a)-f(b))*dir);
   $('pc').innerHTML=PO.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==pi}">${x[0]}</button>`).join('');
-  $('pt').innerHTML=r.slice(0,pn).map(gapCard).join('')||'<p class="soft">No card with that name was graded 20 times by both. Try another order or name.</p>';
+  $('pk').textContent=q?`${r.length} ${r.length==1?'card':'cards'} found, out of all ${BA.length} we have.`:ok?`${r.length} of the ${BP.length} cards where a PSA 10 and a BGS 10 both sold recently. The other ${B.length-BP.length} can't be compared on price.`:`All ${B.length} cards that PSA and BGS both graded at least 20 times.`;
+  $('pt').innerHTML=r.slice(0,pn).map(gapCard).join('')||'<p class="soft">We have no card with that name. Try only the champion or the number.</p>';
   $('pm').innerHTML=r.length>pn?`<button class="more">Show all ${r.length}</button>`:'';
 }
 $('pc').onclick=e=>{const b=e.target.closest('button');if(b){pi=+b.dataset.i;pn=10;gaps();$('pc').children[pi].focus()}};$('pm').onclick=e=>{if(e.target.closest('button')){pn=1e9;gaps()}};$('pq').oninput=()=>{pn=10;gaps()};gaps();
@@ -532,13 +535,13 @@ table('ut',U,[['Card',o=>o.a.n,o=>`<button class="op" data-u="${o.a.id}" aria-ha
 function sigSheet(id){
   const o=U.find(o=>o.a.id==id);if(!o)return;
   const{a,b,x,y,r}=o,cl=r<5?'dn':'up',l=[...U].sort((p,q)=>q.r-p.r),rk=l.indexOf(o)+1,mr=med(U.map(q=>q.r)),mx=l[0].r,at=v=>(v/mx*100).toFixed(1)+'%',n0=v=>v.toLocaleString('en-US'),A=a.p.PSA,B=b.p.PSA,fw=B.t10/A.t10;
-  const im=c=>c.q?`<img src="pics/${c.id.slice(0,8)}.jpg" alt="">`:pic(c),row=(t,v,w,c,n)=>`<div class="fl"><span>${t}</span><b>${v}</b><div><i style="width:${(w*100).toFixed(1)}%;background:var(--${c})"></i></div><small>${n}</small></div>`;
+  const im=c=>c.b?slab(c,''):c.q?`<img src="pics/${c.id.slice(0,8)}.jpg" alt="">`:pic(c),row=(t,v,w,c,n)=>`<div class="fl"><span>${t}</span><b>${v}</b><div><i style="width:${(w*100).toFixed(1)}%;background:var(--${c})"></i></div><small>${n}</small></div>`;
   const sold=g=>g.n>1?`${g.n} sales in 45 days, last on ${day(g.s[0][0])}`:`Sold ${day(g.s[0][0])}`,big=Math.max(x.m,y.m),mt=Math.max(A.t10,B.t10),st=r>=1.05?Math.floor(r):0;
   const both=(k,t)=>a.g[k]&&b.g[k]&&!a.g[k].mix&&!b.g[k].mix&&[(a.g[k].m/b.g[k].m).toFixed(1)+'x',`${t}, ${usd(a.g[k].m)} signed against ${usd(b.g[k].m)}`];
   const bx=[x.c30!=null&&[x.c30,`signed PSA 10 sales in 30 days, unsigned had ${y.c30??0}`],a.h&&a.h[0]>x.m&&[pct(x.m/a.h[0]-1),`signed, from its top of ${usd(a.h[0])} on ${day(a.h[1])}`],b.h&&b.h[0]>y.m&&[pct(y.m/b.h[0]-1),`unsigned, from its top of ${usd(b.h[0])} on ${day(b.h[1])}`],both('Raw','as raw cards'),both('BGS 10','as BGS 10s'),[usd(x.m+y.m),'to own both as a PSA 10']].filter(Boolean).slice(0,4);
   delete $('gd').dataset.g;
   $('gc').innerHTML=`<div class="gt1">${im(a)}<div><h3 id="gdh">${esc(a.n)}</h3><p class="soft">${esc(a.s)}</p><div class="hero ${cl}">${r.toFixed(1)}x</div><p>the price of the unsigned card. The signature costs <b>${usd(x.m-y.m)}</b> extra.</p></div></div>
-  ${st?`<h4>One signed card buys ${st} unsigned</h4><div class="buy" role="img" aria-label="${st} unsigned cards for one signed">${Array.from({length:st},()=>im(b)).join('')}</div>`:''}
+  ${st?`<h4>One signed card buys ${st} unsigned</h4><div class="buy" role="img" aria-label="${st} unsigned cards for one signed">${Array.from({length:st},()=>b.b?slab(b):im(b)).join('')}</div>`:''}
   <h4>PSA 10 price</h4><div class="fls sg">${row('Signed',usd(x.m),x.m/big,'gold',sold(x))}${row('Unsigned',usd(y.m),y.m/big,'teal',sold(y))}</div>
   <h4>Number of PSA 10s</h4><div class="fls sg">${row('Signed',n0(A.t10),A.t10/mt,'gold',`${n0(A.t)} graded, ${Math.round(A.t10/A.t*100)}% got a 10`)}${row('Unsigned',n0(B.t10),B.t10/mt,'teal',`${n0(B.t)} graded, ${Math.round(B.t10/B.t*100)}% got a 10`)}</div>
   <p class="soft">${fw>=1.05?`Signed 10s are ${fw.toFixed(1)}x rarer and cost ${r.toFixed(1)}x as much.`:`There are ${fw<=.95?'more signed 10s than unsigned ones':'about as many signed 10s as unsigned ones'}, and signed costs ${r.toFixed(1)}x as much.`}</p>
@@ -766,7 +769,6 @@ let gs=0;
   const A=GR.all,S=GR.sets.find(s=>s.grader=='PSA'),mx=Math.max(...S.cards.flatMap(c=>[...c.w.map(w=>w.new_10),c.now?.new_10||0]),1);
   $('yh').textContent=`PSA has graded ${int(A.t)} Riftbound cards`;
   $('yp').textContent=`${Math.round(A.t10/A.t*100)} of every 100 came back as a 10. The more 10s there are, the easier a card is to find.`;
-  $('ys').innerHTML=[[int(A.t10),'PSA 10s'],[Math.round(A.t10/A.t*100)+'%','got a 10'],[int(A.n),'different cards graded'],[full(T0(A.d)),"PSA's own report read"]].map(x=>`<div><span>${x[1]}</span><strong>${x[0]}</strong></div>`).join('');
   const gr2=(n,a,b,lav)=>`<div title="${int(a)} of ${int(b)} graded"><span>${n}</span><b>${Math.round(a/b*100)}%</b></div><div class="bar" role="img" aria-label="${n}: ${int(a)} of ${int(b)} graded"><i style="width:${a/b*100}%${lav?';background:var(--lav)':''}"></i></div>`;
   $('yc').innerHTML=S.cards.map(c=>{const k=C.find(k=>k.id.startsWith(c.id)),l=c.p.at(-1),f=c.p[0],W=[...c.w,...(c.now?[{date:l[0],new_10:c.now.new_10,days:c.now.days}]:[])].slice(-7);
     return`<div><div class="ph">${k?.b?`<img src="slabs/${c.id}.jpg" alt="${esc(c.l)} PSA 10" loading="lazy">`:k?pic(k):''}</div><strong>${int(l[2])}</strong>PSA 10s<small>${esc(c.l)}</small><div class="g2"><span class="gl">Gem rate</span>${gr2('PSA 10',l[2],l[1])}${k?.p.BGS?gr2('BGS 10',k.p.BGS.t10,k.p.BGS.t,1):''}</div><div class="wks" role="img" aria-label="${W.map(w=>`to ${day(w.date)}: ${w.new_10}`).join(', ')}">${W.map(w=>`<span title="${w.days?w.days+' days':'Week'} to ${day(w.date)}">${w.new_10}<i style="height:${Math.max(0,w.new_10)/mx*88}px"></i></span>`).join('')}</div><div class="wke"><span>${day(W[0].date)}</span><span>${day(W.at(-1).date)}</span></div><small>${(l[2]/f[2]).toFixed(1)}x as many as on ${day(f[0])}</small></div>`}).join('');
@@ -774,7 +776,7 @@ let gs=0;
   $('ag').textContent=src;$('yn').textContent=`Each bar is the number of new PSA 10s in a week, all on the same scale.${nw?` The gold one is the newest count${nw.days!=7?`, ${nw.days} days so far`:''}.`:''} ${src} BGS counts are Alt's, and a BGS 10 is a Pristine 10 or a Black Label.`;
 }
 const cnt=(c,g)=>c.p[g]?.t||0,ten=(c,g)=>c.p[g]?.t10||0,gem=(c,g)=>cnt(c,g)>=10?ten(c,g)/cnt(c,g):null,gb=v=>v==null?'':`<span class="gem"><span>${(v*100).toFixed(0)}%</span><i style="--p:${v*100}%"></i></span>`;
-table('yt',C.filter(c=>first(c)&&c.p.PSA?.src&&cnt(c,'PSA')),[['Card',c=>c.n,c=>name(c)],['PSA 10s',c=>ten(c,'PSA'),c=>`<b>${int(ten(c,'PSA'))}</b>`],['Graded by PSA',c=>cnt(c,'PSA'),c=>int(cnt(c,'PSA'))],['Got a PSA 10',c=>gem(c,'PSA')??-1,c=>gb(gem(c,'PSA'))],['BGS 10s',c=>ten(c,'BGS'),c=>c.p.BGS?int(ten(c,'BGS')):''],['Graded by BGS',c=>cnt(c,'BGS'),c=>c.p.BGS?int(cnt(c,'BGS')):''],['Got a BGS 10',c=>gem(c,'BGS')??-1,c=>gb(gem(c,'BGS'))],['PSA 10 price',c=>c.g['PSA 10']?.m||0,c=>c.g['PSA 10']?usd(c.g['PSA 10'].m):'']],1);
+table('yt',C.filter(c=>first(c)&&c.p.PSA?.src&&cnt(c,'PSA')),[['Card',c=>c.n,c=>name(c)],['PSA 10s',c=>ten(c,'PSA'),c=>`<b>${int(ten(c,'PSA'))}</b>`],['Graded by PSA',c=>cnt(c,'PSA'),c=>int(cnt(c,'PSA'))],['Got a PSA 10',c=>gem(c,'PSA')??-1,c=>gb(gem(c,'PSA'))],['BGS 10s',c=>ten(c,'BGS'),c=>c.p.BGS?int(ten(c,'BGS')):''],['Graded by BGS',c=>cnt(c,'BGS'),c=>c.p.BGS?int(cnt(c,'BGS')):''],['Got a BGS 10',c=>gem(c,'BGS')??-1,c=>gb(gem(c,'BGS'))],['PSA 10 price',c=>c.g['PSA 10']?.m||c.l?.[0]||0,c=>c.g['PSA 10']?usd(c.g['PSA 10'].m):c.l?`${usd(c.l[0])}<small>Last sale ${ago(c.l[1])}</small>`:'']],1);
 {const S=GR.sets.find(s=>s.grader=='PSA'),R=S.cards.flatMap(c=>c.p.map((p,i)=>[p,c.l,i?p[2]-c.p[i-1][2]:null])).sort((p,q)=>p[0][0]<q[0][0]?1:p[0][0]>q[0][0]?-1:0);
 $('ya').innerHTML=`<table><thead><tr><th>Date</th><th>Card</th><th>Read from</th><th>All grades</th><th>10</th>${S.breakdown.map(h=>`<th>${esc(h)}</th>`).join('')}<th>New 10s</th></tr></thead><tbody>${R.map(([p,l,n])=>`<tr><td>${full(T0(p[0]))}</td><td>${esc(l)}</td><td>${{report:'PSA report, '+GR.by,psa:'PSA',alt:'Alt'}[p[3]]}</td><td>${int(p[1])}</td><td>${int(p[2])}</td>${p[4].map(v=>`<td>${int(v)}</td>`).join('')}<td>${n==null?'':(n<0?'':'+')+int(n)}</td></tr>`).join('')}</tbody></table>`}
 function grading(){
@@ -791,7 +793,7 @@ $('yg').onclick=e=>{const b=e.target.closest('button');if(b){gs=+b.dataset.i;gra
 grade();boxes();grading();
 document.querySelectorAll('nav a').forEach(a=>a.dataset.v=a.hash.slice(1));
 /* ---- links to every tool, with that tool's own headline and first picture */
-$('xo').innerHTML=[...document.querySelectorAll('nav a')].slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${a.textContent}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
+$('xo').innerHTML=[...document.querySelectorAll('nav a')].slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .sl,.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${a.textContent}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
 
 /* ---- pages */
 const V=['market','moves','highs','champions','grading','easy','grade','boxes','gaps','signed','black','about'];
