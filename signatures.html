@@ -144,6 +144,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--l1:#257de0;--l2:#f47230;--l3:#00b894;--l4:#f2a600;--l5:#ee7fac;--z1:#c93a56;--z2:#e08a5c;--z3:#a79cbc;--z4:#58ab93;--z5:#0b7468}}
 h1 a{color:inherit;text-decoration:none;font-size:24px;font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
 header{align-items:center}
+/* day and week report: the button in the header, the player over the whole window (report.html) */
+.rpo{font:inherit;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 20px 8px 17px;border-radius:22px;border:0;background:#f2c14e;color:#1b1230;cursor:pointer;margin-right:auto;white-space:nowrap}.rpo:hover{filter:brightness(1.07)}
+#rpd{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#0d0918;overflow:hidden}#rpd iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:640px){header{gap:2px 14px}.rpo{margin:0;order:0;font-size:14px;padding:8px 15px 8px 13px;gap:7px}#asof{flex-basis:100%}}
 main>section{min-height:60vh}
 #status{padding:60px 0;min-height:60vh}
 /* Menu: never a scroll bar. One line on computers, two on narrow windows, swipe on phones */
@@ -202,7 +206,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 <script>PATHS={"market": "", "boxes": "boxes", "champions": "champions", "signed": "signatures", "black": "black-labels", "gaps": "bgs-vs-psa", "easy": "easy-to-sell", "grade": "grade-it", "grading": "grading-history", "moves": "price-moves", "highs": "highs-and-lows", "about": "how-it-works"}</script></head>
 <body>
 <main>
-<header><h1><a href="#market"><img src="logo.png?v=3" alt="" width="52" height="52" style="margin-right:12px;flex:none">Riftvesting</a></h1><span class="soft" id="asof"></span></header>
+<header><h1><a href="#market"><img src="logo.png?v=3" alt="" width="52" height="52" style="margin-right:12px;flex:none">Riftvesting</a></h1><button type="button" class="rpo" id="rpo" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 2.2l13 7.8-13 7.8z" fill="currentColor"/></svg>Play today's report</button><span class="soft" id="asof"></span></header>
+<dialog id="rpd" aria-label="Today's report"></dialog>
 <nav aria-label="Pages"><a href="#market">Market</a><a href="#boxes">Boxes</a><a href="#champions">Champions</a><a href="#signed">Signatures</a><a href="#black">Black labels</a><a href="#gaps">BGS vs PSA</a><a href="#grading">Grading history</a><a href="#grade">Grade it?</a><a href="#easy">Easy to sell</a><a href="#moves">Price moves</a><a href="#highs">Highs and lows</a></nav>
 <div id="status" role="status">Loading prices…</div>
 
@@ -926,6 +931,11 @@ addEventListener('popstate',()=>go())}
 function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw();window.hit&&hit()}
 addEventListener('hashchange',go);let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!=wd){wd=innerWidth;draw()}});
 go();
+// day and week report: report.html draws it from rp/report.json; loaded only when someone presses the button
+{const d=$('rpd'),shut=()=>{if(d.open)d.close()};
+$('rpo').onclick=()=>{const f=document.createElement('iframe');f.src='report.html';f.title="Today's report";f.allow='fullscreen; autoplay';f.onload=()=>f.focus();d.replaceChildren(f);d.showModal();document.documentElement.style.overflow='hidden';try{goatcounter.count({path:'report',title:'report',event:true})}catch(e){}};
+d.addEventListener('close',()=>{d.replaceChildren();document.documentElement.style.overflow='';$('rpo').focus()});
+addEventListener('message',e=>{if(e.data=='rp-close'&&e.source==d.firstChild?.contentWindow)shut()})}
 
 document.getElementById('status').hidden=true;
 }).catch(e=>{console.error(e);document.getElementById('status').textContent="The prices didn't load. Reload the page to try again."});
