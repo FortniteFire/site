@@ -150,11 +150,14 @@ header{align-items:center}
 @media(max-width:640px){header{gap:2px 14px}.rpo{margin:0;order:0;font-size:14px;padding:8px 15px 8px 13px;gap:7px}#asof{flex-basis:100%}}
 main>section{min-height:60vh}
 #status{padding:60px 0;min-height:60vh}
-/* Menu: never a scroll bar. One line on computers, two on narrow windows, swipe on phones */
+/* Menu: never a scroll bar. One line on computers, two on narrow windows, swipe on phones. "More" is the last entry (Dec 2026); on phones it comes after the last tab, and a fade with an arrow shows that there is more to the right */
+.nw{position:relative;margin:2px 0 18px;border-bottom:1px solid var(--line)}.nw nav{margin:0;border:0}#mb{font:inherit;font-weight:500;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;flex:none;display:flex;align-items:center;gap:7px;min-height:44px;margin-left:auto;padding:10px 12px;white-space:nowrap}#mb.on{color:var(--ink);border-color:var(--gold)}#mb[aria-expanded=true]{color:var(--ink)}#mb[aria-expanded=true] svg{transform:scaleY(-1)}
+.mp{position:absolute;z-index:9;right:0;top:calc(100% + 8px);width:min(390px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 50px #0009}.mp[hidden]{display:none}.mp a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:9px 10px;border-radius:12px;color:var(--ink);text-decoration:none}.mp a:hover,.mp a[aria-current]{background:color-mix(in srgb,var(--line) 60%,transparent)}.mp a[aria-current] b{color:var(--gold)}.mp .th{display:grid;place-items:center;height:62px;overflow:hidden}.mp .th>*{max-height:62px;max-width:52px}.mp b{display:block;font-size:16px;font-weight:600;line-height:1.3}.mp b+span{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.nx{display:none}@media(max-width:640px){.nw nav{gap:0}.nw::before,.nw::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:76px;right:0;background:linear-gradient(90deg,transparent,var(--bg) 62%);pointer-events:none;opacity:0;transition:opacity .2s}.nw::before{right:auto;left:0;width:36px;background:linear-gradient(270deg,transparent,var(--bg))}.nw.l::before,.nw.r::after{opacity:1}.nw.r .nx{display:grid}.nx{position:absolute;z-index:2;right:-4px;top:1px;width:44px;height:44px;place-items:center;padding:0;border:0;background:none;color:var(--gold);cursor:pointer}.nx svg{animation:nx 1.6s ease-in-out infinite}}@keyframes nx{50%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.nx svg{animation:none}}
 nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 @media(min-width:641px){nav{overflow:visible;flex-wrap:wrap;gap:0 2px}}
-@media(min-width:960px){nav{flex-wrap:nowrap;gap:0;justify-content:space-between}nav a{padding:10px clamp(3px,.55vw,7px);font-size:clamp(12.5px,1.27vw,15px)}}
-main{max-width:1180px;padding:10px max(2.5vw,16px) 64px}nav{margin:2px 0 18px}#v-grading>p:first-of-type+h3{margin-top:14px}
+@media(min-width:960px){nav{flex-wrap:nowrap;gap:clamp(12px,2.1vw,28px)}nav a,#mb{padding:10px 0;font-size:clamp(13px,1.3vw,16px)}}
+main{max-width:1180px;padding:10px max(2.5vw,16px) 64px}#v-grading>p:first-of-type+h3{margin-top:14px}
 .duo{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin:22px 0 14px}.duo>div{background:var(--panel);border-radius:16px;padding:20px 24px}
 .duo h3{margin:0;font-size:17px}.lvl{font-size:clamp(48px,8vw,76px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
 .chg{display:flex;flex-wrap:wrap;gap:6px 26px;margin:6px 0 16px}.chg>span{color:var(--soft);font-size:14px}.chg b{font-size:19px;font-weight:600;display:block}
@@ -215,7 +218,6 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 .z5{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;margin:18px 0 0}.z5 div{background:var(--bg);border-radius:12px;padding:8px 4px;text-align:center}.z5 b{display:block;font-size:18px;font-weight:600}.z5 span:not(.up):not(.dn){font-size:13px;color:var(--soft)}
 .zv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;text-align:center;border-bottom:1px solid var(--soft)}.zv span{font-size:13px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}.zv i{display:block;background:var(--lav);border-radius:4px 4px 0 0;max-width:44px;margin:0 auto}.zv span:last-child i{background:var(--gold)}.zd{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;text-align:center;color:var(--soft);font-size:13px;line-height:1.25;margin-top:4px}
 .go img[src^="seal/"]{object-fit:contain;width:56px;height:56px;border-radius:0}
-@media(min-width:960px){nav a{padding:10px clamp(2px,.4vw,6px);font-size:clamp(12.5px,1.13vw,14.5px)}}
 @media(max-width:640px){#zt td:empty{display:none}}
 @media(max-width:1000px){.zb{grid-template-columns:repeat(3,minmax(0,1fr))}.zq{grid-template-columns:repeat(4,minmax(0,1fr))}.zk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.zq{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -237,7 +239,9 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 <main>
 <header><h1><a href="#market"><img src="logo.png?v=3" alt="" width="52" height="52" style="margin-right:12px;flex:none">Riftvesting</a></h1><button type="button" class="rpo" id="rpo" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 2.2l13 7.8-13 7.8z" fill="currentColor"/></svg>Play today's report</button><span class="soft" id="asof"></span></header>
 <dialog id="rpd" aria-label="Today's report"></dialog>
-<nav aria-label="Pages"><a href="#market">Market</a><a href="#sealed">Sealed</a><a href="#boxes">Boxes</a><a href="#champions">Champions</a><a href="#signed">Signatures</a><a href="#black">Black labels</a><a href="#gaps">BGS vs PSA</a><a href="#grading">Grading history</a><a href="#grade">Grade it?</a><a href="#easy">Easy to sell</a><a href="#moves">Price moves</a><a href="#highs">Highs and lows</a></nav>
+<div class="nw" id="nw"><nav aria-label="Pages"><a href="#market">Market</a><a href="#sealed">Sealed</a><a href="#boxes">Boxes</a><a href="#champions">Champions</a><a href="#signed">Signatures</a><a href="#black">Black labels</a><a href="#gaps">BGS vs PSA</a><a href="#grading">Grading history</a><a href="#easy">Easy to sell</a><button type="button" id="mb" aria-expanded="false" aria-controls="mp">More<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
+<button type="button" class="nx" id="nx" tabindex="-1" aria-hidden="true"><svg width="9" height="14" viewBox="0 0 9 14"><path d="M1.500 1.500L7 7l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="mp" id="mp" hidden><a href="#grade"><span class="th"></span><span><b>Grade it?</b><span>Is a card worth sending in?</span></span></a><a href="#moves"><span class="th"></span><span><b>Price moves</b><span>Cards that just sold off their price</span></span></a><a href="#highs"><span class="th"></span><span><b>Highs and lows</b><span>How far prices are from the top</span></span></a></div></div>
 <div id="status" role="status">Loading prices…</div>
 
 <section id="v-market" hidden>
@@ -1060,9 +1064,21 @@ $('v-sealed').addEventListener('click',e=>{if(e.target.closest('thead,.more'))re
 
 
 grade();boxes();grading();
-document.querySelectorAll('nav a').forEach(a=>a.dataset.v=a.hash.slice(1));
+const NA=[...document.querySelectorAll('nav a,#mp a')],nam=a=>(a.querySelector('b')||a).textContent;NA.forEach(a=>a.dataset.v=a.hash.slice(1));
 /* ---- links to every tool, with that tool's own headline and first picture */
-$('xo').innerHTML=[...document.querySelectorAll('nav a')].slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .sl,.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${a.textContent}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
+$('xo').innerHTML=NA.slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .sl,.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${nam(a)}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
+
+/* ---- the More list: the three pages behind the last menu entry, with the pictures from the links above */
+const mb=$('mb'),mp=$('mp'),nw=$('nw'),nav=nw.querySelector('nav'),more=(o,f)=>{mp.hidden=!o;mb.setAttribute('aria-expanded',!!o);if(f)mb.focus()};
+mp.querySelectorAll('a').forEach(a=>{const t=$('xo').querySelector(`a[href="${a.hash}"] .th`);if(t)a.querySelector('.th').innerHTML=t.innerHTML});
+mb.onclick=()=>more(mp.hidden);addEventListener('pointerdown',e=>{if(!mp.hidden&&!e.target.closest('#mp,#mb'))more(0)});addEventListener('keydown',e=>{if(e.key=='Escape'&&!mp.hidden)more(0,1)});
+mp.addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#mp,#mb'))more(0)});
+/* phone: the fade and arrow say that the menu goes on; a small nudge shows it once per visit */
+const slide=()=>{const m=nav.scrollWidth-nav.clientWidth;nw.classList.toggle('l',nav.scrollLeft>6);nw.classList.toggle('r',nav.scrollLeft<m-6)};nav.addEventListener('scroll',slide,{passive:true});addEventListener('resize',slide);document.fonts?.ready.then(()=>{if(pageNow()!='market')toTab();slide()});
+const toTab=()=>{const a=NA.find(a=>a.dataset.v==pageNow()),t=a&&(mp.contains(a)?mb:a);if(t)nav.scrollLeft=t==mb?1e4:t.offsetLeft-nav.offsetLeft-60};
+$('nx').onclick=()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'});
+{let seen=1;try{seen=sessionStorage.nudge;sessionStorage.nudge=1}catch(e){}
+if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{if(nav.scrollLeft||nav.scrollWidth-nav.clientWidth<60)return;let stop=0;nav.addEventListener('pointerdown',()=>stop=1,{once:true});nav.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>stop||nav.scrollTo({left:0,behavior:'smooth'}),650)},1200)}
 
 /* ---- pages */
 const V=['market',...Z?['sealed']:[],'moves','highs','champions','grading','easy','grade','boxes','gaps','signed','black','about'];
@@ -1072,7 +1088,7 @@ const PT=window.PATHS,pageNow=()=>{const h=location.hash.slice(1);if(V.includes(
 if(PT){document.querySelectorAll('a[href^="#"]').forEach(a=>{const v=a.hash.slice(1);if(V.includes(v)){a.dataset.v=v;a.href='/'+PT[v]}});
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-v]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.pathname!=location.pathname)history.pushState(null,'',a.pathname);go(1)});
 addEventListener('popstate',()=>go())}
-function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;const n=document.querySelector('nav');n.querySelectorAll('a').forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=n.querySelector('[aria-current]');if(a)n.scrollLeft=a.offsetLeft-n.offsetLeft-60;document.title=(a&&h!='market'?a.textContent+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw();window.hit&&hit()}
+function go(e){const h=pageNow();for(const v of V)$('v-'+v).hidden=v!=h;NA.forEach(a=>a.dataset.v==h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const a=NA.find(a=>a.dataset.v==h),inM=!!a&&mp.contains(a);mb.classList.toggle('on',inM);more(0);toTab();slide();document.title=(a&&h!='market'?nam(a)+' · ':h=='about'?'How it works · ':'')+'Riftvesting market tracker';if(e)scrollTo(0,0);draw();window.hit&&hit()}
 addEventListener('hashchange',go);let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!=wd){wd=innerWidth;draw()}});
 go();
 // day and week report: report.html draws it from rp/report.json; loaded only when someone presses the button
