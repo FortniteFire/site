@@ -231,17 +231,26 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 .zw .bl{position:relative;height:22px;margin:4px 0 0 44px;font-size:13px;color:var(--soft)}.zw .bl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:560px){.zs .tb b{white-space:normal;line-height:1.25}}
 
+/* Google searches */
+.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 0}.qk>div{background:var(--panel);border-radius:16px;padding:18px 22px}.qk b{display:block;font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.qk span{font-size:14px;color:var(--soft);display:block}.qk strong{font-weight:600;display:block}
+.qd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}.qd>div{background:var(--panel);border-radius:16px;padding:16px 20px}.qd b{display:block;font-size:34px;font-weight:700;line-height:1.15}.qd span{display:block;color:var(--soft);font-size:14px}.qd strong{font-weight:600;line-height:1.35;display:block;margin-top:4px}
+.qw>b{display:block;margin:16px 0 4px;font-size:15px}.chart .mk{fill:var(--ink);font-size:13px}
+.qr{display:grid;gap:10px;margin:14px 0 0}.qr>div{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:16px;align-items:center}.qr .tk{height:18px;position:relative;background:none}.qr .tk i{position:absolute;left:0;top:0;height:100%;background:var(--gold);border-radius:0 4px 4px 0;min-width:2px}.qr .tk i.lo{background:var(--l1)}.qr .tk u{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}.qr small{font-size:14px;color:var(--soft)}.qr small b{color:var(--ink);font-size:18px;margin-right:6px}
+.qt{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:20px}.qt ol{list-style:none;margin:8px 0 0;padding:0}.qt li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}.qt li span{flex:none;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:860px){.qd{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.qk{grid-template-columns:minmax(0,1fr);gap:10px}.qk>div{padding:14px 18px}.qd{gap:10px}.qd>div{padding:14px}.qr>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.qr .tk{grid-column:1/-1;grid-row:2}.qt{grid-template-columns:minmax(0,1fr)}}
+
 /* the page behind stays still while any pop-up is open; the gutter keeps it from jumping sideways */
 html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:contain}
 </style>
-<script>PATHS={"market": "", "sealed": "sealed", "boxes": "boxes", "champions": "champions", "signed": "signatures", "black": "black-labels", "gaps": "bgs-vs-psa", "easy": "easy-to-sell", "grade": "grade-it", "grading": "grading-history", "moves": "price-moves", "highs": "highs-and-lows", "about": "how-it-works"}</script></head>
+<script>PATHS={"market": "", "sealed": "sealed", "boxes": "boxes", "champions": "champions", "signed": "signatures", "black": "black-labels", "gaps": "bgs-vs-psa", "easy": "easy-to-sell", "grade": "grade-it", "grading": "grading-history", "moves": "price-moves", "highs": "highs-and-lows", "trends": "google-searches", "about": "how-it-works"}</script></head>
 <body>
 <main>
 <header><h1><a href="#market"><img src="logo.png?v=3" alt="" width="52" height="52" style="margin-right:12px;flex:none">Riftvesting</a></h1><button type="button" class="rpo" id="rpo" aria-haspopup="dialog"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 2.2l13 7.8-13 7.8z" fill="currentColor"/></svg>Play today's report</button><span class="soft" id="asof"></span></header>
 <dialog id="rpd" aria-label="Today's report"></dialog>
 <div class="nw" id="nw"><nav aria-label="Pages"><a href="#market">Market</a><a href="#sealed">Sealed</a><a href="#champions">Champions</a><a href="#gaps">BGS vs PSA</a><a href="#black">Black labels</a><a href="#grading">Grading history</a><a href="#boxes">Boxes</a><a href="#signed">Signatures</a><a href="#easy">Easy to sell</a><button type="button" id="mb" aria-expanded="false" aria-controls="mp">More<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
 <button type="button" class="nx" id="nx" tabindex="-1" aria-hidden="true"><svg width="9" height="14" viewBox="0 0 9 14"><path d="M1.500 1.500L7 7l-5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="mp" id="mp" hidden><a href="#grade"><span class="th"></span><span><b>Grade it?</b><span>Is a card worth sending in?</span></span></a><a href="#moves"><span class="th"></span><span><b>Price moves</b><span>Cards that just sold off their price</span></span></a><a href="#highs"><span class="th"></span><span><b>Highs and lows</b><span>How far prices are from the top</span></span></a></div></div>
+<div class="mp" id="mp" hidden><a href="#grade"><span class="th"></span><span><b>Grade it?</b><span>Is a card worth sending in?</span></span></a><a href="#moves"><span class="th"></span><span><b>Price moves</b><span>Cards that just sold off their price</span></span></a><a href="#highs"><span class="th"></span><span><b>Highs and lows</b><span>How far prices are from the top</span></span></a><a href="#trends"><span class="th"></span><span><b>Google searches</b><span>Is interest in Riftbound growing?</span></span></a></div></div>
 <div id="status" role="status">Loading prices…</div>
 
 <section id="v-market" hidden>
@@ -367,6 +376,33 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 </section>
 
 
+<section id="v-trends" hidden>
+<h2 id="qh"></h2>
+<p id="qp"></p>
+<div class="qk" id="qk"></div>
+<h3 style="margin-top:36px" id="qch"></h3>
+<div class="ctl"><div id="qa" role="group" aria-label="Lines shown"></div><div id="qb" role="group" aria-label="Time range"></div></div>
+<div class="chart" id="qi" tabindex="0" role="img" aria-label="Google searches over time. Use the left and right arrow keys to read values."></div>
+<p class="soft" id="qn" style="margin-top:8px"></p>
+<div id="qdw"><h3 style="margin-top:44px" id="qdh"></h3>
+<p class="soft">What was behind the busiest days. 100 is the busiest day of the last three months.</p>
+<div class="qd" id="qd"></div></div>
+<h3 style="margin-top:44px" id="qwh"></h3>
+<p class="soft" id="qwp"></p>
+<div class="qw"><b>Searches for Riftbound</b><div class="chart" id="q1" tabindex="0" role="img" aria-label="Searches for Riftbound by week. Use the left and right arrow keys to read values."></div><b>PSA 10 index</b><div class="chart" id="q2" tabindex="0" role="img" aria-label="PSA 10 index by week. Use the left and right arrow keys to read values."></div></div>
+<h3 style="margin-top:44px" id="qrh"></h3>
+<p class="soft">The busiest week in the first five weeks of each set, against the week before it came out.</p>
+<div class="qr" id="qr"></div>
+<div class="ctl" style="margin-top:44px;align-items:center"><h3 style="margin:0" id="qgh"></h3><div id="qgb" role="group" aria-label="Rank countries by"></div></div>
+<p class="soft" id="qgp"></p>
+<div class="qr qg" id="qg"></div>
+<div class="qt"><div><h3>Searched most with Riftbound</h3><p class="soft">Last three months, 100 is the most searched.</p><ol id="qs"></ol></div><div><h3>Rising fastest</h3><p class="soft">Last three months, against the three months before. Repeats of the same thing are left out.</p><ol id="qu"></ol></div></div>
+<details><summary>What these numbers mean</summary>
+<p>Google doesn't say how many people search. It gives each week a number from 0 to 100, where 100 is the busiest week of the period. So 50 means half as many searches as in the busiest week, as a share of everything searched on Google.</p>
+<p>Counted are searches with "riftbound" and "league of legends" in them, worldwide. Short forms like "LoL" and names in Korean or Chinese letters are not counted, so Korea, Taiwan and China look smaller than they are.</p>
+<p id="qz"></p></details>
+</section>
+
 <section id="v-grading" hidden>
 <h2 id="yh"></h2>
 <p id="yp"></p>
@@ -417,6 +453,8 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 <div class="zon"><h3>Sealed products</h3>
 <p>The market price of a sealed product is a daily estimate from TCGplayer, read through JustTCG. It is usually a little higher than what the same product sells for on eBay. Prices from before a set came out are not used.</p>
 <p>Units sold are read from TCGplayer's product charts, last on <span id="zrd"></span>, for boxes, cases, bundles and special boxes. Preorders count on the day they were bought. Dollars are units times the market price of that day, so an estimate. eBay sales are counted apart and are a minimum: listings that sold several times count once, and sales with a hidden price are left out.</p></div>
+<div class="qon"><h3>Google searches</h3>
+<p>Search interest comes from Google Trends, worldwide, read once a week. It is a scale from 0 to 100, not a number of searches. Only the words "riftbound" and "league of legends" count.</p></div>
 <h3>The index</h3>
 <p>Every card counts the same. A card's price for a day is its latest sale if it sold in the last <span id="ad"></span> days, otherwise Alt's estimate. The index moves by the average change across its cards, and starts at 100. It shows how far prices moved, not what slabs cost. A new card joins on its first sale without moving the line. PSA 10 and BGS 10 are never mixed.</p>
 <p>Group lines are the same sum on one part of the PSA 10 cards, English only. My Index is Riftvesting's own pick of five cards. The Black Label line is different: it compares each BGS Black Label sale with other sales of the same card and smooths the result by week, so new sales can still move its last few weeks.</p>
@@ -432,13 +470,13 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 
 <footer>
 <p><a href="#about">How it works</a><a href="https://x.com/Riftvesting">Riftvesting on X</a></p>
-<p>Sales from Alt and eBay, <span class="zon">sealed prices and units sold from TCGplayer, </span>grading counts from PSA and Alt.</p>
+<p>Sales from Alt and eBay, <span class="zon">sealed prices and units sold from TCGplayer, </span>grading counts from PSA and Alt<span class="qon">, search interest from Google Trends</span>.</p>
 <p>Riftvesting was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project. It is not connected to PSA, Beckett or Alt either.</p>
 </footer>
 </main>
 <script>
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('data.json?v=7b6e5986'),get('black.json?v=32ffeafb'),get('sealed-data.json?v=98037d7e').catch(()=>null)]).then(([{D,X},N,Z])=>{
+Promise.all([get('data.json?v=7b6e5986'),get('black.json?v=32ffeafb'),get('sealed-data.json?v=98037d7e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
@@ -1063,10 +1101,81 @@ $('v-sealed').addEventListener('click',e=>{if(e.target.closest('thead,.more'))re
 }
 
 
+/* ---- Google searches. Without its data the page hides and the rest of the site works. Q = trends-data.json, written by trends/trends.py; index values come from X. Everything in here is local, only trendsDraw is used outside */
+let trendsDraw=()=>{};
+if(!Q){document.querySelector('#mp a[href="#trends"]').remove();document.querySelectorAll('.qon').forEach(e=>e.remove())}
+else{
+const qT0=T0(Q.w0),qD0=T0(Q.d0),QW=7*DAY,qLast=Q.a.length-2,qRange=t=>`${day(iso(t))} to ${day(iso(t+6*DAY))}`,QC={r:'var(--gold)',l:'var(--l1)'};
+let qa=0,qb=0,qgs=0;
+/* one line chart for evenly spaced readings. S=[{l,col,v}], M=[[time,label]] marks, o.part = last reading isn't complete, o.top = also mark the highest point from place o.top on */
+function qLine(el,S,t0,step,H,M=[],o={}){
+  const W=Math.max(280,el.clientWidth),n=S[0].v.length-1,m={t:M.length?(W<640?64:M.length<5?50:34):20,r:14,b:28,l:38},hi=o.hi||Math.ceil(Math.max(...S.flatMap(s=>s.v.filter(v=>v!=null)))/50)*50;
+  const x=i=>m.l+i/n*(W-m.l-m.r),y=v=>m.t+(hi-v)/hi*(H-m.t-m.b),xt=t=>x((t-t0)/step);let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">`;
+  for(let v=0;v<=hi;v+=hi/(H<220?2:4))s+=`<path d="M${m.l} ${y(v)}H${W-m.r}" stroke="var(--line)" opacity=".7"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const end=t0+n*step,mo=(end-t0)/DAY/30.4,k=Math.max(1,Math.ceil(mo/((W-m.l-m.r)/84)));let d=new Date(t0);
+  for(let i=0;;i++){d=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1));if(+d>end)break;if(i%k==0&&xt(+d)<W-m.r-12)s+=`<text x="${xt(+d)}" y="${H-6}" text-anchor="middle">${d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})}${d.getUTCMonth()<k||i==0?' '+d.getUTCFullYear():''}</text>`}
+  let rowX=[-99,-99,-99];for(const[t,l]of M){const X0=xt(t);if(X0<m.l||X0>W-m.r)continue;s+=`<path d="M${X0} ${m.t-6}V${H-m.b}" stroke="var(--soft)" stroke-dasharray="2 5"/>`;const w=l.length*7.4,px=Math.min(X0,W-m.r-w/2);const r=rowX.findIndex((z,i)=>px-w/2>z+8&&(!i||W<640||M.length<5));if(r>=0){s+=`<text class="mk" x="${px}" y="${m.t-14-r*17}" text-anchor="middle">${esc(l)}</text>`;rowX[r]=px+w/2}}
+  for(const q of S){const e=o.part?n-1:n,P=(a,b)=>{let p='';for(let i=a;i<=b;i++)if(q.v[i]!=null)p+=(p?'L':'M')+x(i).toFixed(1)+' '+y(q.v[i]).toFixed(1);return p};
+    s+=`<path d="${P(0,e)}" fill="none" stroke="${q.col}" stroke-width="2.5" stroke-linejoin="round"/>`;if(o.part)s+=`<path d="${P(n-1,n)}" fill="none" stroke="${q.col}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+    s+=`<circle cx="${x(e)}" cy="${y(q.v[e])}" r="4" fill="${q.col}"/>`;
+    if(o.top!=null){let b=o.top;for(let i=o.top;i<=Math.min(e,o.topb??e);i++)if(q.v[i]>q.v[b])b=i;s+=`<circle cx="${x(b)}" cy="${y(q.v[b])}" r="5" fill="${q.col}" stroke="var(--bg)" stroke-width="2"/><text class="mk" x="${x(b)+(o.left?-10:10)}" y="${y(q.v[b])+(o.left?2:-4)}" text-anchor="${o.left?'end':'start'}">Top: week of ${day(iso(t0+b*step))}</text>`}}
+  el.innerHTML=s+`<g class="hv"></g></svg><div class="tip" hidden></div>`;const hv=el.querySelector('.hv'),tip=el.querySelector('.tip');let cur=null;
+  const show=i=>{cur=i=Math.max(0,Math.min(n,i));const t=t0+i*step,R=S.filter(q=>q.v[i]!=null),mk=M.filter(z=>z[0]>=t&&z[0]<t+step);hv.innerHTML=`<path d="M${x(i)} ${m.t}V${H-m.b}" stroke="var(--soft)"/>`+R.map(q=>`<circle cx="${x(i)}" cy="${y(q.v[i])}" r="5" fill="${q.col}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+    tip.hidden=false;tip.innerHTML=(step==DAY?full(t):qRange(t))+(o.part&&i==n?', so far':'')+R.map(q=>`<div><span><i class="dot" style="background:${q.col}"></i>${esc(q.l)}</span><b>${o.f?o.f(q.v[i]):q.v[i]}</b></div>`).join('')+mk.map(z=>`<div><span>${esc(z[2]||z[1])}</span></div>`).join('');let l=x(i)+14;if(l+tip.offsetWidth>W)l=x(i)-14-tip.offsetWidth;tip.style.left=Math.max(0,l)+'px'},hide=()=>{cur=null;hv.innerHTML='';tip.hidden=true};
+  el.onpointermove=el.onpointerdown=e=>show(Math.round((e.clientX-el.getBoundingClientRect().left-m.l)/(W-m.l-m.r)*n));el.onpointerleave=el.onblur=hide;
+  el.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();show(cur==null?n:cur+k)}else if(e.key=='Escape')hide()};
+}
+/* the index as weekly averages, on the same weeks as the searches */
+const qIdx=Q.a.map((_,i)=>{const v=[];for(let k=0;k<7;k++){const t=qT0+i*QW+k*DAY;if(t>=T0(X.psa.s)&&t<=end){const z=X.psa.v[Math.round((t-T0(X.psa.s))/DAY)];if(z!=null)v.push(z)}}return v.length==7?v.reduce((a,b)=>a+b)/7:null});
+const qAt=d=>Math.round((T0(d)-qT0)/QW),qTop=(v,a,b)=>{let m=a;for(let i=a;i<=Math.min(b,qLast);i++)if(v[i]!=null&&v[i]>(v[m]??-1))m=i;return m},qOff=(a,b)=>Math.round((1-a/b)*100),qBy=(a,b)=>{const z=qOff(a,b);return z>=0?`down ${z}%`:`up ${-z}%`};
+/* the summer of 2026 is history: both tops are looked for between May and the end of that year */
+const q26=qAt('2026-05-03'),q26b=qAt('2026-12-27')-1,qs1=qTop(Q.a,q26,q26b),qs2=qTop(qIdx,q26,q26b);
+{
+  const now=Q.a[qLast],ti=qTop(Q.a,Math.max(0,qLast-51),qLast),top=Q.a[ti],yr=Q.a[qLast-52],ra=Q.r[qLast],la=Q.l[qLast],ry=Q.r[qLast-52],ly=Q.l[qLast-52],yy=Math.round((now/yr-1)*100),lc=qOff(la,ly),mon=new Date(qT0+ti*QW+3*DAY).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
+  $('qh').textContent=qOff(now,top)<8?'Google searches for Riftbound are near their highest in a year':`Google searches for Riftbound are down ${qOff(now,top)}% since ${mon}`;
+  $('qp').textContent=yy>=0?`They are ${yy}% above the same week last year.`:`They are ${-yy}% below the same week last year.`;
+  const all=qTop(Q.a,0,qLast);
+  $('qk').innerHTML=[[now,'out of 100, last full week',`${qRange(qT0+qLast*QW)}. The busiest week was ${qRange(qT0+all*QW)}${Q.rel.some(r=>r[1]=='Origins'&&Math.abs(T0(r[0])-qT0-all*QW)<QW)?', right after Origins came out':''}.`],[(yy>=0?'+':'-')+Math.abs(yy)+'%','against last year',`${yr} in the same week a year earlier, ${now} now.`],[Math.round(ra/la*100),'for every 100 League of Legends searches',`About ${Math.round(ry/ly*100)} a year ago. League searches ${lc>=0?'fell':'grew'} by about ${Math.abs(lc)}% since then.`]].map(([a,b,c])=>`<div><b>${a}</b><strong>${b}</strong><span>${c}</span></div>`).join('');
+  const E=Q.ev.map(e=>[Q.da[Math.round((T0(e[0])-qD0)/DAY)],...e]).sort((a,b)=>b[0]-a[0]).slice(0,4),mx=k=>Math.max(0,...E.filter(e=>e[2]==k).map(e=>e[0])),dr=mx('drawing'),st=mx('set');
+  $('qdw').hidden=E.length<2;$('qdh').textContent=st&&dr>=st-5?'Drawings bring as many searches as a new set':'The busiest days of the last three months';
+  $('qd').innerHTML=E.map(e=>`<div><b>${e[0]}</b><span>${day(e[1])}</span><strong>${esc(e[4])}</strong></div>`).join('');
+  const w=qs1-qs2,t1=qs1==qAt('2026-08-09')?', when the T1 Signature Edition drawing opened':'';
+  $('qwh').textContent=`In summer 2026, ${w>0?`prices turned ${w} week${w==1?'':'s'} before searches did`:w<0?`searches turned ${-w} week${w==-1?'':'s'} before prices did`:'prices and searches turned in the same week'}`;
+  $('qwp').textContent=`PSA 10 prices were highest in the week of ${day(iso(qT0+qs2*QW))}, searches in the week of ${day(iso(qT0+qs1*QW))}${t1}. From those tops, searches are ${qBy(now,Q.a[qs1])} and the index is ${qBy(last(X.psa),qIdx[qs2])}. This is one run-up, so it isn't a signal to trade on.`;
+  const R=Q.rel.map(([d,n])=>{const i=Math.floor((T0(d)-qT0)/QW),v=i>qLast?[]:Q.a.slice(i,Math.min(i+5,qLast+1));return{n,d,v:Math.max(...v),b:Q.a[i-1],k:v.length}}).filter(r=>r.k),F=R.filter(r=>r.k==5),z=F.at(-1),p=F.at(-2);
+  $('qrh').textContent=z.v<p.v?`${z.n} got fewer searches than ${p.n}`:z.v>p.v?`${z.n} got more searches than ${p.n}`:`${z.n} got as many searches as ${p.n}`;
+  $('qr').innerHTML=R.map(r=>`<div><span>${esc(r.n)}<br><span class="soft">${full(T0(r.d))}${r.k<5?', so far':''}</span></span><div class="tk"><i style="width:${r.v}%"></i><u style="left:${r.b}%"></u></div><small><b>${r.v}</b>${r.b} the week before</small></div>`).join('')+`<p class="soft" style="margin:0">The thin line is the week before. Vendetta's top week is also the week the T1 drawing opened.</p>`;
+  const li=(a,f)=>a.map(x=>`<li>${esc(x[0])}<span>${f(x[1])}</span></li>`).join('');
+  $('qs').innerHTML=li(Q.topq,v=>v);$('qu').innerHTML=li(Q.rise,v=>v>=5e3?'More than 50x':'+'+v.toLocaleString('en-US')+'%');
+  $('qz').textContent=`Last read from Google Trends on ${full(T0(Q.read))}, once a week.`;
+}
+function qGeo(){
+  $('qgb').innerHTML=['Most Riftbound','Against League'].map((l,i)=>`<button type="button" aria-pressed="${i==qgs}">${l}</button>`).join('');
+  const G=[...Q.geo].sort((a,b)=>b[1+qgs]-a[1+qgs]||b[1]-a[1]).slice(0,12),t=G[0];
+  $('qgh').textContent=qgs?`${t[0]} searches for Riftbound ${t[2]>50?'more':'less'} than for League of Legends`:`${t[0]} searches for Riftbound the most`;
+  $('qgp').textContent=qgs?'Out of every 100 searches for one of the two, how many were for Riftbound. Past 12 months.':'Riftbound as a share of all Google searches in the country, 100 is the highest. Past 12 months, so small countries can lead.';
+  $('qg').innerHTML=G.map(c=>`<div><span>${esc(c[0])}</span><div class="tk">${qgs?`<i style="width:calc(${c[2]}% - 1px)"></i><i class="lo" style="left:calc(${c[2]}% + 1px);width:calc(${100-c[2]}% - 1px)"></i>`:`<i style="width:${c[1]}%"></i>`}</div><small><b>${c[1+qgs]}</b>${qgs?'Riftbound, '+(100-c[2])+' League':''}</small></div>`).join('');
+}
+$('qgb').onclick=e=>{const b=e.target.closest('button');if(b){qgs=[...$('qgb').children].indexOf(b);qGeo();$('qgb').children[qgs].focus()}};qGeo();
+trendsDraw=()=>{
+  $('qa').innerHTML=['Riftbound','With League of Legends'].map((l,i)=>`<button type="button" aria-pressed="${i==qa}">${i?`<i class="dot" style="background:${QC.l}"></i>`:`<i class="dot" style="background:${QC.r}"></i>`}${l}</button>`).join('');
+  $('qb').innerHTML=['By week','Last 3 months by day'].map((l,i)=>`<button type="button" aria-pressed="${i==qb}">${l}</button>`).join('');
+  $('qch').textContent=qb?'Riftbound searches by day':'Riftbound searches by week';
+  const S=qa?[{l:'Riftbound',col:QC.r,v:qb?Q.dr:Q.r},{l:'League of Legends',col:QC.l,v:qb?Q.dl:Q.l}]:[{l:'Riftbound',col:QC.r,v:qb?Q.da:Q.a}],H=innerWidth<700?300:360;
+  qb?qLine($('qi'),S,qD0,DAY,H,[...Q.ev].sort((a,b)=>a[0]<b[0]?-1:1).map(e=>[T0(e[0]),e[2],e[3]]),{hi:100}):qLine($('qi'),S,qT0,QW,H,Q.rel.map(r=>[T0(r[0]),r[1],r[1]+' came out']),{hi:100,part:1});
+  $('qn').textContent=(qa?`100 is the busiest ${qb?'day':'week'} of League of Legends. `:`100 is the busiest ${qb?'day':'week'}. `)+(qb?'':'The dotted end is this week so far.');
+  const a=qAt('2025-10-26'),h=innerWidth<700?190:210;
+  qLine($('q1'),[{l:'Searches',col:QC.r,v:Q.a.slice(a,qLast+1)}],qT0+a*QW,QW,h,[],{hi:100,top:q26-a,topb:q26b-a,left:innerWidth<700});
+  qLine($('q2'),[{l:'PSA 10 index',col:'var(--teal)',v:qIdx.slice(a,qLast+1)}],qT0+a*QW,QW,h,[],{top:q26-a,topb:q26b-a,f:v=>v.toFixed(1),left:1});
+};
+$('qa').onclick=e=>{const b=e.target.closest('button');if(b){qa=[...$('qa').children].indexOf(b);trendsDraw();$('qa').children[qa].focus()}};
+$('qb').onclick=e=>{const b=e.target.closest('button');if(b){qb=[...$('qb').children].indexOf(b);trendsDraw();$('qb').children[qb].focus()}};
+}
+
 grade();boxes();grading();
 const NA=[...document.querySelectorAll('nav a,#mp a')],nam=a=>(a.querySelector('b')||a).textContent;NA.forEach(a=>a.dataset.v=a.hash.slice(1));
 /* ---- links to every tool, with that tool's own headline and first picture */
-$('xo').innerHTML=NA.slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .sl,.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${nam(a)}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
+$('xo').innerHTML=NA.slice(1).map(a=>{const s=$('v-'+a.hash.slice(1)),gp=a.hash=='#gaps'&&D.gaps.map(e=>C.find(c=>c.id==e.id)).find(c=>c.i!=null),i=gp?{outerHTML:pic(gp)}:s.querySelector('.nm .pc[style],.nm .sl,.nm .ic[style],.ph img')||(a.hash=='#black'&&(k=>k&&{outerHTML:pic(k)})(C.find(c=>c.i!=null&&N.cards.some(b=>b.id==c.id&&b.sales.length))));return`<a href="${a.hash}"><span class="th">${a.hash=='#trends'?`<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><path d="M4 34l9-12 8 6 9-18 10 14" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`:i?i.outerHTML.replace(/alt="[^"]*"/,'alt=""').replace(' loading="lazy"',''):''}</span><span><b>${nam(a)}</b><span>${esc(s.querySelector('h2').textContent)}</span></span></a>`}).join('');
 
 /* ---- the More list: the three pages behind the last menu entry, with the pictures from the links above */
 const mb=$('mb'),mp=$('mp'),nw=$('nw'),nav=nw.querySelector('nav'),more=(o,f)=>{mp.hidden=!o;mb.setAttribute('aria-expanded',!!o);if(f)mb.focus()};
@@ -1081,8 +1190,8 @@ $('nx').onclick=()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'});
 if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{if(nav.scrollLeft||nav.scrollWidth-nav.clientWidth<60)return;let stop=0;nav.addEventListener('pointerdown',()=>stop=1,{once:true});nav.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>stop||nav.scrollTo({left:0,behavior:'smooth'}),650)},1200)}
 
 /* ---- pages */
-const V=['market',...Z?['sealed']:[],'moves','highs','champions','grading','easy','grade','boxes','gaps','signed','black','about'];
-const draw=()=>{if(!$('v-sealed').hidden)sealChart();if(!$('v-market').hidden){index();chart($('xk'),[{l:'Fear and Greed',col:'var(--gold)',t0:T0(X.fg.s),v:X.fg.v}],T0(X.fg.s),end,220,{lo:0,hi:100,step:25,f:v=>Math.round(v)})}};
+const V=['market',...Z?['sealed']:[],'moves','highs','champions','grading','easy','grade','boxes','gaps','signed','black',...Q?['trends']:[],'about'];
+const draw=()=>{if(Q&&!$('v-trends').hidden)trendsDraw();if(!$('v-sealed').hidden)sealChart();if(!$('v-market').hidden){index();chart($('xk'),[{l:'Fear and Greed',col:'var(--gold)',t0:T0(X.fg.s),v:X.fg.v}],T0(X.fg.s),end,220,{lo:0,hi:100,step:25,f:v=>Math.round(v)})}};
 /* On riftvesting.com golive.py sets PATHS, so every page has a plain address (/boxes). Without it (the test page) links stay #boxes. */
 const PT=window.PATHS,pageNow=()=>{const h=location.hash.slice(1);if(V.includes(h)){if(PT)history.replaceState(null,'','/'+PT[h]);return h}return PT&&V.find(v=>PT[v]==location.pathname.replace(/^\/|\/$|\.html$/g,''))||V[0]};
 if(PT){document.querySelectorAll('a[href^="#"]').forEach(a=>{const v=a.hash.slice(1);if(V.includes(v)){a.dataset.v=v;a.href='/'+PT[v]}});
