@@ -1,0 +1,28 @@
+name: Instagram
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+    - cron: '17 3,15 * * *'
+  workflow_dispatch:
+    inputs:
+      do: {type: choice, options: [check, post, stats], default: check}
+concurrency: {group: instagram, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER: '17841443458094983'
+      DO: ${{ inputs.do || (github.event.schedule == '17 3,15 * * *' && 'stats' || 'post') }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name riftvesting-bot
+          git config user.email bot@users.noreply.github.com
+          case "$DO" in
+            check) python3 ig/publish.py --check ;;
+            stats) python3 ig/stats.py ;;
+            post) python3 ig/publish.py ;;
+          esac
