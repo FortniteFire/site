@@ -186,6 +186,14 @@ details{margin-top:18px;border-top:1px solid var(--line)}summary{cursor:pointer;
 .slab .su{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px;border-top:1px solid #6d5a2c;padding-top:5px;margin-top:3px}.slab .su span{display:flex;justify-content:space-between}
 .slab .cd{margin-top:12px;padding:10px 18px;border-radius:10px;background:rgba(8,6,14,.55);display:grid;place-items:center}.slab img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:10px}.slab .cd .pc{zoom:4}
 #v-black #all .nm{gap:12px}
+/* favorites on Grading history */
+.fvh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:28px}.fvh h3{margin:0}.fvb{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:12px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer}.fvb:hover{background:var(--panel)}.fvb.on,.fvb.on:hover{background:var(--gold);color:var(--bg);margin-left:auto}
+.five.fav>div{display:flex;flex-direction:column}.five.fav .cap{margin-top:auto;padding-top:14px}.five.fav .wks{margin-top:4px}.five.fav .dyl{margin-bottom:8px}.five .ph .im{border-radius:10px}.five .ph img.im{height:auto}.five.fav .set{min-height:2.8em}.nob{height:158px;margin-top:4px;border-radius:10px;background:var(--panel);display:grid;align-content:center;text-align:center;padding:8px;font-size:13px;color:var(--soft);line-height:1.4}.nob b{font-size:22px;color:var(--ink);line-height:1.3}
+#fd{width:min(760px,calc(100vw - 24px));padding:22px 24px 16px;overflow:hidden}#fd[open]{display:flex;flex-direction:column;gap:12px;height:min(820px,calc(100dvh - 24px))}#fd .cls{position:absolute;right:12px;top:10px;margin:0}#fd h3{margin:0;font-size:22px;padding-right:44px}#fd p{margin:0;font-size:15px}#fd p b{color:var(--ink)}#fd>*{flex:none}
+.fvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.fvs button,.fvr button{font:inherit;color:inherit;background:none;border:2px solid transparent;border-radius:12px;padding:6px;cursor:pointer;text-align:center;min-width:0}.fvs button{border-color:var(--line);display:grid;justify-items:center;gap:4px}.fvs button[aria-pressed=true]{border-color:var(--gold);background:rgba(242,193,78,.12)}.fvs .t{width:min(64px,100%);aspect-ratio:303/510}.fvs span{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+#fd .fvr{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;align-content:start}.fvr button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.fvr button:hover{border-color:var(--line)}.fvr button{touch-action:pan-y;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.fvr button:not(:disabled){cursor:grab}.fvr button.from{opacity:.35}#fd.drag,#fd.drag *{cursor:grabbing}#fd.drag .fvs button{border-style:dashed;border-color:var(--soft);background:none}#fd.drag .fvs button.over{border-style:solid;border-color:var(--gold);background:rgba(242,193,78,.2)}#fg{position:fixed;left:0;top:0;width:92px;z-index:5;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}.fvr button:disabled{cursor:default;opacity:.45}.fvr b,.fvr small{display:block;font-size:14px;line-height:1.3}.fvr b{margin-top:6px;font-weight:600}.fvr small{font-size:13px;color:var(--soft)}.fvr p{grid-column:1/-1;padding:8px 0}
+.t{display:grid;place-items:center;aspect-ratio:303/510;width:100%;overflow:hidden;border-radius:6px;background:var(--panel)}.t img:not(.im){display:block;width:100%;height:100%;object-fit:cover}.t img.im{height:auto}.nop{font-style:normal;font-size:13px;color:var(--soft);text-align:center}.fvr .t{background:var(--bg)}.fvf{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:560px){#fd{padding:16px 14px 12px}#fd[open]{gap:10px}.fvs{gap:6px}.fvs button{padding:4px 0;align-content:start}.fvs span{letter-spacing:-.02em}.fvs .t{width:min(46px,100%)}#fd .fvr{grid-template-columns:repeat(3,minmax(0,1fr))}.fvh .fvb{width:100%;justify-content:center}}
 @media(max-width:860px){#v-black .top{grid-template-columns:minmax(0,1fr)}#v-black .top>.slab{grid-row:auto}.gro>div{grid-template-columns:1fr;gap:4px}}@media(max-width:640px){#v-black #all .pc{zoom:.6}#v-black #all .nm{gap:8px}#v-black #all :is(th,td){padding-left:4px;padding-right:4px;font-size:13px}#v-black #all :is(th,td):first-child{padding-left:0}}
 .abt{max-width:72ch}.abt h3{margin-top:26px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;color:var(--soft)}footer p{max-width:90ch}footer a{display:inline-block;padding:10px 0;margin-right:22px;color:var(--ink)}
@@ -297,7 +305,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 <section id="v-grading" hidden>
 <h2 id="yh"></h2>
 <p id="yp"></p>
-<h3 style="margin-top:36px">Five popular cards, new PSA 10s week by week</h3>
+<div class="fvh"><h3 id="yf">Five popular cards, new PSA 10s week by week</h3><button type="button" class="fvb" id="fo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg><span>Add favorites</span></button></div>
 <div class="cards ten five" id="yc"></div>
 <p class="soft" id="yn"></p>
 <div class="ctl" style="margin-top:36px;align-items:center"><h3 style="margin:0">Most new 10s in a week</h3><div id="yg" role="group" aria-label="Grading company"></div></div>
@@ -306,7 +314,14 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 <h3 style="margin-top:36px">How many of each card are graded</h3>
 <p class="soft">Click a card for its new 10s day by day, its grades and its prices.</p>
 <div class="scroll" id="yt"></div>
-<details><summary>Show every weekly count of the five cards as a table</summary><div class="scroll" id="ya"></div></details>
+<details><summary>Show every weekly count of the five popular cards as a table</summary><div class="scroll" id="ya"></div></details>
+<dialog id="fd" aria-labelledby="fdh"><button class="cls" aria-label="Close">&times;</button><h3 id="fdh">Pick your five cards</h3>
+<p class="soft" id="fm" aria-live="polite"></p>
+<div class="fvs" id="fs" role="group" aria-label="Your five cards"></div>
+<input id="fq" type="search" placeholder="Search a card, champion or set" aria-label="Search for a card" autocomplete="off" spellcheck="false">
+<div class="fvr" id="fr"></div>
+<div class="fvf"><button type="button" class="x" id="fx">Back to the popular five</button><button type="button" class="fvb on" id="fk">Done</button></div>
+</dialog>
 </section>
 
 <section id="v-black" hidden>
@@ -773,17 +788,15 @@ $('xd').ontoggle=()=>{if(!$('xt').innerHTML){const A=[L[0],{...X.bgs,t0:T0(X.bgs
 
 /* ---- grading history: all of PSA's report, five cards week by week, the week's fastest growers, then every card */
 const GR=X.grading,int=v=>Math.round(v).toLocaleString('en-US'),pc1=(a,b)=>b?(a/b*100).toFixed(a/b>.995?0:1)+'%':'';
-let gs=0;
+let gs=0,NOTE5='';
+const gr2b=b=>`<div title="${int(b.t10)} of ${int(b.t)} graded, ${int(b.bl)} of them black labels"><span>BGS 10</span><b>${Math.round(b.t10/b.t*100)}%</b></div><div class="bar bw" role="img" aria-label="BGS 10: ${int(b.t10)} of ${int(b.t)} graded, ${int(b.bl)} of them black labels">${bBar(b.bl,b.t10,b.t)}</div><small class="bk"><span><i class="bb"></i>${b.bl?`${int(b.bl)} black label${b.bl==1?'':'s'}`:'No black label'}</span></small>`;
+const gr2=(n,a,b)=>`<div title="${int(a)} of ${int(b)} graded"><span>${n}</span><b>${Math.round(a/b*100)}%</b></div><div class="bar" role="img" aria-label="${n}: ${int(a)} of ${int(b)} graded"><i style="width:${a/b*100}%"></i></div>`;
 {
-  const A=GR.all,S=GR.sets.find(s=>s.grader=='PSA'),mx=Math.max(...S.cards.flatMap(c=>[...c.w.map(w=>w.new_10),c.now?.new_10||0]),1);
+  const A=GR.all,S=GR.sets.find(s=>s.grader=='PSA');
   $('yh').textContent=`PSA has graded ${int(A.t)} Riftbound cards`;
   $('yp').textContent=`${Math.round(A.t10/A.t*100)} of every 100 came back as a 10. The more 10s there are, the easier a card is to find.`;
-  const gr2b=b=>`<div title="${int(b.t10)} of ${int(b.t)} graded, ${int(b.bl)} of them black labels"><span>BGS 10</span><b>${Math.round(b.t10/b.t*100)}%</b></div><div class="bar bw" role="img" aria-label="BGS 10: ${int(b.t10)} of ${int(b.t)} graded, ${int(b.bl)} of them black labels">${bBar(b.bl,b.t10,b.t)}</div><small class="bk"><span><i class="bb"></i>${b.bl?`${int(b.bl)} black label${b.bl==1?'':'s'}`:'No black label'}</span></small>`;
-  const gr2=(n,a,b)=>`<div title="${int(a)} of ${int(b)} graded"><span>${n}</span><b>${Math.round(a/b*100)}%</b></div><div class="bar" role="img" aria-label="${n}: ${int(a)} of ${int(b)} graded"><i style="width:${a/b*100}%"></i></div>`;
-  $('yc').innerHTML=S.cards.map(c=>{const k=C.find(k=>k.id.startsWith(c.id)),l=c.p.at(-1),f=c.p[0],W=[...c.w,...(c.now?[{date:l[0],new_10:c.now.new_10,days:c.now.days}]:[])].slice(-7);
-    return`<div${k?` data-h="${k.id}"`:''}><button class="ph" aria-haspopup="dialog" aria-label="More about ${esc(c.l)}">${k?.b?`<img src="slabs/${c.id}.jpg" alt="${esc(c.l)} PSA 10" loading="lazy">`:k?pic(k):''}</button><strong>${int(l[2])}</strong>PSA 10s<small>${esc(c.l)}</small><div class="g2"><span class="gl">Gem rate</span>${gr2('PSA 10',l[2],l[1])}${k?.p.BGS?gr2b(k.p.BGS):''}</div><div class="wks" role="img" aria-label="${W.map(w=>`to ${day(w.date)}: ${w.new_10}`).join(', ')}">${W.map(w=>`<span title="${w.days?w.days+' days':'Week'} to ${day(w.date)}">${w.new_10}<i style="height:${Math.max(0,w.new_10)/mx*88}px"></i></span>`).join('')}</div><div class="wke"><span>${day(W[0].date)}</span><span>${day(W.at(-1).date)}</span></div><small>${(l[2]/f[2]).toFixed(1)}x as many as on ${day(f[0])}</small></div>`}).join('');
   const src=`PSA counts of these five to ${full(T0(S.report_to))} are from PSA's population report, compiled by ${GR.by}.${S.psa_from?` From ${full(T0(S.psa_from))} we read them from PSA ourselves, about once a week.`:''}`,nw=S.cards.find(c=>c.now)?.now;
-  $('ag').textContent=src;$('yn').textContent=`Each bar is the number of new PSA 10s in a week, all on the same scale.${nw?` The gold one is the newest count${nw.days!=7?`, ${nw.days} days so far`:''}.`:''} A BGS 10 is a Pristine 10 or a Black Label.`;
+  $('ag').textContent=src;NOTE5=`Each bar is the number of new PSA 10s in a week, all on the same scale.${nw?` The gold one is the newest count${nw.days!=7?`, ${nw.days} days so far`:''}.`:''} A BGS 10 is a Pristine 10 or a Black Label.`;
 }
 const op=c=>`<button class="op" data-h="${c.id}" aria-haspopup="dialog">${name(c)}</button>`,cnt=(c,g)=>c.p[g]?.t||0,ten=(c,g)=>c.p[g]?.t10||0,gem=(c,g)=>cnt(c,g)>=10?ten(c,g)/cnt(c,g):null,gb=v=>v==null?'':`<span class="gem"><span>${(v*100).toFixed(0)}%</span><i style="--p:${v*100}%"></i></span>`;
 table('yt',C.filter(c=>first(c)&&c.p.PSA?.src&&cnt(c,'PSA')),[['Card',c=>c.n,c=>op(c)],['PSA 10s',c=>ten(c,'PSA'),c=>`<b>${int(ten(c,'PSA'))}</b>`],['Graded by PSA',c=>cnt(c,'PSA'),c=>int(cnt(c,'PSA'))],['Got a PSA 10',c=>gem(c,'PSA')??-1,c=>gb(gem(c,'PSA'))],['BGS 10s',c=>ten(c,'BGS'),c=>c.p.BGS?int(ten(c,'BGS')):''],['Graded by BGS',c=>cnt(c,'BGS'),c=>c.p.BGS?int(cnt(c,'BGS')):''],['Got a BGS 10',c=>gem(c,'BGS')??-1,c=>gb(gem(c,'BGS'))],['PSA 10 price',c=>c.g['PSA 10']?.m||c.l?.[0]||0,c=>c.g['PSA 10']?usd(c.g['PSA 10'].m):c.l?`${usd(c.l[0])}<small>Last sale ${ago(c.l[1])}</small>`:'']],1);
@@ -830,13 +843,68 @@ function histSheet(id){
   <div class="bx4">${bx.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
   <p class="soft src">A BGS 10 is a Pristine 10 or a black label.</p>`;
 }
-$('v-grading').addEventListener('click',e=>{if(e.target.closest('thead,.more,#yg'))return;const r=e.target.closest('[data-h]')||e.target.closest('#yt tr,#yr>div')?.querySelector('[data-h]');if(r){histSheet(r.dataset.h);$('gd').showModal();$('gd').scrollTop=0}});
+$('v-grading').addEventListener('click',e=>{if(e.target.closest('thead,.more,#yg,#fo,#fd'))return;const r=e.target.closest('[data-h]')||e.target.closest('#yt tr,#yr>div')?.querySelector('[data-h]');if(r){histSheet(r.dataset.h);$('gd').showModal();$('gd').scrollTop=0}});
 function grading(){
   const G=GR.growth,g=G[gs],top=g.r.slice(0,10),mx=top[0]?.[1]||1;
   $('yg').innerHTML=G.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==gs}">${s.g} 10s</button>`).join('');
   $('yr').innerHTML=top.map(([id,n,now])=>{const c=by[id];return`<div>${op(c)}<div class="tr1"><i style="width:${n/mx*62}%"></i><b>+${int(n)}<small>${int(now-n)} to ${int(now)}</small></b></div></div>`}).join('');
   $('yq').textContent=`${day(g.a)} to ${day(g.b)}, out of the ${g.n} cards we have both counts for.${g.g=='BGS'?' BGS 10 is Pristine 10 and Black Label together.':''}`;
 }
+/* ---- the five cards on top: the popular five, or the visitor's own favorites, kept only in their browser */
+const popTile=(c,mx,cap='',set='')=>{const k=C.find(k=>k.id.startsWith(c.id)),l=c.p.at(-1),f=c.p[0],W=[...c.w,...(c.now?[{date:l[0],new_10:c.now.new_10,days:c.now.days}]:[])].slice(-7);
+  return`<div${k?` data-h="${k.id}"`:''}><button class="ph" aria-haspopup="dialog" aria-label="More about ${esc(c.l)}">${k?.b?`<img src="slabs/${c.id}.jpg" alt="${esc(c.l)} PSA 10" loading="lazy">`:k?pic(k):''}</button><strong>${int(l[2])}</strong>PSA 10s<small>${esc(c.l)}</small>${set}<div class="g2"><span class="gl">Gem rate</span>${gr2('PSA 10',l[2],l[1])}${k?.p.BGS?gr2b(k.p.BGS):''}</div>${cap}<div class="wks" role="img" aria-label="${W.map(w=>`to ${day(w.date)}: ${w.new_10}`).join(', ')}">${W.map(w=>`<span title="${w.days?w.days+' days':'Week'} to ${day(w.date)}">${w.new_10}<i style="height:${Math.max(0,w.new_10)/mx*88}px"></i></span>`).join('')}</div><div class="wke"><span>${day(W[0].date)}</span><span>${day(W.at(-1).date)}</span></div><small>${(l[2]/f[2]).toFixed(1)}x as many as on ${day(f[0])}</small></div>`};
+const POP=GR.sets.find(s=>s.grader=='PSA').cards,B8=Object.fromEntries(RK.map(c=>[c.id.slice(0,8),c])),popIds=POP.map(c=>c.id);
+const face=(c,s)=>c.b?slab(c,s):c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?'<i class="nop">No photo yet</i>':`<i class="im" style="background:url(cards.jpg?v=39d0a1e4) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
+// saved ids that no longer exist give their place to a popular card that isn't in the five yet
+function readFav(){let v;try{v=JSON.parse(LS.get('fav'))}catch{}if(!Array.isArray(v))return[...popIds];
+  const ok=v.slice(0,5).map((x,i)=>(B8[x]||popIds.includes(x))&&v.indexOf(x)==i?x:null),rest=popIds.filter(x=>!ok.includes(x));while(ok.length<5)ok.push(null);return ok.map(x=>x||rest.shift())}
+let FAV=readFav(),spot=0;
+const own=()=>FAV.some((x,i)=>x!=popIds[i]);
+function favTile(c){
+  const v=DY.c[c.id.slice(0,8)]?.P,S=v?steps(v).slice(-7):[],z=S.at(-1),late=z?ten(c,'PSA')-z.n:0,up=z?z.n-S[0].n+S[0].d:0,stale=!z||late>Math.max(3,.02*z.n)&&S.every(s=>!s.d),p=c.g['PSA 10'],pr=p?[p.m,'PSA 10 price']:c.l?[c.l[0],`last PSA 10 sale, ${ago(c.l[1])}`]:null;
+  return`<div data-h="${c.id}"><button class="ph" aria-haspopup="dialog" aria-label="More about ${esc(c.n)}">${face(c,'')}</button><strong>${int(ten(c,'PSA'))}</strong>PSA 10s<small>${esc(c.n)}</small><small class="set">${esc(c.s)}</small><div class="g2"><span class="gl">Gem rate</span>${gr2('PSA 10',ten(c,'PSA'),cnt(c,'PSA'))}${c.p.BGS?.t?gr2b(c.p.BGS):''}</div>${stale?`<small class="cap">New PSA 10s</small><div class="nob">${pr?`<b>${usd(pr[0])}</b>${pr[1]}<br>`:''}No daily count yet</div>`:`<small class="cap">New PSA 10s per day</small>${bars(S.map(s=>({v:s.d,n:s.n,t:(s.gap>1?`${s.gap} days to `:'')+day(dayAt(s.i)),x:+dayAt(s.i).slice(8)})),'')}<small>${up>0?`${int(up)} new`:up<0?`${int(-up)} fewer`:'None new'} since ${day(dayAt(S[0].i-S[0].gap))}</small>`}</div>`}
+function five(){
+  const o=own(),el=$('yc'),wk=c=>[...c.w.map(w=>w.new_10),c.now?.new_10||0],mx=Math.max(...POP.flatMap(wk),1);
+  el.classList.toggle('fav',o);
+  el.innerHTML=FAV.map(x=>{const p=POP.find(c=>c.id==x);return p?o?popTile(p,Math.max(...wk(p).slice(-7),1),'<small class="cap">New PSA 10s per week</small>',`<small class="set">${esc(B8[x]?.s||'')}</small>`):popTile(p,mx):favTile(B8[x])}).join('');
+  $('yf').textContent=o?'Your five cards':'Five popular cards, new PSA 10s week by week';$('fo').lastElementChild.textContent=o?'Change favorites':'Add favorites';
+  $('yn').textContent=o?'The numbers above the bars are new PSA 10s. Each card has its own scale. A BGS 10 is a Pristine 10 or a Black Label.':NOTE5;
+}
+/* the picker: tap one of the five, then a card from the search takes its place */
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’.]/g,'').replace(/[^a-z0-9*]+/g,' ').trim(),HAY=RK.map(c=>[c,' '+plain(`${c.n} ${c.s} ${POP.find(p=>c.id.startsWith(p.id))?.l||''}${/signature/i.test(c.s)?' signed':''}`)]);
+const label=x=>B8[x]?.n||POP.find(p=>p.id==x).l;
+function pick(){
+  $('fs').innerHTML=FAV.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==spot}" aria-label="Swap ${esc(label(x))}"><i class="t">${B8[x]?face(B8[x],'s'):''}</i><span>${esc(label(x))}</span></button>`).join('');
+  $('fm').innerHTML=`Drag a card onto the one you want to swap, or tap it to replace <b>${esc(label(FAV[spot]))}</b>.`;$('fx').hidden=!own();
+}
+function find(){
+  const q=plain($('fq').value).split(' ').filter(Boolean),r=HAY.filter(([,h])=>q.every(w=>h.includes(' '+w))).map(x=>x[0]);
+  $('fr').innerHTML=(r.slice(0,30).map(c=>{const x=c.id.slice(0,8),on=FAV.includes(x);return`<button type="button" data-f="${x}"${on?' disabled':''}><i class="t">${face(c,'')}</i><b>${esc(c.n)}</b><small>${on?'In your five':esc(c.s)}</small></button>`}).join('')||'<p class="soft">No card found. Try a champion, a number or a set.</p>')+(r.length>30?`<p class="soft">${int(r.length-30)} more. Type a few letters to narrow it down.</p>`:'');
+}
+const keepFav=()=>{LS.set('fav',own()?JSON.stringify(FAV):'');five();pick()};
+$('fo').onclick=()=>{const i=FAV.findIndex(x=>popIds.includes(x));spot=Math.max(0,i);$('fq').value='';pick();find();$('fd').showModal();$('fr').scrollTop=0;if(matchMedia('(hover:hover)').matches)$('fq').focus()};
+$('fs').onclick=e=>{const b=e.target.closest('[data-i]');if(b){spot=+b.dataset.i;pick();$('fs').children[spot].focus()}};
+$('fq').oninput=()=>{find();$('fr').scrollTop=0};
+function put(x,i){spot=i;FAV[i]=x;
+  const n=[1,2,3,4].map(k=>(spot+k)%5).find(i=>popIds.includes(FAV[i]));if(n!=null)spot=n; // go on to a card the visitor hasn't picked; never over their own pick
+  const y=$('fr').scrollTop;keepFav();find();$('fr').scrollTop=y}
+$('fr').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&!b.disabled)put(b.dataset.f,spot)};
+/* or drag it: a mouse picks a card up as it moves, a finger after a short hold, so the list still scrolls */
+let dg=null;
+const slotAt=e=>{const r=$('fs').getBoundingClientRect();if(e.clientY<r.top-30||e.clientY>r.bottom+30||e.clientX<r.left-30||e.clientX>r.right+30)return-1;return Math.min(4,Math.max(0,Math.floor((e.clientX-r.left)/r.width*5)))};
+const moveTo=e=>{dg.g.style.transform=`translate(${e.clientX-46}px,${e.clientY-78}px) rotate(3deg)`;dg.i=slotAt(e);[...$('fs').children].forEach((b,i)=>b.classList.toggle('over',i==dg.i))};
+function lift(e){const g=document.createElement('div');g.id='fg';g.append(dg.b.querySelector('.t').cloneNode(true));$('fd').append(g);dg.g=g;dg.b.classList.add('from');$('fd').classList.add('drag');moveTo(e)}
+function letGo(drop){if(!dg)return;const d=dg;dg=null;clearTimeout(d.t);if(!d.g)return;d.g.remove();d.b.classList.remove('from');$('fd').classList.remove('drag');[...$('fs').children].forEach(b=>b.classList.remove('over'));
+  const no=e=>{e.stopPropagation();e.preventDefault()};addEventListener('click',no,true);setTimeout(()=>removeEventListener('click',no,true)); // the click after a drag is not a tap
+  if(drop&&d.i>=0)put(d.x,d.i)}
+$('fr').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled||e.button||!e.isPrimary)return;letGo();dg={b,x:b.dataset.f,id:e.pointerId,sx:e.clientX,sy:e.clientY,i:-1};if(e.pointerType!='mouse')dg.t=setTimeout(()=>dg&&lift(e),220)});
+addEventListener('pointermove',e=>{if(!dg||e.pointerId!=dg.id)return;if(dg.g)return moveTo(e);if(Math.hypot(e.clientX-dg.sx,e.clientY-dg.sy)<7)return;if(e.pointerType=='mouse')lift(e);else letGo()});
+addEventListener('pointerup',e=>{if(dg&&e.pointerId==dg.id)letGo(true)});addEventListener('pointercancel',()=>letGo());$('fd').addEventListener('close',()=>letGo());
+$('fr').addEventListener('touchmove',e=>{if(dg?.g)e.preventDefault()},{passive:false});$('fr').addEventListener('dragstart',e=>e.preventDefault());$('fr').addEventListener('contextmenu',e=>{if(dg?.g||dg?.t)e.preventDefault()});
+$('fx').onclick=()=>{FAV=[...popIds];spot=0;keepFav();find();$('fk').focus()};
+$('fd').onclick=e=>{const r=$('fd').getBoundingClientRect(),off=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if(e.target==$('fd')&&off||e.target.closest('.cls,#fk'))$('fd').close()};
+addEventListener('storage',e=>{if(e.key=='rvt-fav'){FAV=readFav();five();if($('fd').open){pick();find()}}}); // changed in another tab
+five();
 $('yg').onclick=e=>{const b=e.target.closest('button');if(b){gs=+b.dataset.i;grading();$('yg').children[gs].focus()}};
 
 /* ---- black labels: the lookup itself is BLACK-JS above */
