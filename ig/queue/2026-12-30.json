@@ -30,18 +30,13 @@
   "caption": "The 5 most sold Riftbound boxes on TCGplayer this month\n\nNumber 1 sold more than the other four together\n\nWhich one would you keep sealed?\n\n#Riftbound #RiftboundTCG #LeagueOfLegends #SealedProduct"
  },
  {
-  "id": "2026-12-30-3-black-labels",
+  "id": "2026-12-30-3-black-reel",
   "at": "2026-12-30T21:07:00+00:00",
-  "type": "carousel",
+  "type": "reel",
   "media": [
-   "2026-12-30/3-black-labels-1.jpg",
-   "2026-12-30/3-black-labels-2.jpg",
-   "2026-12-30/3-black-labels-3.jpg",
-   "2026-12-30/3-black-labels-4.jpg",
-   "2026-12-30/3-black-labels-5.jpg",
-   "2026-12-30/3-black-labels-6.jpg",
-   "2026-12-30/3-black-labels-7.jpg"
+   "2026-12-30/3-reel.mp4"
   ],
-  "caption": "Kai'Sa signature: $4,550 in PSA 10, $37,816 in black label\n\nOnly 3 Leona black labels exist\n\nWould you pay 8x for four perfect subgrades?\n\n#Riftbound #RiftboundTCG #BGS #GradedCards"
+  "cover": "2026-12-30/3-reel-cover.jpg",
+  "caption": "A black label Leona costs 13x its PSA 10\n\n$860 against $11,288. Only 3 black labels exist\n\nWould you pay that for four perfect subgrades?\n\n#Riftbound #RiftboundTCG #BGS #GradedCards"
  }
 ]
