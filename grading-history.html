@@ -231,7 +231,6 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 .zw .bl{position:relative;height:22px;margin:4px 0 0 44px;font-size:13px;color:var(--soft)}.zw .bl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:560px){.zs .tb b{white-space:normal;line-height:1.25}}
 .zp1+.soft{margin:16px 0 0}
-@media(max-width:640px){#zt tr:has(.lst) td:nth-child(2)::before{content:"Last sale"}}
 
 /* Google searches */
 .qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 0}.qk>div{background:var(--panel);border-radius:16px;padding:18px 22px}.qk b{display:block;font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.qk span{font-size:14px;color:var(--soft);display:block}.qk strong{font-weight:600;display:block}
@@ -369,7 +368,7 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 <div class="zk" id="z3"></div>
 <h3 style="margin-top:44px">Special boxes</h3>
 <div class="zb zq" id="z4"></div>
-<h3 style="margin-top:44px">Every sealed product</h3>
+<h3 style="margin-top:44px">Sealed products</h3>
 <div class="gf" style="margin:12px 0 8px"><div class="chips" id="zf" role="group" aria-label="Kind of product"></div></div>
 <div class="scroll" id="zt"></div>
 <h3 style="margin-top:44px">First print, Korean and Chinese</h3>
@@ -478,7 +477,7 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 </main>
 <script>
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('data.json?v=e4e5a8fd'),get('black.json?v=172d6f4e'),get('sealed-data.json?v=6f21b72d').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
+Promise.all([get('data.json?v=e4e5a8fd'),get('black.json?v=172d6f4e'),get('sealed-data.json?v=bf909435').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
@@ -1078,9 +1077,9 @@ $('zg').onclick=e=>{const b=e.target.closest('button');if(b){by_=b.dataset.b;dr(
 $('zkh').textContent=g>o.length/2?`Buying by the case saves about ${Math.abs(mv).toFixed(0)}% a box`:g==0?'Cases cost more than six single boxes':'A case costs about the same as six single boxes';
 $('z3').innerHTML=K.map(p=>{const s=p.now/6/(1+p.vs/100),x=Math.max(s,p.per);return`<button type="button" data-z="${p.id}" aria-haspopup="dialog">${zim(p)}<span class="h"><b>${esc(p.sn)} case</b><strong>${usd(p.now)}</strong><span>${p.pre?`Preorder, out ${day(p.pre)}`:p.c[1]==null?'':chp(p.c[1])+' in 30 days'}</span></span><span class="c2"><span>Single box</span><i style="width:${s/x*100}%"></i><b>${usd(s)}</b><span>In a case</span><i class="g" style="width:${p.per/x*100}%"></i><b>${usd(p.per)}</b></span><span class="eb">${p.t?.n?`<b>${plural(p.t.n,'case')}</b> sold on TCGplayer since ${day(ut[0])}<br>`:''}${p.e?.n30?`<b>${plural(p.e.n30,'case')}</b> sold on eBay in 30 days${p.e.m?`, usually for <b>${usd(p.e.m)}</b>`:''}`:'No eBay sales counted yet'}</span></button>`}).join('')}
 /* every product */
-const KN={all:'All',box:'Booster boxes',case:'Cases',special:'Special boxes',bundle:'Bundles',deck:'Decks',pack:'Packs',kit:'Event kits'};let zk='all';
+const KN={all:'All',box:'Booster boxes',case:'Cases',special:'Special boxes',bundle:'Bundles',pack:'Packs',kit:'Pre-Rift kits'};let zk='all';
 const ztab=()=>{$('zf').innerHTML=Object.entries(KN).map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==zk}">${n}</button>`).join('');
-table('zt',Z.p.filter(p=>zk=='all'||p.k==zk),[['Product',p=>p.n,p=>`<button class="op" data-z="${p.id}" aria-haspopup="dialog"><span class="nm">${zim(p)}<span><b class="cn">${esc(p.n)}</b>${p.pre?`<small>Preorder, out ${day(p.pre)}</small>`:p.ls?`<small class="lst">Last sale, ${when(p.ls[0])}</small>`:p.thin?'<small>Few prices so far</small>':''}</span></span></button>`],['Market price',p=>p.now,p=>`<b>${u2(p.now)}</b>`],['7 days',p=>p.c[0]??-1e3,p=>chp(p.c[0])],['30 days',p=>p.c[1]??-1e3,p=>chp(p.c[1])],['90 days',p=>p.c[2]??-1e3,p=>chp(p.c[2])],[ut?`Sold since ${day(ut[0])}`:'Sold',p=>p.t?.n??-1,p=>p.t?.n!=null?int(p.t.n):''],['From its top',p=>p.now/p.hi[1],p=>p.thin||p.pre?'':chp((p.now/p.hi[1]-1)*100)],['Top',p=>p.hi[1],p=>p.thin||p.pre?'':`<span>${u2(p.hi[1])}<small>${when(p.hi[0])}</small></span>`]],1,-1,12)};
+table('zt',Z.p.filter(p=>zk=='all'||p.k==zk),[['Product',p=>p.n,p=>`<button class="op" data-z="${p.id}" aria-haspopup="dialog"><span class="nm">${zim(p)}<span><b class="cn">${esc(p.n)}</b>${p.pre?`<small>Preorder, out ${day(p.pre)}</small>`:p.thin?'<small>Few prices so far</small>':''}</span></span></button>`],['Market price',p=>p.now,p=>`<b>${u2(p.now)}</b>`],['7 days',p=>p.c[0]??-1e3,p=>chp(p.c[0])],['30 days',p=>p.c[1]??-1e3,p=>chp(p.c[1])],['90 days',p=>p.c[2]??-1e3,p=>chp(p.c[2])],[ut?`Sold since ${day(ut[0])}`:'Sold',p=>p.t?.n??-1,p=>p.t?.n!=null?int(p.t.n):''],['From its top',p=>p.now/p.hi[1],p=>p.thin||p.pre?'':chp((p.now/p.hi[1]-1)*100)],['Top',p=>p.hi[1],p=>p.thin||p.pre?'':`<span>${u2(p.hi[1])}<small>${when(p.hi[0])}</small></span>`]],1,-1,12)};
 $('zf').onclick=e=>{const b=e.target.closest('button');if(b){zk=b.dataset.k;ztab();$('zf').querySelector(`[data-k=${zk}]`).focus()}};ztab();
 table('zo',Z.o,[['Product',o=>o.n,o=>`<div class="nm">${zim(o)}<b class="cn">${esc(o.n)}</b></div>`],['Last sale',o=>o.l[1],o=>`<span><b>${usd(o.l[1])}</b><small style="display:block" class="soft">${day(o.l[0])}</small></span>`],['Sales in 30 days',o=>o.n30,o=>o.n30],['Worth',o=>o.u30,o=>o.u30?usd(o.u30):''],['Sales in all',o=>o.c,o=>o.c]],2,-1,8);
 /* the graphic behind a product */
@@ -1088,10 +1087,10 @@ const zsheet=id=>{
   const p=ZB[id];if(!p)return;const e=p.e,s=e?e.s.slice(0,10).reverse():[],mx=Math.max(...s.map(x=>x[1]),1),C5=[['7 days',0],['30 days',1],['90 days',2],['180 days',3],['1 year',4]].filter(c=>p.c[c[1]]!=null);
   const b4=[e?.m&&[usd(e.m),`usual eBay price, ${plural(e.mn,'sale')} in ${e.md} days`],e?.fn&&[int(e.fn),`sold on eBay ${p.full?'in 30 days':'since '+day(Z.w)}, at least`],e?.fn&&[usd(e.fu),'worth of those sales'],p.k=='case'&&p.per&&[usd(p.per),`a box, ${Math.abs(p.vs)<.5?'the same as':`${Math.abs(p.vs).toFixed(0)}% ${p.vs<0?'less':'more'} than`} a single box`]].filter(Boolean);
   delete $('gd').dataset.g;
-  $('gc').innerHTML=`<div class="zp1">${zim(p,0)}<div><h3 id="gdh">${esc(p.n)}</h3><div class="hero">${u2(p.now)}</div><p class="soft">${p.pre?`Market price now. It comes out on ${full(T0(p.pre))}.`:p.ls?`Last sale, ${when(p.ls[0])} on ${p.ls[1]}`:'Market price now'}</p></div></div>
+  $('gc').innerHTML=`<div class="zp1">${zim(p,0)}<div><h3 id="gdh">${esc(p.n)}</h3><div class="hero">${u2(p.now)}</div><p class="soft">${p.pre?`Market price now. It comes out on ${full(T0(p.pre))}.`:'Market price now'}</p></div></div>
   ${C5.length?`<div class="z5">${C5.map(([n,i])=>`<div><b>${chp(p.c[i])}</b><span>${n}</span></div>`).join('')}</div>`:''}
-  ${p.h.length>2?`<h4>${p.rel?'Market price since release':'Market price'}</h4><div class="chart" id="zpc" tabindex="0" role="img" aria-label="Market price of ${esc(p.n)}"></div>`:''}
-  ${p.ls?`<p class="soft">Holds 16 Pre-Rift kits and a booster box. It sells only now and then, so this is the last real sale, not a market price.</p>`:p.pre||p.thin?(p.thin?'<p class="soft">Few prices so far, so this can still change a lot.</p>':''):rng(p)}
+  ${p.h.length>2&&p.hi[1]/p.lo[1]>1.02?`<h4>${p.rel?'Market price since release':'Market price'}</h4><div class="chart" id="zpc" tabindex="0" role="img" aria-label="Market price of ${esc(p.n)}"></div>`:''}
+  ${p.pre||p.thin?(p.thin?'<p class="soft">Few prices so far, so this can still change a lot.</p>':''):rng(p)}
   ${p.t?`<h4>Units sold on TCGplayer</h4><div class="bx4" style="margin:8px 0 14px;grid-template-columns:repeat(${p.t.n!=null?3:1},1fr)">${(p.t.n!=null?[[int(p.t.l),new7?'in the last 7 days':`${u7} to ${day(ut[1])}`],[int(p.t.n),`since ${day(ut[0])}, about ${big(p.t.u)}`]]:[]).concat([[int(p.t.y),`since ${day(p.t.w0)}, about ${big(p.t.yu)}`]]).map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>${p.t.y>=20?`<div class="zw" id="zpw" tabindex="0" role="group" aria-label="Units sold per week. Use the left and right arrow keys to read values."></div>`:''}`:''}
   ${s.length?`<h4>${s.length>1?`Last ${s.length} eBay sales`:'Last eBay sale'}</h4><div class="zv" role="img" aria-label="${s.map(x=>`${day(x[0])}: ${usd(x[1])}`).join(', ')}">${s.map((x,i)=>`<span${s.length-i>6?' class="m"':''}>${usd(x[1])}<i style="height:${Math.max(4,x[1]/mx*96)}px"></i></span>`).join('')}</div><div class="zd" aria-hidden="true">${s.map((x,i)=>`<span${s.length-i>6?' class="m"':''}>${day(x[0])}</span>`).join('')}</div>`:''}
   ${b4.length?`<div class="bx4"${b4.length<4?` style="grid-template-columns:repeat(${b4.length},1fr)"`:''}>${b4.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`:''}`;
