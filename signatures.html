@@ -477,7 +477,7 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 </main>
 <script>
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('data.json?v=e4e5a8fd'),get('black.json?v=172d6f4e'),get('sealed-data.json?v=bf909435').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
+Promise.all([get('data.json?v=e4e5a8fd'),get('black.json?v=172d6f4e'),get('sealed-data.json?v=8df7e715').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
@@ -1047,7 +1047,7 @@ const units=(el,X,S,dl,H)=>{const tot=x=>x.v.reduce((a,b)=>a+b,0),mx=Math.max(..
 if(ut){const A=Z.p.filter(p=>p.t),yr=A.map(p=>p.t.w0).sort()[0],MT={l:[new7?'Last 7 days':`${u7} to ${day(ut[1])}`,p=>[p.t.l||0,p.t.lu||0],()=>`${u7} to ${day(ut[1])}`],n:[`Since ${day(ut[0])}`,p=>[p.t.n||0,p.t.u||0],()=>`${day(ut[0])} to ${day(ut[1])}`],y:[yr.slice(0,4)==ut[1].slice(0,4)?'All '+yr.slice(0,4):'1 year',p=>[p.t.y,p.t.yu],()=>`since ${day(yr)}`]};let tm='n',tb=0;
  const best=[...A].sort((a,b)=>(b.t.n||0)-(a.t.n||0))[0];$('zuh').textContent=`${best.k=='box'||best.k=='case'?'The '+best.n:best.n} sells the most on TCGplayer`;
  const dr=()=>{const f=MT[tm][1],R=A.map(p=>({p,v:f(p)})).filter(r=>r.v[0]).sort((a,b)=>b.v[tb]-a.v[tb]),mx=R[0].v[tb],N=[0,1].map(i=>R.reduce((s,r)=>s+r.v[i],0));
- $('zup').textContent=`${int(N[0])} boxes, cases and bundles worth about ${big(N[1])}, ${MT[tm][2]()}.`;
+ $('zup').textContent=`${int(N[0])} boxes, cases, bundles and kits worth about ${big(N[1])}, ${MT[tm][2]()}.`;
  $('zut').innerHTML=Object.entries(MT).map(([k,m])=>`<button type="button" data-b="${k}" aria-pressed="${k==tm}">${m[0]}</button>`).join('');$('zub').innerHTML=['By units','By dollars'].map((n,i)=>`<button type="button" data-b="${i}" aria-pressed="${i==tb}">${n}</button>`).join('');
  $('z5').innerHTML=R.slice(0,12).map(({p,v})=>{const w=tm=='l'&&p.t.p>=20?`, ${chp((p.t.l/p.t.p-1)*100)} on the week before`:'';return`<button type="button" data-z="${p.id}" aria-haspopup="dialog">${zim(p)}<span class="n">${esc(p.n)}</span><span class="tb"><i style="width:${v[tb]/mx*(innerWidth<560?45:58)}%"></i><b>${tb?usd(v[1]):int(v[0])}<small>${tb?int(v[0])+' sold':usd(v[1])}${w}</small></b></span></button>`}).join('')};
  for(const[i,s]of[['zut',k=>tm=k],['zub',k=>tb=+k]])$(i).onclick=e=>{const b=e.target.closest('button');if(b){s(b.dataset.b);dr();$(i).querySelector(`[data-b="${b.dataset.b}"]`).focus()}};dr()}
