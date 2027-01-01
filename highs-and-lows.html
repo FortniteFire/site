@@ -477,7 +477,7 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 </main>
 <script>
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('data.json?v=5de288bf'),get('black.json?v=172d6f4e'),get('sealed-data.json?v=a8bfe99e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
+Promise.all([get('data.json?v=1ed18f77'),get('black.json?v=172d6f4e'),get('sealed-data.json?v=a8bfe99e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
@@ -921,12 +921,15 @@ function steps(v){ // [place, count, change, ...] -> one entry per reading; a da
 const bars=(W,cl)=>{const mx=Math.max(...W.map(w=>w.v),1);return`<div class="wks dys ${cl}" style="--n:${W.length}" role="img" aria-label="${W.map(w=>`${w.t}: ${w.v}`).join(', ')}">${W.map(w=>`<span title="${w.t}: ${w.v} new${w.l?`, ${w.l} of them black label${w.l==1?'':'s'}`:''}, ${int(w.n)} in total"${w.v?'':' class="z"'}>${w.v}<i style="height:${Math.max(0,w.v-(w.l||0))/mx*84}px"${w.l&&w.v==w.l?' hidden':''}></i>${w.l?`<i class="bb" style="height:${w.l/mx*84}px"></i>`:''}</span>`).join('')}</div><div class="dyl" style="--n:${W.length}" aria-hidden="true">${W.map(w=>`<span>${w.x}</span>`).join('')}</div>`};
 function daily(c,g){
   const v=DY.c[c.id.slice(0,8)]?.[g[0]],h=`<h4>New ${g} 10s, day by day</h4>`;
-  if(!v)return cnt(c,g)?h+`<p class="soft">There is no daily count for this card yet.</p>`:'';
+  const own=g=='PSA'&&DY.c[c.id.slice(0,8)]?.S; // PSA's own count on two days, for cards without a working daily count
+  if(own){const[[a,m],[b,n]]=own,u=n-m;return`<h4>New PSA 10s</h4><div class="two"><div><b>${int(m)}</b><span>${day(a)}</span></div><div><b>${int(n)}</b><span>${day(b)}, ${u>0?`up ${int(u)}`:u<0?`down ${int(-u)}`:'no new ones'}</span></div></div>`}
+  if(!v)return'';
   const S=steps(v).slice(-12);
   if(!S.length)return h+`<p class="soft">This card has one daily count so far, from ${day(dayAt(v[0]))}. The bars start with the next one.</p>`;
   const L=Object.fromEntries((g=='BGS'&&DY.c[c.id.slice(0,8)].L?steps(DY.c[c.id.slice(0,8)].L):[]).map(s=>[s.i,s.d]));for(const s of S)s.l=Math.max(0,Math.min(s.d,L[s.i]||0)); // black labels among the day's new 10s
   const z=S.at(-1),n0=S[0].n-S[0].d,a=dayAt(S[0].i-S[0].gap),up=z.n-n0,late=g=='PSA'?ten(c,g)-z.n:0;
   if(late>Math.max(3,.02*z.n)&&!up)return h+`<p class="soft">There are no daily numbers to show for this card yet.</p>`;
+  if(S.every(s=>!s.d))return`<h4>New ${g} 10s</h4><p class="soft">No new ones from ${day(a)} to ${day(dayAt(z.i))}. It stays at ${int(z.n)}.</p>`;
   if(S.every(s=>s.gap>4))return h+`<p class="soft">This card is counted about once a week: ${up<0?'down':'up'} ${int(Math.abs(up))} from ${day(a)} to ${day(dayAt(z.i))}, to ${int(z.n)}.</p>`;
   return h+(S.some(s=>s.l)?'<p class="soft" style="margin:4px 0 0;font-size:13px"><span class="bk"><span><i class="bb"></i>Black labels</span><span><i class="lv"></i>Other 10s</span></span></p>':'')+bars(S.map(s=>({v:s.d,l:s.l,n:s.n,t:(s.gap>1?`${s.gap} days to `:'')+day(dayAt(s.i)),x:+dayAt(s.i).slice(8)})),g=='BGS'?'lv':'')+`<div class="two"><div><b>${int(n0)}</b><span>${day(a)}</span></div><div><b>${int(z.n)}</b><span>${day(dayAt(z.i))}, ${up>0?`up ${int(up)}`:up<0?`down ${int(-up)}`:'no new ones'}</span></div></div>`;
 }
