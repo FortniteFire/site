@@ -477,7 +477,7 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 </main>
 <script>
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('data.json?v=ad1517e6'),get('black.json?v=127d25e5'),get('sealed-data.json?v=a8bfe99e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
+Promise.all([get('data.json?v=673f116e'),get('black.json?v=127d25e5'),get('sealed-data.json?v=a8bfe99e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
@@ -903,7 +903,7 @@ const gr2=(n,a,b)=>`<div title="${int(a)} of ${int(b)} graded"><span>${n}</span>
   const A=GR.all,S=GR.sets.find(s=>s.grader=='PSA');
   $('yh').textContent=`PSA has graded ${int(A.t)} Riftbound cards`;
   $('yp').textContent=`${Math.round(A.t10/A.t*100)} of every 100 came back as a 10. The more 10s there are, the easier a card is to find.`;
-  const src=`PSA counts of these five to ${full(T0(S.report_to))} are from PSA's population report, compiled by ${GR.by}.${S.psa_from?` From ${full(T0(S.psa_from))} we read them from PSA ourselves, about once a week.`:''}`,nw=S.cards.find(c=>c.now)?.now;
+  const src=`PSA counts of these five to ${full(T0(S.report_to))} are from PSA's population report, compiled by ${GR.by}.${S.psa_from?` From ${full(T0(S.psa_from))} we read them from PSA ourselves.`:''}`,nw=S.cards.find(c=>c.now)?.now;
   $('ag').textContent=src;NOTE5=`Each bar is the number of new PSA 10s in a week, all on the same scale.${nw?` The gold one is the newest count${nw.days!=7?`, ${nw.days} days so far`:''}.`:''} A BGS 10 is a Pristine 10 or a Black Label.`;
 }
 const op=c=>`<button class="op" data-h="${c.id}" aria-haspopup="dialog">${name(c)}</button>`,cnt=(c,g)=>c.p[g]?.t||0,ten=(c,g)=>c.p[g]?.t10||0,gem=(c,g)=>cnt(c,g)>=10?ten(c,g)/cnt(c,g):null,gb=v=>v==null?'':`<span class="gem"><span>${(v*100).toFixed(0)}%</span><i style="--p:${v*100}%"></i></span>`;
