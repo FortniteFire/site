@@ -477,7 +477,7 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog{overs
 </main>
 <script>
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.json()});
-Promise.all([get('data.json?v=3fb8b9ce'),get('black.json?v=f61aa0cf'),get('sealed-data.json?v=a8bfe99e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
+Promise.all([get('data.json?v=ad1517e6'),get('black.json?v=127d25e5'),get('sealed-data.json?v=a8bfe99e').catch(()=>null),get('trends-data.json?v=663369f7').catch(()=>null)]).then(([{D,X},N,Z,Q])=>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const usd=x=>(x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US'),pct=x=>(x>0?'+':'')+Math.round(x*100)+'%',sg=(x,t)=>`<span class="${x>=0?'up':'dn'}">${t}</span>`;
 const day=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}),GN={'CGC 10.5':'CGC Pristine 10'},g=x=>GN[x]||x;
@@ -497,7 +497,7 @@ function table(id,rows,cols,sort,dir=-1,show=15){
     else if(b.className=='more'){n=1e9;draw()}};
   draw();
 }
-const slab=(c,s='s')=>`<img class="sl" src="slabs/${c.id.slice(0,8)}${s}.jpg" alt="" loading="lazy">`,pic=c=>c.i==null?c.b?slab(c):'<i class="pc"></i>':`<i class="pc" style="background:url(cards.jpg?v=39d0a1e4) -${c.i%20*56}px -${(c.i/20|0)*78}px/1120px ${D.rows*78}px"></i>`; // cards.jpg holds every card, 20 across
+const slab=(c,s='s')=>`<img class="sl" src="slabs/${c.id.slice(0,8)}${s}.jpg" alt="" loading="lazy">`,pic=c=>c.i==null?c.b?slab(c):'<i class="pc"></i>':`<i class="pc" style="background:url(cards.jpg?v=90131123) -${c.i%20*56}px -${(c.i/20|0)*78}px/1120px ${D.rows*78}px"></i>`; // cards.jpg holds every card, 20 across
 document.addEventListener('error',e=>{const t=e.target;if(!t.matches?.('img.sl'))return;const c=C.find(c=>t.src.includes('/'+c.id.slice(0,8)));t.outerHTML=c&&c.i!=null?pic(c):'<i class="pc"></i>'},true); // a slab photo that isn't on the server: show the card
 const name=(c,gr,x='')=>`<div class="nm">${gr=='PSA 10'&&c.b?slab(c):pic(c)}<span><b class="cn">${esc(c.n)}</b><small>${esc(c.s)}</small>${x}</span></div>`;
 
@@ -550,7 +550,7 @@ $('pi').textContent=`The typical result for the ${B.length} cards that both comp
 $('po').innerHTML=`<div class="pr big"><h3>Gem rate</h3>${vr('PSA 10',p0(mp),mp)}${vb(p0(mb),ml,mb,1,`<span class="bk"><span><i class="bb"></i>Black label, ${bShare(ml,1)}</span><span><i class="lv"></i>Other 10s</span></span>`)}<p>A BGS 10 is about ${(mp/mb).toFixed(1)}x harder to get.</p></div><div class="pr big"><h3>Price</h3>${vr('PSA 10','$100',1/Math.max(1,mr))}${vr('BGS 10',usd(mr*100),mr/Math.max(1,mr),'',1)}<p>For every $100 a PSA 10 sells for. Typical of ${BP.length} cards with recent sales of both.</p></div>`;
 const PO=[['Most graded',o=>o.P[0]+o.B[0],-1],['Biggest gem rate gap',o=>o.hp-o.hb,-1],['Closest gem rate',o=>o.hp-o.hb,1],['BGS 10 sells for more',o=>o.r,-1,o=>o.r>1],['PSA 10 sells for more',o=>o.r,1,o=>o.r&&o.r<1]];
 let pi=0,pn=10;
-const im=c=>c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?c.b?`<img class="im" src="slabs/${c.id.slice(0,8)}.jpg" alt="" loading="lazy" style="height:auto">`:'<i class="im no">No photo yet</i>':`<i class="im" style="background:url(cards.jpg?v=39d0a1e4) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
+const im=c=>c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?c.b?`<img class="im" src="slabs/${c.id.slice(0,8)}.jpg" alt="" loading="lazy" style="height:auto">`:'<i class="im no">No photo yet</i>':`<i class="im" style="background:url(cards.jpg?v=90131123) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
 const cur=x=>x&&!x.old?x.m:0,sold=(x,mx)=>x?x.old?`Last sale ${ago(x.d)}, too old to compare`:(x.n>1?`${x.n} sales, last on ${day(x.d)}`:`Sold ${day(x.d)}`):mx?'Unclear, two versions mixed':'No recent sale';
 function gapCard(o){
   const top=Math.max(cur(o.p),cur(o.b))||1,bw=x=>x?.old?null:cur(x)/top,k=o.hb?o.hp/o.hb:0,d=o.r&&Math.round((o.r-1)*100);
@@ -593,7 +593,7 @@ function calc(b){
   // T1: one of the five cards is the signed one, each as likely as the others
   const per=b.signed.map((s,i)=>({...sums(b,b.c.map((x,j)=>j==i?s:x)),i,s})),m=g=>per.reduce((a,o)=>a+g(o),0)/per.length;
   return{...per[0],per,psa:m(o=>o.psa),cost:m(o=>o.cost),ten:m(o=>o.ten),odds:m(o=>o.odds),avg:m(o=>o.avg),net:m(o=>o.net),mean:m(o=>o.mean),most:m(o=>o.most),miss:0}}
-const art=x=>x.img?`<div class="ph"><img src="${x.img}" alt="${esc(x.n)} PSA 10" loading="lazy"></div>`:x.i!=null?`<div class="ph raw"><i class="im" style="background:url(cards.jpg?v=39d0a1e4) ${x.i%20/19*100}% ${(x.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i></div>`:'<div class="ph"><small>No photo yet</small></div>';
+const art=x=>x.img?`<div class="ph"><img src="${x.img}" alt="${esc(x.n)} PSA 10" loading="lazy"></div>`:x.i!=null?`<div class="ph raw"><i class="im" style="background:url(cards.jpg?v=90131123) ${x.i%20/19*100}% ${(x.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i></div>`:'<div class="ph"><small>No photo yet</small></div>';
 const gemb=h=>`<div class="bar" role="img" aria-label="${Math.round(h*100)}% gem rate"><i style="width:${h*100}%"></i></div><b>${Math.round(h*100)}%</b> gem rate`,when=t=>`${t.k==1?'One sale,':t.k==2?'Two sales, last':'Last sale'} ${day(t.d)}`;
 const odd=x=>x>=.95?'Nearly every time':x>.25?Math.round(x*100)+' in 100 times':'1 in '+(1/x<10?(1/x).toFixed(1).replace('.0',''):Math.round(1/x)),dl=r=>'<dl>'+r.map(([a,b,t])=>`<dt${t?' class="tot"':''}>${a}</dt><dd${t?' class="tot"':''}>${b}</dd>`).join('')+'</dl>',hero=x=>`<div class="hero">${sg(x,(x>0?'+':'')+usd(x))}</div>`;
 function boxes(){
@@ -650,7 +650,7 @@ $('hh').textContent=`The typical PSA 10 is ${Math.round(-med(H.map(off))*100)}% 
 table('ht',H,[['Card',o=>o.c.n,o=>name(o.c,'PSA 10')],['Now',o=>o.m,o=>usd(o.m)],['Top',o=>o.h[0],o=>usd(o.h[0])],['Top was',o=>o.h[1],o=>mon(o.h[1])],['Below top',off,o=>`<b>${sg(off(o),pct(off(o)))}</b>`],['Bottom',o=>o.h[2],o=>usd(o.h[2])],['Bottom was',o=>o.h[3],o=>mon(o.h[3])],['Against bottom',o=>o.m/o.h[2]-1,o=>o.m<o.h[2]*.99?'<span class="dn">New low</span>':sg(1,pct(o.m/o.h[2]-1))]],4,1);
 
 /* ---- champions: League icons from champs.jpg, 16 across; no icon (Baron, Poros) = the art of its biggest card */
-const icon=o=>o.i!=null?`<i class="ic" style="background-image:url(champs.jpg?v=fc7cc804);background-size:704px ${D.irows*44}px;background-position:-${o.i%16*44}px -${(o.i/16|0)*44}px"></i>`:by[o.tid]?.i!=null?`<i class="ic" style="background-image:url(cards.jpg?v=39d0a1e4);background-size:1120px ${D.rows*78}px;background-position:-${by[o.tid].i%20*56+6}px -${(by[o.tid].i/20|0)*78+8}px"></i>`:'<i class="ic"></i>';
+const icon=o=>o.i!=null?`<i class="ic" style="background-image:url(champs.jpg?v=fc7cc804);background-size:704px ${D.irows*44}px;background-position:-${o.i%16*44}px -${(o.i/16|0)*44}px"></i>`:by[o.tid]?.i!=null?`<i class="ic" style="background-image:url(cards.jpg?v=90131123);background-size:1120px ${D.rows*78}px;background-position:-${by[o.tid].i%20*56+6}px -${(by[o.tid].i/20|0)*78+8}px"></i>`:'<i class="ic"></i>';
 // popularity: money spent and number of sales count the same, 100 = first in both. Each tier starts at half of the one above
 const kn=Math.max(...D.champs.map(o=>o.now)),kk=Math.max(...D.champs.map(o=>o.k)),pop=o=>Math.sqrt(o.now/kn*o.k/kk)*100,tr=o=>{const p=pop(o);return p>=40?'S':p>=20?'A':p>=10?'B':p>=5?'C':p>=2.5?'D':'F'};
 const K=D.champs,tot=K.reduce((a,o)=>a+o.now,0);
@@ -965,7 +965,7 @@ function grading(){
 const popTile=(c,mx,cap='',set='')=>{const k=C.find(k=>k.id.startsWith(c.id)),l=c.p.at(-1),f=c.p[0],W=[...c.w,...(c.now?[{date:l[0],new_10:c.now.new_10,days:c.now.days}]:[])].slice(-7);
   return`<div${k?` data-h="${k.id}"`:''}><button class="ph" aria-haspopup="dialog" aria-label="More about ${esc(c.l)}">${k?.b?`<img src="slabs/${c.id}.jpg" alt="${esc(c.l)} PSA 10" loading="lazy">`:k?pic(k):''}</button><strong>${int(l[2])}</strong>PSA 10s<small>${esc(c.l)}</small>${set}<div class="g2"><span class="gl">Gem rate</span>${gr2('PSA 10',l[2],l[1])}${k?.p.BGS?gr2b(k.p.BGS):''}</div>${cap}<div class="wks" role="img" aria-label="${W.map(w=>`to ${day(w.date)}: ${w.new_10}`).join(', ')}">${W.map(w=>`<span title="${w.days?w.days+' days':'Week'} to ${day(w.date)}">${w.new_10}<i style="height:${Math.max(0,w.new_10)/mx*88}px"></i></span>`).join('')}</div><div class="wke"><span>${day(W[0].date)}</span><span>${day(W.at(-1).date)}</span></div><small>${(l[2]/f[2]).toFixed(1)}x as many as on ${day(f[0])}</small></div>`};
 const POP=GR.sets.find(s=>s.grader=='PSA').cards,B8=Object.fromEntries(RK.map(c=>[c.id.slice(0,8),c])),popIds=POP.map(c=>c.id);
-const face=(c,s)=>c.b?slab(c,s):c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?'<i class="nop">No photo yet</i>':`<i class="im" style="background:url(cards.jpg?v=39d0a1e4) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
+const face=(c,s)=>c.b?slab(c,s):c.q?`<img class="im" src="pics/${c.id.slice(0,8)}.jpg" alt="" loading="lazy">`:c.i==null?'<i class="nop">No photo yet</i>':`<i class="im" style="background:url(cards.jpg?v=90131123) ${c.i%20/19*100}% ${(c.i/20|0)/(D.rows-1)*100}%/2000% ${D.rows*100}%"></i>`;
 // saved ids that no longer exist give their place to a popular card that isn't in the five yet
 function readFav(){let v;try{v=JSON.parse(LS.get('fav'))}catch{}if(!Array.isArray(v))return[...popIds];
   const ok=v.slice(0,5).map((x,i)=>(B8[x]||popIds.includes(x))&&v.indexOf(x)==i?x:null),rest=popIds.filter(x=>!ok.includes(x));while(ok.length<5)ok.push(null);return ok.map(x=>x||rest.shift())}

@@ -156,7 +156,7 @@ groups(s,d){head(s,d.h);const M=Math.max(...d.list.map(x=>Math.abs(x[1]))),rh=ta
 },
 champs(s,d){head(s,d.h);const w=tall?300:330;if(d.img){const e=slab(s,d.img,tall?300:90,tall?270:222,w);I(e,.4,.9,{y:500,r:-8});F(x=>{e._r=Math.sin(x*.9)*1.6})}
  const x0=tall?60:500,y0=tall?830:232,rh=tall?132:112,M=d.list[0][1],mw=tall?780:1000;
- d.list.forEach(([n,v,k],i)=>{const a=.7+i*.3,y=y0+i*rh;rise(el(s,'t',{left:x0,top:y,fontSize:40,fontWeight:700},n),a);rise(el(s,'t so',{left:x0+(n.length>8?300:190),top:y+10,fontSize:28,fontWeight:500},k+(k==1?' slab':' slabs')),a+.1);
+ d.list.forEach(([n,v,k],i)=>{const a=.7+i*.3,y=y0+i*rh;rise(el(s,'t',{left:x0,top:y,fontSize:40,fontWeight:700},n),a);rise(el(s,'t so',{left:x0+(n.length>8?300:190),top:y+10,fontSize:28,fontWeight:500},k+' slabs'),a+.1);
   const t=el(s,'t'+(i?'':' go'),{right:W-x0-mw,top:y-2,fontSize:44,fontWeight:800});rise(t,a);N(t,a,1.2,0,v);
   el(s,'',{left:x0,top:y+58,width:mw,height:20,borderRadius:10,background:'#221836'});I(el(s,'br',{left:x0,top:y+58,width:mw*v/M,height:20,borderRadius:10,background:i?'var(--lav)':'var(--gold)'}),a+.1,1.2,{sx:0},io)});
 },
