@@ -1,0 +1,39 @@
+[
+ {
+  "id": "2027-01-02-1-legacy",
+  "at": "2027-01-02T13:07:00+00:00",
+  "type": "image",
+  "media": [
+   "2027-01-02/1-legacy.jpg"
+  ],
+  "caption": "Legacy preorders: 19 boxes one week, 87 the next\n\nThe set releases on January 29\n\nAre you preordering or waiting for release?\n\n#Riftbound #RiftboundTCG #LeagueOfLegends #SealedTCG"
+ },
+ {
+  "id": "2027-01-02-story",
+  "at": "2027-01-02T15:07:00+00:00",
+  "type": "story",
+  "media": [
+   "2027-01-02/story.jpg"
+  ]
+ },
+ {
+  "id": "2027-01-02-2-money",
+  "at": "2027-01-02T17:07:00+00:00",
+  "type": "reel",
+  "media": [
+   "2027-01-02/2-reel.mp4"
+  ],
+  "cover": "2027-01-02/2-reel-cover.jpg",
+  "caption": "$4.1M spent on Origins boxes in 2026\n\nAll five sets together: $11.7M on TCGplayer alone\n\nWhich set did you open the most?\n\n#Riftbound #RiftboundTCG #LeagueOfLegends #SealedTCG"
+ },
+ {
+  "id": "2027-01-02-3-poros",
+  "at": "2027-01-02T21:07:00+00:00",
+  "type": "reel",
+  "media": [
+   "2027-01-02/3-reel.mp4"
+  ],
+  "cover": "2027-01-02/3-reel-cover.jpg",
+  "caption": "A Lonely Poro PSA 10 sold for $388\n\nThe 5 most expensive poros, by their last sales\n\nWhich poro is your favorite?\n\n#Riftbound #RiftboundTCG #Poro #PSA10"
+ }
+]
